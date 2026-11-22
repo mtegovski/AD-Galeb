@@ -235,6 +235,10 @@
         <source>Повратна</source>
         <target>Повратна</target>
       </trans-unit>
+      <trans-unit id="tableMonthly">
+        <source>Месечна</source>
+        <target>Месечна</target>
+      </trans-unit>
       <trans-unit id="tableStudent">
         <source>Студентска</source>
         <target>Студентска</target>

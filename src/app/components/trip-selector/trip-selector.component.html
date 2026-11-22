@@ -203,6 +203,7 @@
                     <th class="px-4 py-3 font-semibold text-left" i18n="@@tableDeparture">Поаѓање</th>
                     <th class="px-4 py-3 font-semibold text-left" i18n="@@tableOneWay">Еднонасочна</th>
                     <th class="px-4 py-3 font-semibold text-left" i18n="@@tableReturn">Повратна</th>
+                    <th class="px-4 py-3 font-semibold text-left" i18n="@@tableMonthly">Месечна</th>
                   </tr>
                   </thead>
 
@@ -244,6 +245,16 @@
                                 {{ trip.price.returnTicketRSD }} RSD
                               </div>
                             }
+                          } @else {
+                            <span i18n="@@notAvailableSlash">/</span>
+                          }
+                        </td>
+
+                        <td class="px-4 py-3 text-[var(--dark-text-color)] font-semibold">
+                          @if (trip.price.monthlyTicketMKD !== undefined) {
+                            <div class="whitespace-nowrap">
+                              {{ trip.price.monthlyTicketMKD }} MKD
+                            </div>
                           } @else {
                             <span i18n="@@notAvailableSlash">/</span>
                           }

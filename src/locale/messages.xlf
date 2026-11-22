@@ -1169,6 +1169,13 @@
           <context context-type="linenumber">458</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="tableMonthly" datatype="html">
+        <source>Месечна</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">206,207</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="tableStudent" datatype="html">
         <source>Студентска</source>
         <context-group purpose="location">

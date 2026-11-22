@@ -84,6 +84,7 @@ export interface TicketPrice {
   oneWayTicketMKD: number;
   returnTicketMKD?: number;
   studentTicketMKD?: number;
+  monthlyTicketMKD?: number;
   oneWayTicketRSD?: number;
   returnTicketRSD?: number;
 }
