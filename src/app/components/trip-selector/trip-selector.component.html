@@ -1,6 +1,9 @@
 ﻿@if (form) {
   @if (mapModalOpen) {
+    <!-- On close the whole modal fades out (and its panel shrinks slightly), reversing how it opened -->
     <app-stop-map-modal
+      class="block transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
+      animate.leave="map-modal-leaving opacity-0 pointer-events-none"
       [modalTitle]="mapModalTitle"
       [locations]="mapModalLocations"
       (closed)="mapModalOpen = false">
