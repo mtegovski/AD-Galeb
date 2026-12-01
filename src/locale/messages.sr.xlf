@@ -3,8 +3,8 @@
   <file source-language="mk" target-language="sr" datatype="html" original="ng2.template">
     <body>
       <trans-unit id="fromWhichYear">
-        <source>Од 1948 Година</source>
-        <target>Од 1948</target>
+        <source>Од 1947 Година</source>
+        <target>Од 1947</target>
       </trans-unit>
       <trans-unit id="trustedPartnerHeadlineLine1">
         <source>Вашиот доверлив партнер</source>
@@ -23,8 +23,8 @@
         <target>путници бирају</target>
       </trans-unit>
       <trans-unit id="galebHistory">
-        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span translate=&quot;no&quot;&gt;"/>АД Галеб<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> е еден од главните регионални превозници со седиште во прекрасниот Охрид. Основани во 1948 година, веќе повеќе од седум децении ги поврзуваме луѓето со нивните дестинации. </source>
-        <target><x id="START_TAG_SPAN"/>АД Галеб<x id="CLOSE_TAG_SPAN"/> је један од водећих регионалних превозника са седиштем у прелепом Охриду. Основани 1948. године, више од седам деценија повезујемо људе са њиховим дестинацијама.</target>
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span translate=&quot;no&quot;&gt;"/>АД Галеб<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> е еден од главните регионални превозници со седиште во прекрасниот Охрид. Основани во 1947 година, веќе повеќе од седум децении ги поврзуваме луѓето со нивните дестинации. </source>
+        <target><x id="START_TAG_SPAN"/>АД Галеб<x id="CLOSE_TAG_SPAN"/> је један од водећих регионалних превозника са седиштем у прелепом Охриду. Основани 1947. године, више од седам деценија повезујемо људе са њиховим дестинацијама.</target>
       </trans-unit>
       <trans-unit id="galebToday">
         <source>Денес оперираме со модерна флота на автобуси и минибуси, нудејќи превоз од Охрид до речиси секој град во Македонија, како и меѓународни релации до Белград, Србија.</source>
@@ -112,8 +112,8 @@
         <target>Редовне линије са фиксним редовима вожње</target>
       </trans-unit>
       <trans-unit id="footerTagline">
-        <source>Доверлив превозник од 1948 година. Ве поврзуваме со секој дел на Македонија и пошироко.</source>
-        <target>Поуздан превозник од 1948. године. Повезујемо вас са сваким делом Македоније и шире.</target>
+        <source>Доверлив превозник од 1947 година. Ве поврзуваме со секој дел на Македонија и пошироко.</source>
+        <target>Поуздан превозник од 1947. године. Повезујемо вас са сваким делом Македоније и шире.</target>
       </trans-unit>
       <trans-unit id="footerQuickLinks">
         <source>Брзи линкови</source>
@@ -144,8 +144,8 @@
         <target>Радно време</target>
       </trans-unit>
       <trans-unit id="footerCopyrightText">
-        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span translate=&quot;no&quot;&gt;"/>АД Галеб<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/>. Сите права задржани. Од 1948 година.</source>
-        <target><x id="START_TAG_SPAN"/>АД Галеб<x id="CLOSE_TAG_SPAN"/>. Сва права задржана. Од 1948. године.</target>
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span translate=&quot;no&quot;&gt;"/>АД Галеб<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/>. Сите права задржани. Од 1947 година.</source>
+        <target><x id="START_TAG_SPAN"/>АД Галеб<x id="CLOSE_TAG_SPAN"/>. Сва права задржана. Од 1947. године.</target>
       </trans-unit>
       <trans-unit id="navAbout">
         <source>За Нас</source>
@@ -268,8 +268,8 @@
         <target>75+ Година Традиције</target>
       </trans-unit>
       <trans-unit id="featureTraditionDesc">
-        <source>Од 1948 година, ние сме дел од секојдневниот живот на Охрид и Македонија. Искуство што се гледа и чувствува.</source>
-        <target>Од 1948. године, део смо свакодневног живота Охрида и Македоније. Искуство које се види и осећа.</target>
+        <source>Од 1947 година, ние сме дел од секојдневниот живот на Охрид и Македонија. Искуство што се гледа и чувствува.</source>
+        <target>Од 1947. године, део смо свакодневног живота Охрида и Македоније. Искуство које се види и осећа.</target>
       </trans-unit>
       <trans-unit id="featureFleetTitle">
         <source>Модерна Флота</source>
@@ -328,8 +328,8 @@
         <target>Ко смо ми</target>
       </trans-unit>
       <trans-unit id="aboutWhoWeAreText">
-        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span translate=&quot;no&quot;&gt;"/>АД Галеб<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> е регионален превозник со традиција од 1948 година. Почнувајќи од Охрид, денес секојдневно поврзуваме градови низ државата и нудиме меѓународни релации. </source>
-        <target><x id="START_TAG_SPAN"/>АД Галеб<x id="CLOSE_TAG_SPAN"/> је регионални превозник са традицијом од 1948. године. Почевши од Охрида, данас свакодневно повезујемо градове широм државе и нудимо међународне линије.</target>
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span translate=&quot;no&quot;&gt;"/>АД Галеб<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> е регионален превозник со традиција од 1947 година. Почнувајќи од Охрид, денес секојдневно поврзуваме градови низ државата и нудиме меѓународни релации. </source>
+        <target><x id="START_TAG_SPAN"/>АД Галеб<x id="CLOSE_TAG_SPAN"/> је регионални превозник са традицијом од 1947. године. Почевши од Охрида, данас свакодневно повезујемо градове широм државе и нудимо међународне линије.</target>
       </trans-unit>
       <trans-unit id="aboutWhatWeDoTitle">
         <source>Што нудиме</source>
