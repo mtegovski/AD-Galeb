@@ -665,6 +665,42 @@
         <source>Темен режим</source>
         <target>Dark mode</target>
       </trans-unit>
+      <trans-unit id="opensInNewTab">
+        <source>(се отвора во нов прозорец)</source>
+        <target>(opens in a new tab)</target>
+      </trans-unit>
+      <trans-unit id="songTitle">
+        <source>Имаме и своја песна</source>
+        <target>We even have our own song</target>
+      </trans-unit>
+      <trans-unit id="songIntro">
+        <source>Не ја нарачавме и никој не нѐ праша. Broz &amp; Marama едноставно снимија песна за нас и ја насловија „Галеб Охридски“.</source>
+        <target>We didn’t commission it, and nobody asked us. Broz &amp; Marama simply recorded a song about us and called it “Galeb Ohridski”.</target>
+      </trans-unit>
+      <trans-unit id="songWhy">
+        <source>Автобуски превозник не завршува во песна заради реклама. Повеќе од 75 години по истите патишта возиме ученици на училиште, работници на смена и туристи до плажите, па за многумина Галеб е дел од Охрид исто колку и езерото.</source>
+        <target>A bus company doesn’t end up in a song because of advertising. For more than 75 years we’ve driven students to school, workers to their shifts and tourists to the beaches along the same roads, so for many people Galeb is as much a part of Ohrid as the lake.</target>
+      </trans-unit>
+      <trans-unit id="songNote">
+        <source>Ние ќе продолжиме да возиме. Тие нека пеат.</source>
+        <target>We’ll keep driving. They can keep singing.</target>
+      </trans-unit>
+      <trans-unit id="songPlayLabel">
+        <source>Пушти ја „Галеб Охридски“ од Broz &amp; Marama</source>
+        <target>Play “Galeb Ohridski” by Broz &amp; Marama</target>
+      </trans-unit>
+      <trans-unit id="songCredit">
+        <source>„Галеб Охридски“ од Broz &amp; Marama</source>
+        <target>“Galeb Ohridski” by Broz &amp; Marama</target>
+      </trans-unit>
+      <trans-unit id="songWatchOnYoutube">
+        <source>Гледај на YouTube</source>
+        <target>Watch on YouTube</target>
+      </trans-unit>
+      <trans-unit id="songLyric">
+        <source>…како галеб охридски.</source>
+        <target>…like an Ohrid galeb (seagull).</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

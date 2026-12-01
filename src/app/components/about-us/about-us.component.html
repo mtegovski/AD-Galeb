@@ -81,5 +81,80 @@
         </div>
       </div>
     </section>
+
+    <!-- "Galeb Ohridski" by Broz & Marama: a song about us that nobody commissioned -->
+    <section class="bg-[var(--surface-color)] border border-[var(--light-border-color)] rounded-2xl p-7 sm:p-10" aria-labelledby="song-title">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center">
+        <div>
+          <h2 id="song-title" class="text-3xl font-bold text-[var(--dark-text-color)] mb-4" i18n="@@songTitle">
+            Имаме и своја песна
+          </h2>
+          <blockquote class="mb-5 border-l-4 border-[var(--primary-color)] pl-4 font-heading text-2xl font-extrabold text-[var(--dark-text-color)]">
+            <p i18n="@@songLyric">…како галеб охридски.</p>
+          </blockquote>
+          <p class="max-w-prose text-[var(--gray-text-color)] leading-relaxed mb-3" i18n="@@songIntro">
+            Не ја нарачавме и никој не нѐ праша. Broz &amp; Marama едноставно снимија песна за нас и ја насловија „Галеб Охридски“.
+          </p>
+          <p class="max-w-prose text-[var(--gray-text-color)] leading-relaxed" i18n="@@songWhy">
+            Автобуски превозник не завршува во песна заради реклама. Повеќе од 75 години по истите патишта возиме ученици на училиште, работници на смена и туристи до плажите, па за многумина Галеб е дел од Охрид исто колку и езерото.
+          </p>
+          <p class="song-note mt-6 text-3xl text-[var(--primary-text-color)]" i18n="@@songNote">
+            Ние ќе продолжиме да возиме. Тие нека пеат.
+          </p>
+        </div>
+
+        <figure>
+          <div
+            class="relative aspect-video overflow-hidden rounded-xl bg-black shadow-lg transition-transform duration-300"
+            [class.-rotate-2]="!songPlaying()">
+            @if (songPlaying()) {
+              <iframe
+                #songPlayer
+                class="absolute inset-0 size-full"
+                [src]="songEmbedUrl"
+                title="Broz &amp; Marama: Галеб Охридски"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+            } @else {
+              <button
+                type="button"
+                class="group absolute inset-0 size-full cursor-pointer focus-visible:-outline-offset-4"
+                (click)="playSong()">
+                <img
+                  [src]="songThumbnail"
+                  [srcset]="songThumbnail + ' 640w, ' + songThumbnailLarge + ' 1280w'"
+                  sizes="(min-width: 1024px) 34rem, 100vw"
+                  alt=""
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  class="size-full object-cover">
+                <span class="absolute inset-0 grid place-items-center bg-black/15 transition-colors group-hover:bg-black/5">
+                  <span class="grid size-16 place-items-center rounded-full bg-white text-[var(--button-color)] shadow-lg transition-transform group-hover:scale-110 sm:size-20">
+                    <i class="fas fa-play ml-1 text-2xl sm:text-3xl" aria-hidden="true"></i>
+                  </span>
+                </span>
+                <span class="sr-only" i18n="@@songPlayLabel">Пушти ја „Галеб Охридски“ од Broz &amp; Marama</span>
+              </button>
+            }
+          </div>
+
+          <figcaption class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+            <span class="font-semibold text-[var(--dark-text-color)]" i18n="@@songCredit">„Галеб Охридски“ од Broz &amp; Marama</span>
+            <a
+              [href]="songWatchUrl"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--primary-text-color)] underline-offset-4 hover:underline">
+              <span i18n="@@songWatchOnYoutube">Гледај на YouTube</span>
+              <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
+              <span class="sr-only" i18n="@@opensInNewTab">(се отвора во нов прозорец)</span>
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   </div>
 </div>

@@ -665,6 +665,42 @@
         <source>Темен режим</source>
         <target>Тамни режим</target>
       </trans-unit>
+      <trans-unit id="opensInNewTab">
+        <source>(се отвора во нов прозорец)</source>
+        <target>(отвара се у новом прозору)</target>
+      </trans-unit>
+      <trans-unit id="songTitle">
+        <source>Имаме и своја песна</source>
+        <target>Имамо и своју песму</target>
+      </trans-unit>
+      <trans-unit id="songIntro">
+        <source>Не ја нарачавме и никој не нѐ праша. Broz &amp; Marama едноставно снимија песна за нас и ја насловија „Галеб Охридски“.</source>
+        <target>Нисмо је наручили и нико нас није питао. Broz &amp; Marama су једноставно снимили песму о нама и назвали је „Галеб Охридски“.</target>
+      </trans-unit>
+      <trans-unit id="songWhy">
+        <source>Автобуски превозник не завршува во песна заради реклама. Повеќе од 75 години по истите патишта возиме ученици на училиште, работници на смена и туристи до плажите, па за многумина Галеб е дел од Охрид исто колку и езерото.</source>
+        <target>Аутобуски превозник не доспе у песму због рекламе. Више од 75 година истим путевима возимо ђаке у школу, раднике на смену и туристе до плажа, па је за многе Галеб део Охрида колико и језеро.</target>
+      </trans-unit>
+      <trans-unit id="songNote">
+        <source>Ние ќе продолжиме да возиме. Тие нека пеат.</source>
+        <target>Ми ћемо наставити да возимо. Нека они певају.</target>
+      </trans-unit>
+      <trans-unit id="songPlayLabel">
+        <source>Пушти ја „Галеб Охридски“ од Broz &amp; Marama</source>
+        <target>Пусти „Галеб Охридски“ од Broz &amp; Marama</target>
+      </trans-unit>
+      <trans-unit id="songCredit">
+        <source>„Галеб Охридски“ од Broz &amp; Marama</source>
+        <target>„Галеб Охридски“, Broz &amp; Marama</target>
+      </trans-unit>
+      <trans-unit id="songWatchOnYoutube">
+        <source>Гледај на YouTube</source>
+        <target>Погледај на YouTube-у</target>
+      </trans-unit>
+      <trans-unit id="songLyric">
+        <source>…како галеб охридски.</source>
+        <target>…као галеб охридски.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

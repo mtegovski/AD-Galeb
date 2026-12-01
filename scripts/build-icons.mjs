@@ -3,9 +3,10 @@
 // Run `npm run icons` after using a new fa-* icon.
 import {readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import * as solid from '@fortawesome/free-solid-svg-icons';
 
-const SRC = new URL('../src/', import.meta.url).pathname;
+const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 // Classes that are not icons
 const NOT_ICONS = new Set(['fa-spin']);
 
