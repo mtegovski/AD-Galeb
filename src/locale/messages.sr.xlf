@@ -311,10 +311,6 @@
         <source>Секој патник е важен за нас. Се трудиме секое патување да биде пријатно и без грижи.</source>
         <target>Сваки путник нам је важан. Трудимо се да свако путовање буде пријатно и без брига.</target>
       </trans-unit>
-      <trans-unit id="aboutPageBadge">
-        <source>За Нас</source>
-        <target>О Нама</target>
-      </trans-unit>
       <trans-unit id="aboutPageTitleLine1">
         <source>Приказната зад</source>
         <target>Прича иза</target>
@@ -354,10 +350,6 @@
       <trans-unit id="aboutMissionP2">
         <source>Продолжуваме да инвестираме во квалитет на услуга и во подобро искуство за секој патник.</source>
         <target>Настављамо да инвестирамо у квалитет услуге и боље искуство за сваког путника.</target>
-      </trans-unit>
-      <trans-unit id="contactPageBadge">
-        <source>Контакт</source>
-        <target>Контакт</target>
       </trans-unit>
       <trans-unit id="contactPageTitle">
         <source>Контактирајте нѐ</source>

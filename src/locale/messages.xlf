@@ -191,13 +191,6 @@
           <context context-type="linenumber">109,110</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="aboutPageBadge" datatype="html">
-        <source>За Нас</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">6,9</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="aboutPageTitleLine1" datatype="html">
         <source>Приказната зад</source>
         <context-group purpose="location">
@@ -277,13 +270,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/why-choose-section/why-choose-section.component.html</context>
           <context context-type="linenumber">6,7</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="contactPageBadge" datatype="html">
-        <source>Контакт</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">6,9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactPageTitle" datatype="html">
