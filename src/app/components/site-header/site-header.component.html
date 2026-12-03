@@ -107,14 +107,17 @@
         </div>
       </div>
 
-      <button
-        type="button"
-        (click)="bookTicket()"
+      <a
+        [href]="bookingUrl"
+        target="_blank"
+        rel="noopener"
+        (click)="trackBooking('header')"
         class="inline-flex items-center gap-2 rounded-full bg-[var(--button-color)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-[box-shadow,background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-97 hover:shadow-md hover:bg-[var(--primary-button-hover-bg-color)] cursor-pointer lg:px-5 lg:text-base">
-        <i class="fas fa-ticket-alt"></i>
+        <i class="fas fa-ticket-alt" aria-hidden="true"></i>
         <span class="sm:hidden" i18n="@@navBookShort">Резервирај</span>
         <span class="hidden sm:inline" i18n="@@navBookTicket">Резервирај билет</span>
-      </button>
+        <span class="sr-only" i18n="@@opensInNewTab">(се отвора во нов прозорец)</span>
+      </a>
 
       <button
         #menuButton
@@ -248,13 +251,16 @@
       </div>
     </div>
 
-    <button
-      type="button"
-      (click)="bookTicket(); closeMobileMenu()"
+    <a
+      [href]="bookingUrl"
+      target="_blank"
+      rel="noopener"
+      (click)="trackBooking('mobile_menu'); closeMobileMenu()"
       class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--button-color)] px-5 py-3 font-semibold text-white shadow-sm transition duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-97 hover:bg-[var(--primary-button-hover-bg-color)] cursor-pointer">
-      <i class="fas fa-ticket-alt"></i>
+      <i class="fas fa-ticket-alt" aria-hidden="true"></i>
       <span i18n="@@navBookTicket">Резервирај билет</span>
-    </button>
+      <span class="sr-only" i18n="@@opensInNewTab">(се отвора во нов прозорец)</span>
+    </a>
   </div>
 </div>
 </div>

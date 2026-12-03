@@ -1,0 +1,31 @@
+@if (analytics.isConsentBarOpen()) {
+  <section
+    #bar
+    class="fixed inset-x-3 bottom-3 z-[55] rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-4 shadow-xl
+           transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] starting:translate-y-2 starting:opacity-0
+           sm:right-auto sm:left-4 sm:bottom-4 sm:max-w-md sm:p-5"
+    i18n-aria-label="@@consentBarAria"
+    aria-label="Колачиња">
+    <p class="text-sm leading-relaxed text-[var(--dark-text-color)]" i18n="@@consentBarText">
+      Користиме Google Analytics за да видиме како се користи страницата. Колачињата за анализа ги поставуваме само ако се согласите.
+    </p>
+
+    <div class="mt-4 grid grid-cols-2 gap-3">
+      <button
+        #acceptButton
+        type="button"
+        (click)="choose('granted')"
+        class="min-h-11 rounded-xl border border-[var(--button-color)] bg-[var(--button-color)] px-4 text-sm font-semibold text-white transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--primary-button-hover-bg-color)] active:scale-97 cursor-pointer"
+        i18n="@@consentAccept">
+        Прифати
+      </button>
+      <button
+        type="button"
+        (click)="choose('denied')"
+        class="min-h-11 rounded-xl border border-[var(--button-color)] bg-[var(--button-color)] px-4 text-sm font-semibold text-white transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--primary-button-hover-bg-color)] active:scale-97 cursor-pointer"
+        i18n="@@consentDecline">
+        Одбиј
+      </button>
+    </div>
+  </section>
+}

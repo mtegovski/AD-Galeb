@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { inject, Injectable, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 
 /** Same key as the inline script in index.html, which applies the theme before the page paints */
 const STORAGE_KEY = 'galeb.theme';
@@ -13,12 +13,14 @@ const STORAGE_KEY = 'galeb.theme';
 })
 export class ThemeService {
   private document = inject(DOCUMENT);
-  private systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   readonly isDark = signal(this.document.documentElement.classList.contains('dark'));
 
   constructor() {
-    this.systemDark.addEventListener('change', event => {
+    // Prerendering has no device setting to follow; the browser picks the theme up on load
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
       if (!this.savedTheme()) {
         this.apply(event.matches);
       }

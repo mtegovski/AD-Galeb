@@ -693,6 +693,78 @@
         <source>…како галеб охридски.</source>
         <target>…као галеб охридски.</target>
       </trans-unit>
+      <trans-unit id="pageTitleNotFound">
+        <source>Страницата не постои | АД Галеб</source>
+        <target>Страница не постоји | АД Галеб</target>
+      </trans-unit>
+      <trans-unit id="pageDescriptionHome">
+        <source>АД Галеб од Охрид: автобуски линии низ Македонија и до Србија од 1947 година. Возен ред, цени и онлајн резервација на билети.</source>
+        <target>АД Галеб из Охрида: аутобуске линије широм Македоније и до Србије од 1947. године. Ред вожње, цене и онлајн резервација карата.</target>
+      </trans-unit>
+      <trans-unit id="pageDescriptionTrips">
+        <source>Возен ред и цени на автобуските линии на АД Галеб: Охрид, Скопје, Битола, Кичево, Белград, Ниш и други градови. Пребарајте поаѓања и резервирајте билет.</source>
+        <target>Ред вожње и цене аутобуских линија АД Галеб: Охрид, Скопље, Битољ, Кичево, Београд, Ниш и други градови. Претражите поласке и резервишите карту.</target>
+      </trans-unit>
+      <trans-unit id="pageDescriptionLocalTrips">
+        <source>Локални автобуски линии околу Охрид: Пештани, Лагадин, Елешец, Велгошти, Косел и други места. Возен ред и цени на билети.</source>
+        <target>Локалне аутобуске линије око Охрида: Пештани, Лагадин, Елешец, Велгошти, Косел и друга места. Ред вожње и цене карата.</target>
+      </trans-unit>
+      <trans-unit id="pageDescriptionAbout">
+        <source>Историјата на АД Галеб, автобуски превозник од Охрид од 1947 година, и песната „Галеб Охридски“.</source>
+        <target>Историја АД Галеб, аутобуског превозника из Охрида од 1947. године, и песма „Галеб Охридски“.</target>
+      </trans-unit>
+      <trans-unit id="pageDescriptionContact">
+        <source>Контакт со АД Галеб во Охрид: Питу Гули 4, телефони +389 46 260 339 и +389 71 231 240, е-пошта info@galeb.mk и работно време.</source>
+        <target>Контакт са АД Галеб у Охриду: Питу Гули 4, телефони +389 46 260 339 и +389 71 231 240, е-пошта info@galeb.mk и радно време.</target>
+      </trans-unit>
+      <trans-unit id="pageDescriptionFaq">
+        <source>Одговори на најчестите прашања за патување со АД Галеб: купување билети преку Обилет, багаж, студентски билети, попусти за деца и постојки.</source>
+        <target>Одговори на најчешћа питања о путовању са АД Галеб: куповина карата преко Обилета, пртљаг, студентске карте, попусти за децу и стајалишта.</target>
+      </trans-unit>
+      <trans-unit id="consentBarAria">
+        <source>Колачиња</source>
+        <target>Колачићи</target>
+      </trans-unit>
+      <trans-unit id="consentBarText">
+        <source> Користиме Google Analytics за да видиме како се користи страницата. Колачињата за анализа ги поставуваме само ако се согласите. </source>
+        <target>Користимо Google Analytics да видимо како се сајт користи. Колачиће за анализу постављамо само ако се сложите.</target>
+      </trans-unit>
+      <trans-unit id="consentAccept">
+        <source> Прифати </source>
+        <target>Прихвати</target>
+      </trans-unit>
+      <trans-unit id="consentDecline">
+        <source> Одбиј </source>
+        <target>Одбиј</target>
+      </trans-unit>
+      <trans-unit id="cookieSettings">
+        <source> Поставки за колачиња </source>
+        <target>Подешавања колачића</target>
+      </trans-unit>
+      <trans-unit id="notFoundTitle">
+        <source> Оваа страница не постои </source>
+        <target>Ова страница не постоји</target>
+      </trans-unit>
+      <trans-unit id="notFoundText">
+        <source> Линкот можеби е застарен или адресата е погрешно напишана. Возниот ред и цените се на страницата Релации. </source>
+        <target>Линк је можда застарео или је адреса погрешно унета. Ред вожње и цене су на страници Линије.</target>
+      </trans-unit>
+      <trans-unit id="notFoundSearchTimetable">
+        <source>Пребарај возен ред</source>
+        <target>Претражи ред вожње</target>
+      </trans-unit>
+      <trans-unit id="notFoundOtherPagesAria">
+        <source>Други страници</source>
+        <target>Друге странице</target>
+      </trans-unit>
+      <trans-unit id="tableBooking">
+        <source>Резервација</source>
+        <target>Резервација</target>
+      </trans-unit>
+      <trans-unit id="bookDepartureAria">
+        <source>Резервирај билет за поаѓањето во <x id="INTERPOLATION" equiv-text="{{ trip.departureTimeLocal }}"/> (се отвора во нов прозорец)</source>
+        <target>Резервиши карту за полазак у <x id="INTERPOLATION"/> (отвара се у новом прозору)</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

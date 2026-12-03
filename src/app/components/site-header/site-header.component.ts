@@ -1,9 +1,10 @@
 ﻿import { DOCUMENT, NgOptimizedImage } from '@angular/common';
-import { afterNextRender, Component, ElementRef, HostListener, inject, Injector, signal, viewChild } from '@angular/core';
+import { afterNextRender, Component, ElementRef, HostListener, inject, Injector, LOCALE_ID, signal, viewChild } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { detectLocale, Locale, splitPath } from '../../utils/languages.util';
+import { Locale } from '../../utils/languages.util';
 import { TicketService } from '../../services/ticket.service';
 import { ThemeService } from '../../services/theme.service';
+import { AnalyticsService, BookingSource } from '../../services/analytics.service';
 import { trapTabKey } from '../../utils/focus-trap.util';
 
 interface LocaleOption {
@@ -19,7 +20,10 @@ interface LocaleOption {
   templateUrl: './site-header.component.html',
 })
 export class SiteHeaderComponent {
-  ticketService = inject(TicketService);
+  private analytics = inject(AnalyticsService);
+  /** Each language is a separate build, so the build's locale is the page's language */
+  readonly currentLocale = inject(LOCALE_ID) as Locale;
+  readonly bookingUrl = inject(TicketService).homeUrl(this.currentLocale);
   theme = inject(ThemeService);
   private document = inject(DOCUMENT);
   private injector = inject(Injector);
@@ -38,10 +42,6 @@ export class SiteHeaderComponent {
     { code: 'en', label: 'EN', name: 'English', flagSrc: 'assets/en_flag.svg' },
     { code: 'sr', label: 'SR', name: 'Српски', flagSrc: 'assets/sr_flag.svg' },
   ];
-
-  get currentLocale(): Locale {
-    return detectLocale(splitPath(location.pathname));
-  }
 
   get currentLocaleOption(): LocaleOption {
     return this.locales.find(locale => locale.code === this.currentLocale) ?? this.locales[0];
@@ -119,7 +119,7 @@ export class SiteHeaderComponent {
     location.href = `${origin}${target}${search ?? ''}${hash ?? ''}`;
   }
 
-  bookTicket(): void {
-    this.ticketService.bookTicket(this.currentLocale);
+  trackBooking(source: BookingSource): void {
+    this.analytics.trackBooking(source);
   }
 }

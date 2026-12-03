@@ -20,4 +20,4 @@ To build the project run:
 npm run build
 ```
 
-This will compile all locales and store the build artifacts in the `dist/ad-galeb/browser/` directory (one folder per locale). It also copies `robots.txt` and `sitemap.xml` from `src/root/` to the site root. By default, the production build optimizes your application for performance and speed.
+This will compile all locales and store the build artifacts in the `dist/ad-galeb/browser/` directory (one folder per locale). Every page is prerendered to static HTML (e.g. `mk/trips/index.html`), so search engines and link previews see the real content, with a not-found page at `<locale>/404/index.html`. It also copies `robots.txt`, `sitemap.xml` and `.htaccess` from `src/root/` to the site root: the `.htaccess` tells Apache how to serve the prerendered pages and to answer unknown addresses with a real 404. `node serve-locales.mjs` serves the build the same way locally. By default, the production build optimizes your application for performance and speed.

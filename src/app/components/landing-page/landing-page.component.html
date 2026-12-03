@@ -1,6 +1,7 @@
 ﻿<div>
   <app-hero-section></app-hero-section>
   <app-about-section></app-about-section>
-  <app-routes-section></app-routes-section>
+  <!-- Its first card can be the visitor's last search, which only the browser knows: drawn fresh instead of hydrated -->
+  <app-routes-section ngSkipHydration></app-routes-section>
   <app-why-choose-section></app-why-choose-section>
 </div>

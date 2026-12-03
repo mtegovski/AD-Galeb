@@ -102,6 +102,14 @@
           © {{ currentYear }}
           <span i18n="@@footerCopyrightText"><span translate="no">АД Галеб</span>. Сите права задржани. Од 1947 година.</span>
         </p>
+
+        <button
+          type="button"
+          (click)="analytics.openConsentSettings()"
+          class="min-h-11 text-sm text-white underline underline-offset-4 hover:no-underline cursor-pointer"
+          i18n="@@cookieSettings">
+          Поставки за колачиња
+        </button>
       </div>
     </div>
   </div>

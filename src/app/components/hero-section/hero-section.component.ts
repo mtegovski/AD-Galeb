@@ -1,7 +1,8 @@
 ﻿import {Component, ElementRef, inject, LOCALE_ID, signal, viewChild} from '@angular/core';
 import {Router} from '@angular/router';
-import {detectLocale, Locale, splitPath} from '../../utils/languages.util';
+import {Locale} from '../../utils/languages.util';
 import {TicketService} from '../../services/ticket.service';
+import {AnalyticsService} from '../../services/analytics.service';
 import {CITIES} from '../../data/trip-selector.data';
 import {translateCity} from '../../utils/trip-selector.util';
 import {loadLastSearch} from '../../utils/last-search.util';
@@ -12,9 +13,10 @@ import {CityId} from '../trip-selector/trip-selector.models';
   templateUrl: './hero-section.component.html'
 })
 export class HeroSectionComponent {
-  private ticketService = inject(TicketService);
+  private analytics = inject(AnalyticsService);
   private router = inject(Router);
   locale = inject(LOCALE_ID) as Locale;
+  readonly bookingUrl = inject(TicketService).homeUrl(this.locale);
 
   readonly cities = CITIES;
 
@@ -29,10 +31,6 @@ export class HeroSectionComponent {
   swapTurns = signal(0);
   private fromSelect = viewChild.required<ElementRef<HTMLSelectElement>>('fromSelect');
   private toSelect = viewChild.required<ElementRef<HTMLSelectElement>>('toSelect');
-
-  get currentLocale(): Locale {
-    return detectLocale(splitPath(location.pathname));
-  }
 
   swapCities(): void {
     const from = this.from();
@@ -59,8 +57,8 @@ export class HeroSectionComponent {
     this.router.navigate(['/trips'], {queryParams: {from: this.from(), to: this.to()}});
   }
 
-  bookTicket(): void {
-    this.ticketService.bookTicket(this.currentLocale);
+  trackBooking(): void {
+    this.analytics.trackBooking('hero');
   }
 
   private isKnownCity(id: string | undefined): id is CityId {

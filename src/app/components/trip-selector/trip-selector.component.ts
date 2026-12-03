@@ -16,6 +16,8 @@ import {CITIES, ROUTES, RUNS} from '../../data/trip-selector.data';
 import {LOCAL_CITIES, LOCAL_ROUTES, LOCAL_RUNS} from '../../data/trip-selector-local.data';
 import {City, CityId, Route, Run, StopLocation, TripOption} from './trip-selector.models';
 import {StopMapModalComponent} from '../stop-map-modal/stop-map-modal.component';
+import {TicketService} from '../../services/ticket.service';
+import {AnalyticsService} from '../../services/analytics.service';
 
 type TripForm = FormGroup<{
   fromCityId: import('@angular/forms').FormControl<CityId>;
@@ -29,9 +31,13 @@ export type TripMode = 'intercity' | 'local';
   selector: 'trip-selector',
   imports: [CommonModule, ReactiveFormsModule, RouterLink, RouterLinkActive, StopMapModalComponent],
   templateUrl: './trip-selector.component.html',
+  // The prerendered page has no cities chosen; the browser draws the visitor's search itself
+  host: {ngSkipHydration: 'true'},
 })
 export class TripSelectorComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
+  private readonly ticketService = inject(TicketService);
+  private readonly analytics = inject(AnalyticsService);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
 
@@ -221,6 +227,19 @@ export class TripSelectorComponent implements OnInit, OnDestroy {
     }
 
     return locations;
+  }
+
+  /** Obilet's results for this trip's route, on the next day this departure runs */
+  bookingUrl(trip: TripOption): string {
+    return this.ticketService.departureUrl(this.locale, trip.fromCityId, trip.toCityId, trip.departureTimeLocal);
+  }
+
+  trackBooking(trip: TripOption): void {
+    this.analytics.trackBooking('timetable', {
+      from: trip.fromCityId,
+      to: trip.toCityId,
+      departure: trip.departureTimeLocal,
+    });
   }
 
   cityName(id: CityId): string {

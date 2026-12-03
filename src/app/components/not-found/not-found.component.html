@@ -1,0 +1,37 @@
+<div class="bg-gradient-to-br from-[var(--page-color)] to-[var(--light-background-color)] py-16 sm:py-24">
+  <div class="container mx-auto max-w-3xl px-4">
+    <section class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-7 sm:p-10">
+      <h1 class="mb-4 text-4xl font-bold text-[var(--dark-text-color)] sm:text-5xl" i18n="@@notFoundTitle">
+        Оваа страница не постои
+      </h1>
+
+      <p class="max-w-prose text-lg leading-relaxed text-[var(--gray-text-color)]" i18n="@@notFoundText">
+        Линкот можеби е застарен или адресата е погрешно напишана. Возниот ред и цените се на страницата Релации.
+      </p>
+
+      <a
+        routerLink="/trips"
+        class="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[var(--button-color)] px-6 font-bold text-white shadow-lg transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--primary-button-hover-bg-color)] active:scale-97">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <span i18n="@@notFoundSearchTimetable">Пребарај возен ред</span>
+      </a>
+
+      <nav class="mt-8 border-t border-[var(--light-border-color)] pt-6" i18n-aria-label="@@notFoundOtherPagesAria" aria-label="Други страници">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li>
+            <a routerLink="/" class="inline-flex min-h-11 items-center font-semibold text-[var(--primary-text-color)] underline-offset-4 hover:underline" i18n="@@footerHome">Дома</a>
+          </li>
+          <li>
+            <a routerLink="/about" class="inline-flex min-h-11 items-center font-semibold text-[var(--primary-text-color)] underline-offset-4 hover:underline" i18n="@@navAbout">За Нас</a>
+          </li>
+          <li>
+            <a routerLink="/faq" class="inline-flex min-h-11 items-center font-semibold text-[var(--primary-text-color)] underline-offset-4 hover:underline" i18n="@@navFaq">Најчесто поставувани прашања</a>
+          </li>
+          <li>
+            <a routerLink="/contact" class="inline-flex min-h-11 items-center font-semibold text-[var(--primary-text-color)] underline-offset-4 hover:underline" i18n="@@navContact">Контакт</a>
+          </li>
+        </ul>
+      </nav>
+    </section>
+  </div>
+</div>
