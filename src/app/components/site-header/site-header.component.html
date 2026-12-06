@@ -36,6 +36,11 @@
                 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[var(--primary-color)]
                 after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100"
          i18n="@@navAbout">За Нас</a>
+      <a routerLink="partners" routerLinkActive="!text-[var(--primary-text-color)] after:scale-x-100" ariaCurrentWhenActive="page"
+         class="relative py-2 font-medium text-[var(--dark-text-color)] transition-colors hover:text-[var(--primary-text-color)]
+                after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[var(--primary-color)]
+                after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100"
+         i18n="@@navPartners">Партнери</a>
       <a routerLink="faq" routerLinkActive="!text-[var(--primary-text-color)] after:scale-x-100" ariaCurrentWhenActive="page"
          class="relative py-2 font-medium text-[var(--dark-text-color)] transition-colors hover:text-[var(--primary-text-color)]
                 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[var(--primary-color)]
@@ -193,6 +198,12 @@
        class="flex items-center gap-3 rounded-xl px-4 py-3 text-lg font-medium text-[var(--dark-text-color)] transition-colors hover:bg-[var(--light-background-color)]">
       <i class="fas fa-bus w-5 text-center text-[var(--primary-color)]"></i>
       <span i18n="@@navAbout">За Нас</span>
+    </a>
+    <a routerLink="partners" routerLinkActive="!bg-[var(--light-background-color)] !text-[var(--primary-text-on-tint-color)]" ariaCurrentWhenActive="page"
+       (click)="closeMobileMenu()"
+       class="flex items-center gap-3 rounded-xl px-4 py-3 text-lg font-medium text-[var(--dark-text-color)] transition-colors hover:bg-[var(--light-background-color)]">
+      <i class="fas fa-hand-holding-heart w-5 text-center text-[var(--primary-color)]"></i>
+      <span i18n="@@navPartners">Партнери</span>
     </a>
     <a routerLink="faq" routerLinkActive="!bg-[var(--light-background-color)] !text-[var(--primary-text-on-tint-color)]" ariaCurrentWhenActive="page"
        (click)="closeMobileMenu()"

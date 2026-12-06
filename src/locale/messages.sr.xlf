@@ -657,9 +657,53 @@
         <source>Темен режим</source>
         <target>Тамни режим</target>
       </trans-unit>
+      <trans-unit id="pageTitlePartners">
+        <source>Партнери | АД Галеб</source>
+        <target>Партнери | АД Галеб</target>
+      </trans-unit>
+      <trans-unit id="navPartners">
+        <source>Партнери</source>
+        <target>Партнери</target>
+      </trans-unit>
+      <trans-unit id="partnersPageTitle">
+        <source>Партнери и клиенти</source>
+        <target>Партнери и клијенти</target>
+      </trans-unit>
+      <trans-unit id="partnersPageIntro">
+        <source>Компаниите и организациите со кои секојдневно соработуваме и кои ни ја даваат својата доверба.</source>
+        <target>Компаније и организације са којима свакодневно сарађујемо и које нам указују поверење.</target>
+      </trans-unit>
+      <trans-unit id="partnersSectionTitle">
+        <source>Наши партнери</source>
+        <target>Наши партнери</target>
+      </trans-unit>
+      <trans-unit id="partnersSectionIntro">
+        <source>Соработници кои ни помагаат да ви обезбедиме подобро патување.</source>
+        <target>Сарадници који нам помажу да вам обезбедимо боље путовање.</target>
+      </trans-unit>
+      <trans-unit id="clientsSectionTitle">
+        <source>Задоволни клиенти</source>
+        <target>Задовољни клијенти</target>
+      </trans-unit>
+      <trans-unit id="clientsSectionIntro">
+        <source>Компании и организации кои редовно патуваат со нас.</source>
+        <target>Компаније и организације које редовно путују са нама.</target>
+      </trans-unit>
       <trans-unit id="opensInNewTab">
         <source>(се отвора во нов прозорец)</source>
         <target>(отвара се у новом прозору)</target>
+      </trans-unit>
+      <trans-unit id="partnerObiletDescription">
+        <source>Официјален партнер за онлајн продажба на билети.</source>
+        <target>Званични партнер за онлајн продају карата.</target>
+      </trans-unit>
+      <trans-unit id="partnersCtaTitle">
+        <source>Сакате да соработуваме?</source>
+        <target>Желите да сарађујемо?</target>
+      </trans-unit>
+      <trans-unit id="partnersCtaText">
+        <source>Ако сакате да станете наш партнер или ви треба превоз за вашата компанија, контактирајте нѐ.</source>
+        <target>Ако желите да постанете наш партнер или вам треба превоз за вашу компанију, контактирајте нас.</target>
       </trans-unit>
       <trans-unit id="songTitle">
         <source>Имаме и своја песна</source>

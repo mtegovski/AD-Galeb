@@ -56,6 +56,13 @@ export const routes: Routes = [
         .then(m => m.AboutUsComponent),
   },
   {
+    path: 'partners',
+    title: $localize`:@@pageTitlePartners:Партнери | АД Галеб`,
+    loadComponent: () =>
+      import('./components/partners/partners.component')
+        .then(m => m.PartnersComponent),
+  },
+  {
     path: 'contact',
     title: $localize`:@@pageTitleContact:Контакт | АД Галеб`,
     data: {

@@ -1,0 +1,120 @@
+<div class="bg-gradient-to-br from-[var(--page-color)] to-[var(--light-background-color)] py-14 sm:py-20">
+  <div class="container mx-auto px-4 max-w-5xl space-y-8">
+    <section class="bg-[var(--surface-color)] border border-[var(--light-border-color)] rounded-2xl p-7 sm:p-10">
+      <h1 class="text-4xl sm:text-5xl font-bold text-[var(--dark-text-color)] mb-5" i18n="@@partnersPageTitle">
+        Партнери и клиенти
+      </h1>
+
+      <p class="max-w-prose text-lg text-[var(--gray-text-color)] leading-relaxed" i18n="@@partnersPageIntro">
+        Компаниите и организациите со кои секојдневно соработуваме и кои ни ја даваат својата доверба.
+      </p>
+    </section>
+
+    <!-- Partners: few, each with a role, so one full-width row per partner -->
+    @if (partners.length) {
+      <section class="bg-[var(--surface-color)] border border-[var(--light-border-color)] rounded-2xl p-7 sm:p-10" aria-labelledby="partners-title">
+        <h2 id="partners-title" class="text-3xl font-bold text-[var(--dark-text-color)] mb-2" i18n="@@partnersSectionTitle">
+          Наши партнери
+        </h2>
+        <p class="max-w-prose text-[var(--gray-text-color)] leading-relaxed mb-6" i18n="@@partnersSectionIntro">
+          Соработници кои ни помагаат да ви обезбедиме подобро патување.
+        </p>
+
+        <ul class="divide-y divide-[var(--light-border-color)] border-y border-[var(--light-border-color)]">
+          @for (partner of partners; track partner.name) {
+            <li class="grid gap-4 py-6 sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:items-center sm:gap-6">
+              <ng-container *ngTemplateOutlet="logo; context: { $implicit: partner, size: 'h-16 w-24' }" />
+
+              <div>
+                <h3 class="break-words text-xl font-bold text-[var(--dark-text-color)]" translate="no">{{ partner.name }}</h3>
+                @if (partner.description) {
+                  <p class="mt-1 max-w-prose text-[var(--gray-text-color)] leading-relaxed">{{ partner.description }}</p>
+                }
+              </div>
+
+              @if (partner.url) {
+                <a
+                  [href]="partner.url"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex min-h-11 items-center gap-2 justify-self-start font-semibold text-[var(--primary-text-color)] underline-offset-4 hover:underline">
+                  <span class="[overflow-wrap:anywhere]" translate="no">{{ hostname(partner.url) }}</span>
+                  <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
+                  <span class="sr-only" i18n="@@opensInNewTab">(се отвора во нов прозорец)</span>
+                </a>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- Clients: potentially many, so one continuous logo wall with shared borders.
+         Each cell draws its right/bottom border and overlaps the next by 1px; the wall's
+         own border and overflow-hidden clip the doubled edges on the outside. -->
+    @if (clients.length) {
+      <section class="bg-[var(--surface-color)] border border-[var(--light-border-color)] rounded-2xl p-7 sm:p-10" aria-labelledby="clients-title">
+        <h2 id="clients-title" class="text-3xl font-bold text-[var(--dark-text-color)] mb-2" i18n="@@clientsSectionTitle">
+          Задоволни клиенти
+        </h2>
+        <p class="max-w-prose text-[var(--gray-text-color)] leading-relaxed mb-6" i18n="@@clientsSectionIntro">
+          Компании и организации кои редовно патуваат со нас.
+        </p>
+
+        <ul class="grid grid-cols-2 overflow-hidden rounded-xl border border-[var(--light-border-color)] sm:grid-cols-3 lg:grid-cols-4">
+          @for (client of clients; track client.name) {
+            <li class="-mr-px -mb-px border-r border-b border-[var(--light-border-color)]">
+              @if (client.url) {
+                <a
+                  [href]="client.url"
+                  target="_blank"
+                  rel="noopener"
+                  class="group flex h-full flex-col items-center gap-3 p-6 text-center focus-visible:-outline-offset-4">
+                  <ng-container *ngTemplateOutlet="logo; context: { $implicit: client, size: 'h-14 w-28' }" />
+                  <span class="break-words text-sm font-semibold text-[var(--dark-text-color)] underline-offset-4 group-hover:underline" translate="no">{{ client.name }}</span>
+                  <span class="sr-only" i18n="@@opensInNewTab">(се отвора во нов прозорец)</span>
+                </a>
+              } @else {
+                <div class="flex h-full flex-col items-center gap-3 p-6 text-center">
+                  <ng-container *ngTemplateOutlet="logo; context: { $implicit: client, size: 'h-14 w-28' }" />
+                  <span class="break-words text-sm font-semibold text-[var(--dark-text-color)]" translate="no">{{ client.name }}</span>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <section class="flex flex-col items-start gap-5 rounded-2xl bg-[var(--button-color)] p-7 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold mb-2" i18n="@@partnersCtaTitle">Сакате да соработуваме?</h2>
+        <p class="max-w-prose text-white/90 leading-relaxed" i18n="@@partnersCtaText">
+          Ако сакате да станете наш партнер или ви треба превоз за вашата компанија, контактирајте нѐ.
+        </p>
+      </div>
+      <a
+        routerLink="/contact"
+        class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-[var(--primary-button-hover-bg-color)] shadow-sm transition-[box-shadow,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:shadow-md active:scale-97">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        <span i18n="@@contactPageTitle">Контактирајте нѐ</span>
+      </a>
+    </section>
+  </div>
+</div>
+
+<!-- A company's logo on a white tile (logos are drawn for white, in both themes),
+     or its initials on the pale tint so a missing logo doesn't outshine real ones.
+     The name is always shown next to it, so the logo itself is decorative. -->
+<ng-template #logo let-company let-size="size">
+  @if (company.logo) {
+    <span class="relative block shrink-0 overflow-hidden rounded-lg bg-white {{ size }}">
+      <img [ngSrc]="company.logo" alt="" fill class="object-contain p-2">
+    </span>
+  } @else {
+    <span
+      class="flex shrink-0 items-center justify-center rounded-lg bg-[var(--light-background-color)] font-heading text-xl font-bold text-[var(--primary-text-on-tint-color)] {{ size }}"
+      aria-hidden="true"
+      translate="no">{{ initials(company.name) }}</span>
+  }
+</ng-template>
