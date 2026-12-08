@@ -697,6 +697,30 @@
         <source>Официјален партнер за онлајн продажба на билети.</source>
         <target>Official partner for online ticket sales.</target>
       </trans-unit>
+      <trans-unit id="clientFfm">
+        <source>Фудбалска федерација на Македонија</source>
+        <target>Football Federation of Macedonia</target>
+      </trans-unit>
+      <trans-unit id="clientVisPoj">
+        <source>Вис Пој</source>
+        <target>Vis Poj</target>
+      </trans-unit>
+      <trans-unit id="clientKomercijalnaBanka">
+        <source>Комерцијална банка</source>
+        <target>Komercijalna banka</target>
+      </trans-unit>
+      <trans-unit id="clientGrkOhrid">
+        <source>ГРК Охрид</source>
+        <target>GRK Ohrid</target>
+      </trans-unit>
+      <trans-unit id="clientGfkOhrid">
+        <source>ГФК Охрид</source>
+        <target>GFK Ohrid</target>
+      </trans-unit>
+      <trans-unit id="clientGkkOhrid">
+        <source>ГКК Охрид</source>
+        <target>GKK Ohrid</target>
+      </trans-unit>
       <trans-unit id="partnersCtaTitle">
         <source>Сакате да соработуваме?</source>
         <target>Want to work with us?</target>
