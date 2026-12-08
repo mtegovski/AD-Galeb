@@ -30,6 +30,8 @@
 		<java.version>25</java.version>
 		<bucket4j.version>8.23.0</bucket4j.version>
 		<shedlock.version>7.12.0</shedlock.version>
+		<zxing.version>3.5.4</zxing.version>
+		<openpdf.version>4.0.0</openpdf.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -92,6 +94,18 @@
 			<groupId>net.javacrumbs.shedlock</groupId>
 			<artifactId>shedlock-provider-jdbc-template</artifactId>
 			<version>${shedlock.version}</version>
+		</dependency>
+		<!-- QR codes on tickets (core only: the image is written with ImageIO) -->
+		<dependency>
+			<groupId>com.google.zxing</groupId>
+			<artifactId>core</artifactId>
+			<version>${zxing.version}</version>
+		</dependency>
+		<!-- Ticket PDFs -->
+		<dependency>
+			<groupId>com.github.librepdf</groupId>
+			<artifactId>openpdf</artifactId>
+			<version>${openpdf.version}</version>
 		</dependency>
 
 		<dependency>

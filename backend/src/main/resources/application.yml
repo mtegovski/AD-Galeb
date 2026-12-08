@@ -1,6 +1,12 @@
 # Production settings. Secrets and server-specific values come from environment variables,
 # set in /etc/galeb-booking/env on the VPS (see deploy/env.example and docs/online-booking.md §15–16).
 spring:
+  messages:
+    # messages.properties (English), messages_mk, messages_sr: ticket emails and PDFs
+    basename: messages
+    encoding: UTF-8
+    # A missing key falls back to English, never to the server's own locale
+    fallback-to-system-locale: false
   application:
     name: galeb-booking
   datasource:
@@ -86,6 +92,13 @@ booking:
     # Must be well past the bank page's session timeout (open question: ask the bank)
     give-up-after: 60m
     batch-size: 50
-  # Scheduled jobs (reconciliation; email retries in phase 4). Off in tests, which run them directly.
+  tickets:
+    # Generate with: openssl genpkey -algorithm ed25519 -out key.pem; then the base64 of
+    #   openssl pkey -in key.pem -outform DER        (signing key, PKCS#8) and
+    #   openssl pkey -in key.pem -pubout -outform DER (public key, X.509)
+    signing-key: ${TICKET_SIGNING_KEY}
+    # Comma-separated; while replacing the signing key, keep the old public key here too
+    public-keys: ${TICKET_PUBLIC_KEYS}
+  # Scheduled jobs (reconciliation, ticket delivery). Off in tests, which run them directly.
   jobs:
     enabled: true

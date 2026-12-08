@@ -2,10 +2,14 @@ package mk.galeb.booking.order;
 
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 import mk.galeb.booking.booking.BookingRules;
 import mk.galeb.booking.booking.Departure;
 import mk.galeb.booking.common.BookingException;
+import mk.galeb.booking.ticket.EmailLog;
+import mk.galeb.booking.ticket.TicketRepository;
+import mk.galeb.booking.ticket.TicketTexts;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,9 +25,19 @@ class OrderQueryController {
 
 	private final BookingRules rules;
 
-	OrderQueryController(OrderRepository orders, BookingRules rules) {
+	private final TicketRepository tickets;
+
+	private final EmailLog emails;
+
+	private final TicketTexts texts;
+
+	OrderQueryController(OrderRepository orders, BookingRules rules, TicketRepository tickets, EmailLog emails,
+			TicketTexts texts) {
 		this.orders = orders;
 		this.rules = rules;
+		this.tickets = tickets;
+		this.emails = emails;
+		this.texts = texts;
 	}
 
 	/** The random public id is the key to the order: whoever has it may see it */
@@ -43,13 +57,24 @@ class OrderQueryController {
 			// The order still stands; only the arrival time can't be shown
 		}
 
+		boolean issued = order.status() == OrderStatus.ISSUED;
 		return new OrderView(order.status(), order.runId(), order.toCity(), order.travelDate(),
 				order.departureTime(), arrivalTime, arrivalDayOffset, order.amountMkd(), maskEmail(order.email()),
 				order.status() == OrderStatus.PENDING ? order.heldUntil().toInstant(ZoneOffset.UTC) : null,
 				orders.passengers(order.id())
 					.stream()
 					.map(p -> new OrderView.Passenger(p.name(), p.type(), p.fare(), p.priceMkd()))
-					.toList());
+					.toList(),
+				emails.latestStatus(order.id()).map(Enum::name).orElse(null), issued ? ticketsOf(order) : null,
+				issued ? texts.pdfUrl(order.publicId()) : null);
+	}
+
+	private List<OrderView.Ticket> ticketsOf(OrderRepository.OrderRow order) {
+		return tickets.ofOrder(order.id())
+			.stream()
+			.map(t -> new OrderView.Ticket(t.ticketNo(), t.name(), t.type(), t.fare(), t.returnValidUntil(),
+					texts.qrUrl(t.token()), texts.ticketPage(order.locale(), t.token())))
+			.toList();
 	}
 
 	/** "customer@example.com" → "c••••••r@example.com": enough to recognise, not to harvest */

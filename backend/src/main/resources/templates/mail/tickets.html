@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!--/* Ticket email. Table layout and inline styles, so it renders in Outlook and Gmail.
+     QR images are inline parts (cid:), which Gmail and Outlook show; data: images they block. */-->
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}" lang="mk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title th:text="${subject}">Your tickets</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f3f6fa;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f6fa;">
+<tr>
+<td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
+       style="width:100%; max-width:600px; background-color:#ffffff; border:1px solid #e0e0e0; font-family:Arial, Helvetica, sans-serif; color:#212121;">
+
+  <tr>
+    <td style="background-color:#0d47a1; padding:20px 24px; color:#ffffff;">
+      <div style="font-size:14px; letter-spacing:0.5px;" th:text="#{company.name}">АД Галеб Охрид</div>
+      <div style="font-size:24px; font-weight:bold; margin-top:4px;" th:text="#{mail.title}">Your tickets</div>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="padding:24px 24px 8px 24px; font-size:15px; line-height:22px;">
+      <p style="margin:0 0 16px 0;" th:text="#{mail.intro}">Thank you…</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:14px; line-height:20px;">
+        <tr>
+          <td style="padding:4px 0; color:#616161; width:45%;" th:text="#{mail.reference}">Booking reference</td>
+          <td style="padding:4px 0; font-weight:bold;" th:text="${reference}">GLB…</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0; color:#616161;" th:text="#{mail.status}">Status</td>
+          <td style="padding:4px 0; font-weight:bold; color:#1b5e20;" th:text="#{mail.status.paid}">Paid</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0; color:#616161;" th:text="#{mail.route}">Route</td>
+          <td style="padding:4px 0; font-weight:bold;" th:text="${fromCity} + ' → ' + ${toCity}">Охрид → Белград</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0; color:#616161;" th:text="#{mail.date}">Date</td>
+          <td style="padding:4px 0; font-weight:bold;" th:text="${date}">20.12.2026</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0; color:#616161;" th:text="#{mail.departure(${fromCity})}">Departure</td>
+          <td style="padding:4px 0; font-weight:bold;" th:text="${departureTime}">17:45</td>
+        </tr>
+        <tr th:if="${boardingLabel != null or mapUrl != null}">
+          <td style="padding:4px 0; color:#616161;" th:text="#{mail.boarding}">Boarding point</td>
+          <td style="padding:4px 0;">
+            <span th:if="${boardingLabel != null}" th:text="${boardingLabel}">Bus station</span>
+            <a th:if="${mapUrl != null}" th:href="${mapUrl}" style="color:#1565c0;" th:text="#{mail.map}">Open map</a>
+          </td>
+        </tr>
+        <tr th:if="${arrivalTime != null}">
+          <td style="padding:4px 0; color:#616161;" th:text="#{mail.arrival}">Arrival</td>
+          <td style="padding:4px 0; font-weight:bold;">
+            <span th:text="${arrivalTime}">04:30</span>
+            <span th:if="${nextDay}" style="font-weight:normal;" th:text="#{mail.nextDay}">(+1 day)</span>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <tr th:each="ticket : ${tickets}">
+    <td style="padding:8px 24px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+             style="border:2px dashed #90caf9; background-color:#f8fbff;">
+        <tr>
+          <td align="center" style="padding:16px 16px 4px 16px;">
+            <img th:src="'cid:' + ${ticket.cid}" src="cid:qr" width="220" height="220" alt="QR"
+                 style="display:block; width:220px; height:220px; border:0;">
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:0 16px 12px 16px; font-family:'Courier New', Courier, monospace; font-size:20px; font-weight:bold; letter-spacing:2px;"
+              th:text="${ticket.ticketNo}">GL7K3M9QX2</td>
+        </tr>
+        <tr>
+          <td style="padding:0 16px 16px 16px; font-size:14px; line-height:20px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="padding:2px 0; color:#616161; width:45%;" th:text="#{ticket.passenger}">Passenger</td>
+                <td style="padding:2px 0; font-weight:bold;" th:text="${ticket.name}">Ana Petrovska</td>
+              </tr>
+              <tr>
+                <td style="padding:2px 0; color:#616161;" th:text="#{ticket.type}">Type</td>
+                <td style="padding:2px 0;">
+                  <span th:text="${ticket.type}">Adult</span>
+                  <strong th:if="${ticket.needsId}" style="color:#b71c1c;" th:text="'· ' + #{ticket.checkId}">· ID required</strong>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:2px 0; color:#616161;" th:text="#{ticket.fare}">Fare</td>
+                <td style="padding:2px 0;" th:text="${ticket.fare}">Return, valid until …</td>
+              </tr>
+              <tr>
+                <td style="padding:2px 0; color:#616161;" th:text="#{ticket.price}">Price</td>
+                <td style="padding:2px 0;" th:text="${ticket.price}">3.525 ден.</td>
+              </tr>
+            </table>
+            <p style="margin:12px 0 0 0;">
+              <a th:href="${ticket.viewUrl}" style="color:#1565c0;" th:text="#{ticket.showDriver}">Show this QR code to the driver.</a>
+            </p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="padding:16px 24px 0 24px; font-size:15px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="padding:8px 0; border-top:1px solid #e0e0e0; font-weight:bold;" th:text="#{mail.total}">Total paid</td>
+          <td align="right" style="padding:8px 0; border-top:1px solid #e0e0e0; font-weight:bold;" th:text="${total}">7.050 ден.</td>
+        </tr>
+        <tr th:if="${bankRef != null}">
+          <td style="padding:0 0 8px 0; color:#616161; font-size:13px;" th:text="#{mail.bankRef}">Bank reference</td>
+          <td align="right" style="padding:0 0 8px 0; color:#616161; font-size:13px;" th:text="${bankRef}">123456</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="padding:8px 24px 8px 24px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="background-color:#1e88e5; border-radius:4px;">
+            <a th:href="${ordersPage}" style="display:inline-block; padding:12px 20px; color:#ffffff; font-size:15px; font-weight:bold; text-decoration:none;"
+               th:text="#{mail.viewOnline}">View your tickets online</a>
+          </td>
+        </tr>
+      </table>
+      <p style="margin:12px 0 0 0; font-size:14px; line-height:20px;">
+        <span th:text="#{mail.attached}">Your tickets are also attached as a PDF.</span>
+        <a th:href="${pdfUrl}" style="color:#1565c0;" th:text="#{mail.downloadPdf}">Download PDF</a>
+      </p>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="padding:16px 24px; font-size:14px; line-height:20px;">
+      <div style="font-weight:bold; margin-bottom:6px;" th:text="#{mail.notes.title}">Good to know</div>
+      <ul style="margin:0; padding-left:20px;">
+        <li style="margin-bottom:4px;" th:text="#{mail.notes.early}">Be there 15–20 minutes early.</li>
+        <li style="margin-bottom:4px;" th:if="${anyNeedsId}" th:text="#{mail.notes.id}">Student and child tickets need ID.</li>
+        <li style="margin-bottom:4px;" th:if="${anyReturn}" th:text="#{mail.notes.return}">Show the same QR code on the way back.</li>
+      </ul>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="padding:16px 24px 24px 24px; background-color:#f5f5f5; font-size:13px; line-height:19px; color:#616161;">
+      <div th:text="#{mail.contact}">Questions? Call +389 46 260 339 or write to info@galeb.mk.</div>
+      <div style="margin-top:8px;">
+        <a th:href="${termsUrl}" style="color:#616161;" th:text="#{mail.terms}">Terms of sale</a>
+        &nbsp;·&nbsp;
+        <a th:href="${refundsUrl}" style="color:#616161;" th:text="#{mail.refunds}">Refund policy</a>
+      </div>
+      <div style="margin-top:8px;"><span th:text="#{company.name}">АД Галеб Охрид</span> · galeb.mk</div>
+      <div style="margin-top:8px; font-size:12px;" th:text="#{mail.automatic}">This email was sent automatically.</div>
+    </td>
+  </tr>
+
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>

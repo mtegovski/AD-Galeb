@@ -29,3 +29,7 @@ booking:
     mode: test
   turnstile:
     enabled: false
+  # Throwaway Ed25519 pair for development and tests only (TestProperties has the same)
+  tickets:
+    signing-key: MC4CAQAwBQYDK2VwBCIEIBltzJim93P6xeATO4v5tTsycZaz84eZcA/acpBokdij
+    public-keys: MCowBQYDK2VwAyEAhpkj6frru+yOY63V2urEwtWyii7Byt59iPcLw1rs4I0=

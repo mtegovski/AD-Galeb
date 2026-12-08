@@ -13,10 +13,16 @@ import mk.galeb.booking.config.BookingProperties.GatewayMode;
 import mk.galeb.booking.config.BookingProperties.GatewayType;
 import mk.galeb.booking.config.BookingProperties.RateLimit;
 import mk.galeb.booking.config.BookingProperties.Reconciliation;
+import mk.galeb.booking.config.BookingProperties.Tickets;
 import mk.galeb.booking.config.BookingProperties.Turnstile;
 
 /** Settings for unit tests, matching application.yml's defaults, with a few to change per test. */
 public final class TestProperties {
+
+	/** Throwaway Ed25519 pair for development and tests (also in application-dev/-test.yml) */
+	public static final String TEST_SIGNING_KEY = "MC4CAQAwBQYDK2VwBCIEIBltzJim93P6xeATO4v5tTsycZaz84eZcA/acpBokdij";
+
+	public static final String TEST_PUBLIC_KEY = "MCowBQYDK2VwAyEAhpkj6frru+yOY63V2urEwtWyii7Byt59iPcLw1rs4I0=";
 
 	private int defaultQuota = 10;
 
@@ -38,6 +44,8 @@ public final class TestProperties {
 
 	private Turnstile turnstile = new Turnstile(false, null,
 			URI.create("https://challenges.cloudflare.com/turnstile/v0/siteverify"));
+
+	private Tickets tickets = new Tickets(TEST_SIGNING_KEY, List.of(TEST_PUBLIC_KEY));
 
 	public static BookingProperties defaults() {
 		return new TestProperties().build();
@@ -97,13 +105,19 @@ public final class TestProperties {
 		return this;
 	}
 
+	public TestProperties tickets(String signingKey, List<String> publicKeys) {
+		this.tickets = new Tickets(signingKey, publicKeys);
+		return this;
+	}
+
 	public BookingProperties build() {
 		return new BookingProperties(URI.create("https://galeb.mk"), URI.create("https://api.galeb.mk"),
 				List.of("https://galeb.mk"), defaultQuota, salesCutoff, bookingWindowDays, Duration.ofMinutes(15),
 				maxTicketsPerOrder, 30, childDiscount, childRounding, closedDates, serviceUntil,
 				"АД Галеб <tickets@galeb.mk>", "info@galeb.mk",
 				new Gateway(GatewayType.FAKE, GatewayMode.TEST, null, null, null, null, null, null, null),
-				turnstile, rateLimit, new Reconciliation(Duration.ofMinutes(10), Duration.ofMinutes(60), 50));
+				turnstile, rateLimit, new Reconciliation(Duration.ofMinutes(10), Duration.ofMinutes(60), 50),
+				tickets);
 	}
 
 }

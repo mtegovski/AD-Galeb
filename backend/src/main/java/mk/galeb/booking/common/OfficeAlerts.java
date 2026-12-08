@@ -73,6 +73,19 @@ public class OfficeAlerts {
 				""".formatted(publicId, outcome));
 	}
 
+	/** A paid order's tickets could not be emailed, after every retry */
+	public void ticketEmailFailed(String publicId, String email, int attempts, String error) {
+		send("Online booking: tickets of order " + publicId + " not emailed", """
+				The tickets of a paid order could not be emailed after %d attempts.
+				The customer can still see them on the website's result page.
+				Check the address and resend them from the admin, or send them by hand.
+
+				Order:    %s
+				Customer: %s
+				Error:    %s
+				""".formatted(attempts, publicId, email, error));
+	}
+
 	/** Status checks with the bank failed; sent at most hourly while it lasts */
 	public void reconciliationFailed(int failed, int checked) {
 		sendAtMostHourly("reconciliation", "Online booking: payment status checks are failing", """

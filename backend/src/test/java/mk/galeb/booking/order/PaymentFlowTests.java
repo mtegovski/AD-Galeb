@@ -20,7 +20,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+import mk.galeb.booking.CapturedMail;
 import mk.galeb.booking.PaidEventsRecorder;
+import mk.galeb.booking.TestDatabase;
 import mk.galeb.booking.TestcontainersConfiguration;
 import mk.galeb.booking.booking.FareType;
 import mk.galeb.booking.booking.PassengerType;
@@ -44,11 +46,12 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 /**
  * Payment results (bank return, status checks) against a real MySQL with the fake gateway: every
  * path of docs/online-booking.md §8, repeats, late payments and the return racing the status check.
+ * A paid order's tickets are issued at once, so a fitting payment ends in ISSUED.
  */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Import({ TestcontainersConfiguration.class, PaidEventsRecorder.class })
+@Import({ TestcontainersConfiguration.class, PaidEventsRecorder.class, CapturedMail.class })
 @Testcontainers(disabledWithoutDocker = true)
 class PaymentFlowTests {
 
@@ -82,10 +85,7 @@ class PaymentFlowTests {
 
 	@BeforeEach
 	void cleanDatabase() {
-		jdbc.sql("DELETE FROM payment_events").update();
-		jdbc.sql("DELETE FROM order_passengers").update();
-		jdbc.sql("DELETE FROM orders").update();
-		jdbc.sql("DELETE FROM run_quota").update();
+		TestDatabase.clean(jdbc);
 		paidEvents.clear();
 		travelDate = SkopjeTime.today(clock).plusDays(7);
 	}
@@ -147,7 +147,7 @@ class PaymentFlowTests {
 				.andExpect(header().string("Location", SITE + "/en/book/result?order=" + order.orderId()));
 
 			Map<String, Object> row = row(order);
-			assertThat(row).containsEntry("status", "PAID").containsEntry("gateway_ref", "FAKE-" + gatewayId(order));
+			assertThat(row).containsEntry("status", "ISSUED").containsEntry("gateway_ref", "FAKE-" + gatewayId(order));
 			assertThat(row.get("paid_at")).isNotNull();
 			assertThat(jdbc.sql("SELECT hash_valid FROM payment_events WHERE kind = 'return'").query(Boolean.class)
 				.single()).isTrue();
@@ -200,7 +200,7 @@ class PaymentFlowTests {
 				.andExpect(status().isSeeOther())
 				.andExpect(header().string("Location", SITE + "/en/book/result?order=" + order.orderId()));
 
-			assertThat(orderStatus(order)).isEqualTo("PAID");
+			assertThat(orderStatus(order)).isEqualTo("ISSUED");
 			assertThat(paidEvents.countFor(order.orderId())).isEqualTo(1);
 		}
 
@@ -233,7 +233,7 @@ class PaymentFlowTests {
 
 			mvc.perform(form("/payments/return", result(order, true)));
 
-			assertThat(orderStatus(order)).isEqualTo("PAID");
+			assertThat(orderStatus(order)).isEqualTo("ISSUED");
 		}
 
 		@Test
@@ -267,7 +267,7 @@ class PaymentFlowTests {
 			ReconciliationJob.Summary summary = reconciliation.reconcile();
 
 			assertThat(summary.paid).isEqualTo(1);
-			assertThat(row(order)).containsEntry("status", "PAID").containsEntry("gateway_ref", "FAKE-" + gatewayId(order));
+			assertThat(row(order)).containsEntry("status", "ISSUED").containsEntry("gateway_ref", "FAKE-" + gatewayId(order));
 			assertThat(jdbc.sql("SELECT COUNT(*) FROM payment_events WHERE kind = 'status_check'")
 				.query(Integer.class).single()).isEqualTo(1);
 		}
@@ -336,7 +336,7 @@ class PaymentFlowTests {
 			mvc.perform(form("/payments/return", result(order, true)));
 
 			Map<String, Object> row = row(order);
-			assertThat(row).containsEntry("status", "PAID").containsEntry("gateway_ref", "FAKE-" + gatewayId(order));
+			assertThat(row).containsEntry("status", "ISSUED").containsEntry("gateway_ref", "FAKE-" + gatewayId(order));
 			assertThat(paidEvents.countFor(order.orderId())).isEqualTo(1);
 		}
 
@@ -394,7 +394,7 @@ class PaymentFlowTests {
 					viaCheck.get();
 				}
 
-				assertThat(orderStatus(order)).isEqualTo("PAID");
+				assertThat(orderStatus(order)).isEqualTo("ISSUED");
 				assertThat(paidEvents.countFor(order.orderId())).isEqualTo(1);
 			}
 		}
@@ -436,17 +436,22 @@ class PaymentFlowTests {
 				.andExpect(jsonPath("$.heldUntil").exists())
 				.andExpect(jsonPath("$.passengers.length()").value(2))
 				.andExpect(jsonPath("$.passengers[0].type").value("adult"))
-				.andExpect(jsonPath("$.passengers[0].fare").value("one_way"));
+				.andExpect(jsonPath("$.passengers[0].fare").value("one_way"))
+				.andExpect(jsonPath("$.tickets").doesNotExist())
+				.andExpect(jsonPath("$.pdfUrl").doesNotExist())
+				.andExpect(jsonPath("$.emailStatus").doesNotExist());
 		}
 
 		@Test
-		void showsAPaidOrderWithoutAHold() throws Exception {
+		void showsAPaidOrderWithItsTicketsAndNoHold() throws Exception {
 			CreatedOrder order = order(1);
 			mvc.perform(form("/payments/return", result(order, true)));
 
 			mvc.perform(get("/orders/" + order.orderId()))
-				.andExpect(jsonPath("$.status").value("PAID"))
-				.andExpect(jsonPath("$.heldUntil").doesNotExist());
+				.andExpect(jsonPath("$.status").value("ISSUED"))
+				.andExpect(jsonPath("$.heldUntil").doesNotExist())
+				.andExpect(jsonPath("$.tickets.length()").value(1))
+				.andExpect(jsonPath("$.pdfUrl").value("http://localhost:8080/orders/" + order.orderId() + "/tickets.pdf"));
 		}
 
 		@Test

@@ -314,19 +314,20 @@ backend/
     quota/         QuotaService
     payment/       PaymentGateway, CpayGateway, NestpayGateway, PaymentForm, GatewayResult,
                    PaymentController, PaymentEventRepository, ReconciliationJob
-    ticket/        Ticket, TicketCoupon, TicketService, TicketTokenSigner, TicketNumberGenerator,
-                   QrCodeRenderer, TicketPdfRenderer, TicketController
-    mail/          TicketMailer, EmailLog, EmailRetryJob, DailyReportJob
+    ticket/        TicketIssuer, TicketRepository, TicketTokenSigner, TicketNumbers,
+                   QrCodeRenderer, TicketPdfRenderer, TicketTexts, TicketController,
+                   TicketMailer, EmailLog, TicketDeliveryJob, TicketResends
+    mail/          DailyReportJob (phase 6)
     staff/         StaffUser, StaffUserDetailsService, ScanService, ScanController,
                    ManifestController, AdminController
     common/        ApiError, ApiExceptionHandler, RateLimitFilter, TurnstileVerifier, Masking
   src/main/resources/
     application.yml
     application-dev.yml
-    db/migration/V1__init.sql
+    db/migration/V1__init.sql, V2__…, V3__ticket_delivery.sql
     timetable.json
-    fonts/OpenSans-Regular.ttf, OpenSans-Bold.ttf
-    messages_mk.properties, messages_en.properties, messages_sr.properties
+    fonts/OpenSans-Regular.ttf, OpenSans-Bold.ttf, OFL.txt (the fonts' licence)
+    messages.properties (English, also the fallback), messages_mk.properties, messages_sr.properties
     templates/mail/tickets.html, tickets.txt
     templates/staff/login.html, scan.html, manifest.html, orders.html
     static/staff/scan.js
@@ -741,8 +742,13 @@ Same checks as the return. Answers in whatever format the gateway expects.
 }
 ```
 
-`tickets` is returned only when the status is `ISSUED`. `publicId` is random (128 bits) and works
-as the key to the order.
+`tickets` and `pdfUrl` are returned only when the status is `ISSUED`; `emailStatus` is the latest
+ticket email's (`QUEUED` while being sent or retried, `SENT`, `FAILED`). `publicId` is random
+(128 bits) and works as the key to the order.
+
+Errors of the ticket endpoints below: `404 ORDER_NOT_FOUND`, `404 TICKET_NOT_FOUND` (forged and
+unknown tokens alike; the signature is checked before the database), `409 NOT_ISSUED` (PDF or
+resend before the tickets exist), `429 RESEND_LIMIT`.
 
 #### Other public endpoints
 
@@ -782,7 +788,10 @@ the sitemap, and their cookies never leave `api.galeb.mk`.
 G1.<base64url(ticket id, 16 random bytes)>.<base64url(Ed25519 signature of "G1." + id)>
 ```
 
-- About 110 characters, which fits easily in a QR code (error correction level M, ZXing).
+- Exactly 112 characters (`G1.` + 22 + `.` + 86), which fits easily in a QR code (error
+  correction level M, ZXing).
+- **What is signed:** the ASCII bytes of everything before the second dot, i.e.
+  `"G1." + base64url(id)`. base64url is without padding. The offline scanner checks exactly this.
 - **Ed25519** (built into the JDK): the backend signs with the private key. The scanner can check
   a ticket **offline** with the public key, which can't be used to make tickets.
 - The token contains no personal data. Everything else is looked up on the server.
@@ -856,15 +865,29 @@ The volume is small: at most 8 departures × quota per day.
 - Attachment: a PDF with the same tickets, one per page.
 - Both an HTML and a plain-text version. Use simple table-based HTML so it renders in Outlook.
 
-Sending happens after the database transaction commits (`@TransactionalEventListener` and
-`@Async`). Failures are retried up to 5 times with increasing delays (`EmailRetryJob`) and shown
-in the admin.
+How it runs:
+- `TicketIssuer` listens for `OrderPaid` (published after the payment commits). In one
+  transaction, with the order row locked and only while it is `PAID`: a ticket per passenger
+  (unique per passenger in the database), its coupons, `PAID → ISSUED`, and an `email_log` row.
+  It's database work only, so the bank return's redirect isn't held up.
+- After the commit the email is sent on a virtual thread; the QR images and PDF are made then.
+  A sender claims its `email_log` row by moving `next_attempt_at` forward, so two senders never
+  send the same row.
+- A failed send is tried again after 1, 5, 15 and 60 minutes; after the 5th failure the row is
+  `FAILED` and the office gets an alert. The result page still shows the tickets.
+- `TicketDeliveryJob` (every minute, ShedLock) sends emails that are due and issues orders left
+  `PAID` for over a minute (the app stopped between payment and tickets).
+- Resend: `POST /orders/{publicId}/resend`, only for `ISSUED` orders, always to the order's own
+  address, at most 3 per hour (counted with the order row locked).
+- The subject, From name and text are UTF-8 (MIME-encoded headers). Dates use a fixed
+  `dd.MM.yyyy`, not the JDK's locale formats.
 
 ### PDF
 
-OpenPDF, one A4 or A6 page per ticket, with the same content as the email block and a large QR.
-**Embed a TTF with Cyrillic glyphs** (`fonts/OpenSans-*.ttf`, the site's body font). The
-standard PDF fonts can't show Macedonian or Serbian text.
+OpenPDF, one A6 page per ticket, with the same content as the email block and a large QR.
+**Embed a TTF with Cyrillic glyphs** (`fonts/OpenSans-*.ttf`, the site's body font, Identity-H).
+The standard PDF fonts can't show Macedonian or Serbian text. Open Sans has no arrow (→), so the
+PDF writes routes with an en dash (Охрид – Скопје); the email keeps the arrow.
 
 ---
 
@@ -1360,13 +1383,16 @@ seat give one `201` and one `409`.
 **Done when:** in the bank's test environment, an approved payment, a declined payment, a
 cancellation and a closed tab all end in the right status.
 
-### Phase 4: tickets, QR, PDF, email (≈ 4 days alone)
+### Phase 4: tickets, QR, PDF, email (≈ 4 days alone): built and tested 2026-12-08; real-mailbox check pending
 
-- [ ] `TicketService`: ticket numbers, coupons; `TicketTokenSigner` (Ed25519)
-- [ ] `QrCodeRenderer`, `TicketPdfRenderer` (embedded font), `TicketController`, PDF endpoint
-- [ ] Thymeleaf email templates mk/en/sr (HTML and plain text), inline QR, PDF attachment,
-      `email_log`, `EmailRetryJob`, resend endpoint
-- [ ] PAID → ISSUED after the tickets are created; email after commit
+- [x] `TicketIssuer`: ticket numbers, coupons; `TicketTokenSigner` (Ed25519, checks at startup
+      that its public key is accepted)
+- [x] `QrCodeRenderer`, `TicketPdfRenderer` (embedded font), `TicketController`, PDF endpoint
+- [x] Thymeleaf email templates mk/en/sr (HTML and plain text), inline QR, PDF attachment,
+      `email_log`, retries (`TicketDeliveryJob`), resend endpoint
+- [x] PAID → ISSUED after the tickets are created; email after commit
+- [ ] One real send through the cPanel mailbox, looked at in Gmail and Outlook (needs the
+      mailbox password on the server)
 
 **Done when:** a test payment produces an email that displays correctly in Gmail and Outlook, and
 its QR codes decode to valid tokens.

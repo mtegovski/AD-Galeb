@@ -20,7 +20,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 /** The {@code orders}, {@code order_passengers} and {@code payment_events} tables. Times are UTC. */
 @Repository
-class OrderRepository {
+public class OrderRepository {
 
 	private static final String ORDER_COLUMNS = """
 			id, public_id, run_id, route_id, to_city, travel_date, departure_time, email, phone, locale,
@@ -46,7 +46,7 @@ class OrderRepository {
 	}
 
 	/** An order as stored; {@code seats} is its number of passengers */
-	record OrderRow(long id, String publicId, String runId, String routeId, String toCity, LocalDate travelDate,
+	public record OrderRow(long id, String publicId, String runId, String routeId, String toCity, LocalDate travelDate,
 			String departureTime, String email, String phone, SiteLocale locale, int amountMkd, OrderStatus status,
 			String reviewReason, String gatewayOrderId, String gatewayRef, LocalDateTime heldUntil,
 			LocalDateTime createdAt, LocalDateTime paidAt, int seats) {
@@ -91,11 +91,26 @@ class OrderRepository {
 		}
 	}
 
-	Optional<OrderRow> findByPublicId(String publicId) {
+	public Optional<OrderRow> findByPublicId(String publicId) {
 		return jdbc.sql("SELECT " + ORDER_COLUMNS + " FROM orders WHERE public_id = ?")
 			.param(publicId)
 			.query(OrderRepository::orderRow)
 			.optional();
+	}
+
+	public Optional<OrderRow> findById(long id) {
+		return jdbc.sql("SELECT " + ORDER_COLUMNS + " FROM orders WHERE id = ?")
+			.param(id)
+			.query(OrderRepository::orderRow)
+			.optional();
+	}
+
+	/** PAID orders paid before {@code paidBefore}: their tickets should have been issued already */
+	public List<Long> paidBefore(LocalDateTime paidBefore, int limit) {
+		return jdbc.sql("SELECT id FROM orders WHERE status = 'PAID' AND paid_at < ? ORDER BY paid_at LIMIT ?")
+			.params(paidBefore, limit)
+			.query(Long.class)
+			.list();
 	}
 
 	Optional<OrderRow> findByGatewayOrderId(String gatewayOrderId) {
@@ -126,11 +141,11 @@ class OrderRepository {
 	}
 
 	/** @param paid whether a payment was recorded (paid_at set) */
-	record LockedOrder(OrderStatus status, boolean paid) {
+	public record LockedOrder(OrderStatus status, boolean paid) {
 	}
 
 	/** The order's status, locked until the transaction ends. Take the departure's seat lock first. */
-	LockedOrder lock(long orderId) {
+	public LockedOrder lock(long orderId) {
 		return jdbc.sql("SELECT status, paid_at FROM orders WHERE id = ? FOR UPDATE")
 			.param(orderId)
 			.query((rs, row) -> new LockedOrder(OrderStatus.valueOf(rs.getString("status")),
@@ -144,7 +159,7 @@ class OrderRepository {
 	 *
 	 * @return whether the order changed (false: someone else moved it first)
 	 */
-	boolean changeStatus(long orderId, OrderStatus from, OrderStatus to, String reviewReason, String gatewayRef,
+	public boolean changeStatus(long orderId, OrderStatus from, OrderStatus to, String reviewReason, String gatewayRef,
 			LocalDateTime paidAt) {
 		return jdbc.sql("""
 				UPDATE orders

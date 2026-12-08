@@ -64,7 +64,8 @@ public record BookingProperties(
 		@Valid @NotNull Gateway gateway,
 		@Valid @NotNull Turnstile turnstile,
 		@Valid @NotNull RateLimit rateLimit,
-		@Valid @NotNull Reconciliation reconciliation) {
+		@Valid @NotNull Reconciliation reconciliation,
+		@Valid @NotNull Tickets tickets) {
 
 	public BookingProperties {
 		closedDates = closedDates == null ? List.of() : List.copyOf(closedDates);
@@ -133,6 +134,21 @@ public record BookingProperties(
 		@AssertTrue(message = "booking.reconciliation.give-up-after must be longer than check-after")
 		public boolean isGiveUpAfterCheck() {
 			return checkAfter == null || giveUpAfter == null || giveUpAfter.compareTo(checkAfter) > 0;
+		}
+
+	}
+
+	/**
+	 * Keys for the tickets' QR tokens (Ed25519).
+	 *
+	 * @param signingKey base64 PKCS#8 private key that signs new tickets
+	 * @param publicKeys base64 X.509 public keys whose tickets are accepted: the signing key's, and
+	 *                   while replacing it the old one, so issued tickets stay valid
+	 */
+	public record Tickets(@NotBlank String signingKey, @NotEmpty List<@NotBlank String> publicKeys) {
+
+		public Tickets {
+			publicKeys = publicKeys == null ? null : List.copyOf(publicKeys);
 		}
 
 	}

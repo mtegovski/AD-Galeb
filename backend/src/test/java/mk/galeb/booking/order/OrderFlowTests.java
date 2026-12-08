@@ -20,7 +20,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+import mk.galeb.booking.CapturedMail;
 import mk.galeb.booking.PaidEventsRecorder;
+import mk.galeb.booking.TestDatabase;
 import mk.galeb.booking.TestcontainersConfiguration;
 import mk.galeb.booking.booking.FareType;
 import mk.galeb.booking.booking.PassengerType;
@@ -47,7 +49,7 @@ import tools.jackson.databind.json.JsonMapper;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Import({ TestcontainersConfiguration.class, PaidEventsRecorder.class })
+@Import({ TestcontainersConfiguration.class, PaidEventsRecorder.class, CapturedMail.class })
 @Testcontainers(disabledWithoutDocker = true)
 class OrderFlowTests {
 
@@ -70,10 +72,7 @@ class OrderFlowTests {
 
 	@BeforeEach
 	void cleanDatabase() {
-		jdbc.sql("DELETE FROM payment_events").update();
-		jdbc.sql("DELETE FROM order_passengers").update();
-		jdbc.sql("DELETE FROM orders").update();
-		jdbc.sql("DELETE FROM run_quota").update();
+		TestDatabase.clean(jdbc);
 		travelDate = SkopjeTime.today(clock).plusDays(7);
 	}
 

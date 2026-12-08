@@ -22,7 +22,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Import({ TestcontainersConfiguration.class, PaidEventsRecorder.class })
+@Import({ TestcontainersConfiguration.class, PaidEventsRecorder.class, CapturedMail.class })
 @Testcontainers(disabledWithoutDocker = true)
 class BookingApplicationTests {
 

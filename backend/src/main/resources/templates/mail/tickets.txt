@@ -1,0 +1,38 @@
+[(#{mail.title})] · [(#{company.name})]
+
+[(#{mail.intro})]
+
+[(#{mail.reference})]: [(${reference})]
+[(#{mail.status})]: [(#{mail.status.paid})]
+[(#{mail.route})]: [(${fromCity})] → [(${toCity})]
+[(#{mail.date})]: [(${date})]
+[(#{mail.departure(${fromCity})})]: [(${departureTime})]
+[# th:if="${boardingLabel != null}"][(#{mail.boarding})]: [(${boardingLabel})]
+[/][# th:if="${mapUrl != null}"][(#{mail.map})]: [(${mapUrl})]
+[/][# th:if="${arrivalTime != null}"][(#{mail.arrival})]: [(${arrivalTime})][# th:if="${nextDay}"] [(#{mail.nextDay})][/]
+[/]
+[# th:each="ticket : ${tickets}"]------------------------------------------------------------
+[(#{ticket.number})]: [(${ticket.ticketNo})]
+[(#{ticket.passenger})]: [(${ticket.name})]
+[(#{ticket.type})]: [(${ticket.type})][# th:if="${ticket.needsId}"] · [(#{ticket.checkId})][/]
+[(#{ticket.fare})]: [(${ticket.fare})]
+[(#{ticket.price})]: [(${ticket.price})]
+QR: [(${ticket.viewUrl})]
+[/]------------------------------------------------------------
+[(#{mail.total})]: [(${total})]
+[# th:if="${bankRef != null}"][(#{mail.bankRef})]: [(${bankRef})]
+[/]
+[(#{mail.viewOnline})]: [(${ordersPage})]
+[(#{mail.attached})] [(#{mail.downloadPdf})]: [(${pdfUrl})]
+
+[(#{mail.notes.title})]
+- [(#{mail.notes.early})]
+[# th:if="${anyNeedsId}"]- [(#{mail.notes.id})]
+[/][# th:if="${anyReturn}"]- [(#{mail.notes.return})]
+[/]
+[(#{mail.contact})]
+[(#{mail.terms})]: [(${termsUrl})]
+[(#{mail.refunds})]: [(${refundsUrl})]
+
+[(#{company.name})] · galeb.mk
+[(#{mail.automatic})]
