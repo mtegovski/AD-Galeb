@@ -22,6 +22,9 @@ booking:
     mode: test
   turnstile:
     enabled: false
+  # Tests run the jobs themselves, so a scheduled run can't change their orders midway
+  jobs:
+    enabled: false
   # MockMvc requests all come from 127.0.0.1
   rate-limit:
     orders-per-ten-minutes: 10000

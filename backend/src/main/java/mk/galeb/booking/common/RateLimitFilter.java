@@ -52,7 +52,10 @@ public class RateLimitFilter extends OncePerRequestFilter {
 	@Override
 	protected boolean shouldNotFilter(HttpServletRequest request) {
 		String path = request.getRequestURI();
-		boolean publicApi = path.startsWith("/booking/") || path.startsWith("/orders") || path.startsWith("/tickets/");
+		// The payment return comes through the customer's browser (once or twice per payment), so it
+		// is limited like the API; a server-to-server notification from the bank would not be
+		boolean publicApi = path.startsWith("/booking/") || path.startsWith("/orders") || path.startsWith("/tickets/")
+				|| path.equals("/payments/return");
 		return !publicApi || HttpMethod.OPTIONS.matches(request.getMethod());
 	}
 

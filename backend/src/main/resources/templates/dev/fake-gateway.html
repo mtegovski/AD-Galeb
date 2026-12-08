@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Fake bank: payment</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; color: #1f2937; }
+    .note { background: #fef3c7; border: 1px solid #f59e0b; padding: .5rem .75rem; border-radius: .5rem; }
+    .amount { font-size: 2rem; font-weight: 700; margin: .25rem 0 1rem; }
+    .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+    button { font: inherit; padding: .6rem 1.2rem; border-radius: .5rem; border: 1px solid transparent; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    .approve { background: #15803d; color: #fff; }
+    .decline { background: #fff; color: #b91c1c; border-color: #b91c1c; }
+    .error { color: #b91c1c; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
+    dt { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <p class="note">Development only: a stand-in for the bank's payment page. No card is charged.</p>
+
+  <h1>Payment</h1>
+
+  <p th:if="${error}" class="error" th:text="${error}">The payment form's signature is wrong.</p>
+
+  <th:block th:unless="${error}">
+    <p th:text="${description}">АД Галеб: Охрид → Белград, 20.12.2026 17:45</p>
+    <p class="amount"><span th:text="${amountMkd}">7050</span> MKD</p>
+    <dl>
+      <dt>Bank order id</dt>
+      <dd th:text="${orderId}">GLB…</dd>
+    </dl>
+
+    <div class="actions">
+      <form method="post" th:action="${okUrl}">
+        <input th:each="field : ${approve}" type="hidden" th:name="${field.key}" th:value="${field.value}">
+        <button class="approve" type="submit">Approve payment</button>
+      </form>
+      <form method="post" th:action="${failUrl}">
+        <input th:each="field : ${decline}" type="hidden" th:name="${field.key}" th:value="${field.value}">
+        <button class="decline" type="submit">Decline</button>
+      </form>
+    </div>
+    <p>To try a closed tab, just close this page: the status check settles the order later.</p>
+  </th:block>
+</body>
+</html>

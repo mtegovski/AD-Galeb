@@ -53,11 +53,20 @@ class RateLimitFilterTest {
 	}
 
 	@Test
-	void leavesHealthChecksAndPaymentResultsAlone() throws Exception {
+	void leavesHealthChecksAndBankNotificationsAlone() throws Exception {
 		for (int i = 0; i < 10; i++) {
 			assertThat(send("GET", "/actuator/health", "203.0.113.5").getStatus()).isEqualTo(200);
-			assertThat(send("POST", "/payments/return", "203.0.113.5").getStatus()).isEqualTo(200);
+			assertThat(send("POST", "/payments/notify", "203.0.113.5").getStatus()).isEqualTo(200);
 		}
+	}
+
+	/** Anyone can post a "payment result", and each one is recorded */
+	@Test
+	void limitsPaymentReturnsLikeTheApi() throws Exception {
+		for (int i = 0; i < 3; i++) {
+			assertThat(send("POST", "/payments/return", "203.0.113.6").getStatus()).isEqualTo(200);
+		}
+		assertThat(send("POST", "/payments/return", "203.0.113.6").getStatus()).isEqualTo(429);
 	}
 
 }

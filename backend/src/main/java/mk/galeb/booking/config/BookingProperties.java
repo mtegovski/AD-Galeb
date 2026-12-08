@@ -41,6 +41,7 @@ import org.springframework.validation.annotation.Validated;
  * @param gateway               card payment gateway
  * @param turnstile             Cloudflare Turnstile bot check on checkout
  * @param rateLimit             requests allowed per client IP
+ * @param reconciliation        status checks of payments whose result never came back
  */
 @Validated
 @ConfigurationProperties("booking")
@@ -62,7 +63,8 @@ public record BookingProperties(
 		@NotBlank String officeAlertEmail,
 		@Valid @NotNull Gateway gateway,
 		@Valid @NotNull Turnstile turnstile,
-		@Valid @NotNull RateLimit rateLimit) {
+		@Valid @NotNull RateLimit rateLimit,
+		@Valid @NotNull Reconciliation reconciliation) {
 
 	public BookingProperties {
 		closedDates = closedDates == null ? List.of() : List.copyOf(closedDates);
@@ -115,6 +117,24 @@ public record BookingProperties(
 	 * @param requestsPerMinute   other public API requests per client IP in a minute
 	 */
 	public record RateLimit(@Positive int ordersPerTenMinutes, @Positive int requestsPerMinute) {
+	}
+
+	/**
+	 * Asking the bank about payments whose result never came back (closed tab, lost connection).
+	 *
+	 * @param checkAfter  how old a PENDING order must be before the bank is asked
+	 * @param giveUpAfter how old it must be before the bank's "never seen it" expires it (and its
+	 *                    "still pending" sends it to the office); well past the bank page's session
+	 * @param batchSize   orders checked per run
+	 */
+	public record Reconciliation(@NotNull Duration checkAfter, @NotNull Duration giveUpAfter,
+			@Positive int batchSize) {
+
+		@AssertTrue(message = "booking.reconciliation.give-up-after must be longer than check-after")
+		public boolean isGiveUpAfterCheck() {
+			return checkAfter == null || giveUpAfter == null || giveUpAfter.compareTo(checkAfter) > 0;
+		}
+
 	}
 
 }

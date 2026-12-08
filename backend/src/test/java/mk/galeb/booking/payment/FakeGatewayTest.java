@@ -39,7 +39,7 @@ class FakeGatewayTest {
 		assertThat(result.approved()).isTrue();
 		assertThat(result.amountMinor()).isEqualTo(705000);
 		assertThat(result.reference()).isEqualTo("FAKE-G-123");
-		assertThat(gateway.queryStatus("G-123")).isEqualTo(GatewayStatus.APPROVED);
+		assertThat(gateway.queryStatus("G-123").status()).isEqualTo(GatewayStatus.APPROVED);
 	}
 
 	@Test
@@ -47,7 +47,7 @@ class FakeGatewayTest {
 		GatewayResult result = gateway.verifyReturn(gateway.signedResult("G-123", "705000", "807", false));
 
 		assertThat(result.approved()).isFalse();
-		assertThat(gateway.queryStatus("G-123")).isEqualTo(GatewayStatus.DECLINED);
+		assertThat(gateway.queryStatus("G-123").status()).isEqualTo(GatewayStatus.DECLINED);
 	}
 
 	@Test
@@ -70,7 +70,7 @@ class FakeGatewayTest {
 
 	@Test
 	void unknownOrderIsNotFound() {
-		assertThat(gateway.queryStatus("nope")).isEqualTo(GatewayStatus.NOT_FOUND);
+		assertThat(gateway.queryStatus("nope").status()).isEqualTo(GatewayStatus.NOT_FOUND);
 	}
 
 	@Test

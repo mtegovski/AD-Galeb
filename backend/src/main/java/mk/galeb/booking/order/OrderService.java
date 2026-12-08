@@ -15,6 +15,7 @@ import mk.galeb.booking.booking.BookingRules;
 import mk.galeb.booking.booking.Departure;
 import mk.galeb.booking.common.BookingException;
 import mk.galeb.booking.common.CaptchaVerifier;
+import mk.galeb.booking.common.LockingTransactions;
 import mk.galeb.booking.common.SiteLocale;
 import mk.galeb.booking.config.BookingProperties;
 import mk.galeb.booking.payment.PaymentForm;
@@ -24,12 +25,8 @@ import mk.galeb.booking.quota.QuotaService;
 import mk.galeb.booking.timetable.Timetable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.TransactionDefinition;
-import org.springframework.transaction.support.TransactionTemplate;
 
 /**
  * Creates orders: checks the trip and tickets, prices them, holds the seats and prepares the
@@ -40,9 +37,6 @@ import org.springframework.transaction.support.TransactionTemplate;
 public class OrderService {
 
 	private static final Logger log = LoggerFactory.getLogger(OrderService.class);
-
-	/** Attempts when MySQL picks the transaction as a deadlock victim or times out on the lock */
-	private static final int LOCK_ATTEMPTS = 3;
 
 	private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
@@ -62,11 +56,11 @@ public class OrderService {
 
 	private final Clock clock;
 
-	private final TransactionTemplate transaction;
+	private final LockingTransactions transactions;
 
 	OrderService(BookingRules rules, QuotaService quota, OrderRepository orders, PaymentGateway gateway,
 			CaptchaVerifier captcha, Timetable timetable, BookingProperties properties, Clock clock,
-			PlatformTransactionManager transactionManager) {
+			LockingTransactions transactions) {
 		this.rules = rules;
 		this.quota = quota;
 		this.orders = orders;
@@ -75,9 +69,7 @@ public class OrderService {
 		this.timetable = timetable;
 		this.properties = properties;
 		this.clock = clock;
-		this.transaction = new TransactionTemplate(transactionManager);
-		// Each attempt must see orders committed by whoever held the seat lock before it
-		this.transaction.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+		this.transactions = transactions;
 	}
 
 	/**
@@ -117,7 +109,12 @@ public class OrderService {
 				request.email().trim(), request.phone().trim(), request.locale(), total, gatewayName(),
 				OrderIds.gatewayOrderId(), utc(heldUntil), utc(now));
 
-		long orderId = holdSeatsAndInsert(order, passengers);
+		long orderId = transactions.run("order " + order.runId() + " " + order.travelDate(), () -> {
+			quota.reserve(order.runId(), order.travelDate(), passengers.size());
+			long id = orders.insert(order);
+			orders.insertPassengers(id, passengers);
+			return id;
+		});
 
 		URI returnUrl = properties.publicApiUrl().resolve("/payments/return");
 		PaymentForm form = gateway.buildPaymentForm(new PaymentRequest(order.gatewayOrderId(), total,
@@ -129,28 +126,6 @@ public class OrderService {
 				order.travelDate(), order.toCity(), passengers.size(), total);
 		return new CreatedOrder(order.publicId(), total, heldUntil,
 				new CreatedOrder.GatewayForm(form.action(), "POST", form.fields()));
-	}
-
-	/** Locks the departure's quota, checks the seats are free and inserts the order, retrying on deadlock */
-	private long holdSeatsAndInsert(OrderRepository.NewOrder order, List<OrderRepository.NewPassenger> passengers) {
-		for (int attempt = 1;; attempt++) {
-			try {
-				Long id = transaction.execute(status -> {
-					quota.reserve(order.runId(), order.travelDate(), passengers.size());
-					long orderId = orders.insert(order);
-					orders.insertPassengers(orderId, passengers);
-					return orderId;
-				});
-				return id;
-			}
-			catch (PessimisticLockingFailureException e) {
-				if (attempt >= LOCK_ATTEMPTS) {
-					throw e;
-				}
-				log.warn("Seat lock conflict on {} {}, retrying ({}/{})", order.runId(), order.travelDate(), attempt,
-						LOCK_ATTEMPTS);
-			}
-		}
 	}
 
 	/** Shown to the customer on the bank's page, e.g. "АД Галеб: Охрид → Белград, 20.12.2026 17:45" */

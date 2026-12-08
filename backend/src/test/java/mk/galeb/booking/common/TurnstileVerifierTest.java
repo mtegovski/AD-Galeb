@@ -7,8 +7,6 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withServerError;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
-import java.net.URI;
-
 import mk.galeb.booking.TestProperties;
 import mk.galeb.booking.config.BookingProperties;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,14 +26,7 @@ class TurnstileVerifierTest {
 
 	@BeforeEach
 	void setUp() {
-		BookingProperties defaults = TestProperties.defaults();
-		BookingProperties enabled = new BookingProperties(defaults.publicSiteUrl(), defaults.publicApiUrl(),
-				defaults.corsAllowedOrigins(), defaults.defaultQuota(), defaults.salesCutoff(),
-				defaults.bookingWindowDays(), defaults.holdTime(), defaults.maxTicketsPerOrder(),
-				defaults.returnValidityDays(), defaults.childDiscount(), defaults.childRounding(),
-				defaults.closedDates(), defaults.serviceUntil(), defaults.mailFrom(), defaults.officeAlertEmail(),
-				defaults.gateway(), new BookingProperties.Turnstile(true, "s3cret", URI.create(VERIFY_URL)),
-				defaults.rateLimit());
+		BookingProperties enabled = TestProperties.builder().turnstile(true, "s3cret", VERIFY_URL).build();
 		RestClient.Builder builder = RestClient.builder();
 		server = MockRestServiceServer.bindTo(builder).build();
 		verifier = new TurnstileVerifier(enabled, builder);

@@ -60,12 +60,32 @@ public class QuotaService {
 		}
 	}
 
+	/**
+	 * Takes the departure's seat lock (until the caller's transaction ends) and says whether a paid
+	 * order whose hold may have run out still fits: the seats of every other order are counted, its
+	 * own are not. The lock comes first, before any order row: see {@code LockingTransactions}.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY)
+	public Room roomForPaidOrder(String runId, LocalDate date, long orderId, int seats) {
+		QuotaRepository.QuotaRow quota = repository.lock(runId, date, properties.defaultQuota());
+		if (quota.salesClosed()) {
+			return Room.SALES_CLOSED;
+		}
+		int left = quota.capacity() - repository.seatsTakenExcept(runId, date, nowUtc(), orderId);
+		return seats <= left ? Room.FITS : Room.FULL;
+	}
+
 	private LocalDateTime nowUtc() {
 		return LocalDateTime.ofInstant(clock.instant(), ZoneOffset.UTC);
 	}
 
 	private static BookingException closed(SalesClosedReason reason, String message, Map<String, Object> details) {
 		return new BookingException(reason.status(), reason.name(), message, details);
+	}
+
+	/** Whether a late-paid order still fits on its departure */
+	public enum Room {
+		FITS, FULL, SALES_CLOSED
 	}
 
 	/** @param seatsLeft online seats still free; @param salesClosed the office closed online sales */

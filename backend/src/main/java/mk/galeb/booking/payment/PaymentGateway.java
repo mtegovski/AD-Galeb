@@ -20,7 +20,10 @@ public interface PaymentGateway {
 	 */
 	GatewayResult verifyReturn(Map<String, String> params);
 
-	/** Asks the bank for an order's final state, for payments whose return never arrived */
-	GatewayStatus queryStatus(String gatewayOrderId);
+	/**
+	 * Asks the bank for an order's state, for payments whose return never arrived. Throws when the
+	 * bank can't be asked (network, bad answer): an unknown answer must never count as "not paid".
+	 */
+	GatewayStatusReport queryStatus(String gatewayOrderId);
 
 }

@@ -22,8 +22,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
 /**
- * Stands in for the bank while developing: its "payment page" ({@code /dev/fake-gateway}, added
- * with the payment return in phase 3) lets you approve or decline, and it signs and checks results
+ * Stands in for the bank while developing: its "payment page" ({@code /dev/fake-gateway},
+ * {@link FakeGatewayPageController}) lets you approve or decline, and it signs and checks results
  * with HMAC-SHA256 like a real gateway. Refuses to start in the prod profile.
  */
 @Component
@@ -38,8 +38,8 @@ public class FakeGateway implements PaymentGateway {
 
 	private final byte[] secret;
 
-	/** Results this fake bank has "seen", for {@link #queryStatus} */
-	private final Map<String, GatewayStatus> statuses = new ConcurrentHashMap<>();
+	/** What this fake bank knows about each order, for {@link #queryStatus} (lost on restart) */
+	private final Map<String, GatewayStatusReport> statuses = new ConcurrentHashMap<>();
 
 	public FakeGateway(BookingProperties properties, Environment environment) {
 		if (environment.acceptsProfiles(Profiles.of("prod"))) {
@@ -61,7 +61,7 @@ public class FakeGateway implements PaymentGateway {
 		fields.put("okUrl", request.okUrl().toString());
 		fields.put("failUrl", request.failUrl().toString());
 		fields.put("hash", sign(fields));
-		statuses.put(request.gatewayOrderId(), GatewayStatus.PENDING);
+		statuses.put(request.gatewayOrderId(), GatewayStatusReport.of(GatewayStatus.PENDING));
 		return new PaymentForm(pageUrl, fields);
 	}
 
@@ -84,21 +84,37 @@ public class FakeGateway implements PaymentGateway {
 
 	@Override
 	public GatewayResult verifyReturn(Map<String, String> params) {
-		String hash = params.get("hash");
-		if (hash == null || !MessageDigest.isEqual(hash.getBytes(StandardCharsets.UTF_8),
-				sign(params).getBytes(StandardCharsets.UTF_8))) {
+		if (!isSigned(params)) {
 			throw new InvalidGatewaySignatureException("Fake gateway result has a wrong signature");
 		}
 		boolean approved = "APPROVED".equals(params.get("result"));
 		String orderId = params.get("orderId");
-		statuses.put(orderId, approved ? GatewayStatus.APPROVED : GatewayStatus.DECLINED);
-		return new GatewayResult(orderId, approved, Long.parseLong(params.get("amount")), params.get("currency"),
-				params.get("reference"), approved ? null : "Declined on the fake payment page");
+		long amount = Long.parseLong(params.get("amount"));
+		settle(orderId, amount, params.get("currency"), approved);
+		return new GatewayResult(orderId, approved, amount, params.get("currency"), params.get("reference"),
+				approved ? null : "Declined on the fake payment page");
+	}
+
+	/**
+	 * Records the bank's decision without a return reaching us, as when the customer pays and
+	 * closes the tab: only the status check finds out.
+	 */
+	public void settle(String orderId, long amountMinor, String currency, boolean approved) {
+		statuses.put(orderId, approved
+				? new GatewayStatusReport(GatewayStatus.APPROVED, amountMinor, currency, "FAKE-" + orderId)
+				: GatewayStatusReport.of(GatewayStatus.DECLINED));
 	}
 
 	@Override
-	public GatewayStatus queryStatus(String gatewayOrderId) {
-		return statuses.getOrDefault(gatewayOrderId, GatewayStatus.NOT_FOUND);
+	public GatewayStatusReport queryStatus(String gatewayOrderId) {
+		return statuses.getOrDefault(gatewayOrderId, GatewayStatusReport.of(GatewayStatus.NOT_FOUND));
+	}
+
+	/** Whether the fields carry this fake bank's signature */
+	boolean isSigned(Map<String, String> fields) {
+		String hash = fields.get("hash");
+		return hash != null && MessageDigest.isEqual(hash.getBytes(StandardCharsets.UTF_8),
+				sign(fields).getBytes(StandardCharsets.UTF_8));
 	}
 
 	/** HMAC-SHA256 over all fields except "hash", sorted by name, as "name=value" lines */

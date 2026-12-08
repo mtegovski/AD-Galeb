@@ -208,7 +208,10 @@ needed.
 Return coupons are open and **don't** use a quota seat.
 
 Seats in use for a run and date are the outbound tickets of orders that are:
-- `PAID`, `ISSUED` or `NEEDS_REVIEW`, or
+- `PAID` or `ISSUED`, or
+- `NEEDS_REVIEW` **with a payment** (`paid_at` set). An order sent to review unpaid (the bank
+  still said "pending" after 60 minutes) doesn't keep its seats; if its payment arrives later,
+  it's handled like any late payment, or
 - `PENDING` with `held_until > now` (seat holds expire on their own; no cleanup job is needed for
   correctness).
 
@@ -371,8 +374,8 @@ public interface PaymentGateway {
     /** Check the hash of the bank's return POST and read the result. Throws on a bad hash. */
     GatewayResult verifyReturn(Map<String, String> params) throws InvalidGatewaySignatureException;
 
-    /** Ask the bank for an order's final state (for reconciliation). */
-    GatewayStatus queryStatus(String gatewayOrderId);
+    /** Ask the bank for an order's state (for reconciliation). Throws if the bank can't be asked. */
+    GatewayStatusReport queryStatus(String gatewayOrderId);
 }
 
 /** What the bank needs for one payment; keeps the gateways independent of the order model */
@@ -385,6 +388,9 @@ public record GatewayResult(String gatewayOrderId, boolean approved, long amount
                             String currency, String reference, String errorMessage) {}
 
 public enum GatewayStatus { APPROVED, DECLINED, PENDING, NOT_FOUND }
+
+/** Amount and reference too: a late approval is checked like a return, and refunds need the reference */
+public record GatewayStatusReport(GatewayStatus status, Long amountMinor, String currency, String reference) {}
 ```
 
 The implementation is chosen with `booking.gateway.type` (`cpay`, `nestpay`, `fake`) through
@@ -452,6 +458,18 @@ The implementation is chosen with `booking.gateway.type` (`cpay`, `nestpay`, `fa
 - **Approved after the hold expired** (found late by reconciliation):
   - If the quota still has room, issue the tickets as normal.
   - If not, set `NEEDS_REVIEW` and alert the office to refund or add a seat.
+- **Reconciliation** (`ReconciliationJob`, every 2 minutes) asks the bank about orders still
+  `PENDING` 10 minutes after they were made. Only a definite answer changes an order:
+  - `APPROVED`: handled like a return (amount checked, seats checked if the hold ran out).
+  - `DECLINED`: `FAILED`.
+  - `NOT_FOUND` 60 minutes after the order: `EXPIRED`.
+  - Still `PENDING` at the bank after 60 minutes: `NEEDS_REVIEW` (never `EXPIRED`, since it may
+    yet be paid, and nothing asks the bank about an expired order again).
+  - The bank can't be asked: the order stays `PENDING` and is asked again; the office gets an
+    alert, at most hourly.
+- Every payment change takes the departure's seat lock first, then the order row, like creating
+  an order, and is retried on deadlock. A return and a status check arriving together pay the
+  order once.
 - `PAID` and `ISSUED` are separate, so a failure while making tickets or QR codes never loses a
   payment. The scheduled job retries `PAID` orders that have no tickets yet.
 - The email is sent only after the order reaches `ISSUED`. A failed email never undoes the
@@ -585,13 +603,17 @@ If that becomes a problem, add Spring Session JDBC.
 ### Seat check (`QuotaService`, inside one `@Transactional` method)
 
 ```sql
-INSERT IGNORE INTO run_quota (run_id, travel_date, capacity) VALUES (?, ?, ?);  -- default-quota
+-- READ COMMITTED; retried on deadlock. ON DUPLICATE KEY (not INSERT IGNORE) locks an existing row
+-- exclusively, so buyers racing to create the row can't deadlock on a shared lock.
+INSERT INTO run_quota (run_id, travel_date, capacity) VALUES (?, ?, ?)          -- default-quota
+  ON DUPLICATE KEY UPDATE capacity = capacity;
 SELECT capacity, sales_closed FROM run_quota WHERE run_id = ? AND travel_date = ? FOR UPDATE;
 SELECT COUNT(*) AS used
   FROM order_passengers p JOIN orders o ON o.id = p.order_id
  WHERE o.run_id = ? AND o.travel_date = ?
-   AND (o.status IN ('PAID','ISSUED','NEEDS_REVIEW')
-        OR (o.status = 'PENDING' AND o.held_until > UTC_TIMESTAMP()));
+   AND (o.status IN ('PAID','ISSUED')
+        OR (o.status = 'NEEDS_REVIEW' AND o.paid_at IS NOT NULL)
+        OR (o.status = 'PENDING' AND o.held_until > ?));                        -- now, from the app's Clock
 -- if used + requested <= capacity and not sales_closed: insert order and passengers, commit
 ```
 
@@ -960,7 +982,10 @@ and ticket. `.htaccess` doesn't change. Never call the API during prerendering (
   (`/etc/galeb-booking/env`, mode 600). Write down how to replace it (old tickets stay valid while
   both public keys are accepted).
 - **Abuse:**
-  - Bucket4j rate limits per IP on `POST /orders`, `resend` and `/staff/login`. The client IP
+  - Bucket4j rate limits per IP: a tight one on `POST /orders`, a looser one on the rest of the
+    public API and on `/payments/return` (anyone can post a "result" there, and each is recorded;
+    a forged one keeps only its field names). `resend` and `/staff/login` come with their
+    phases. A bank notification from the bank's servers would not be limited. The client IP
     comes from Caddy's `X-Forwarded-For` (`server.forward-headers-strategy=framework`; trust only
     `127.0.0.1`).
   - Cloudflare Turnstile on checkout, so bots can't fill the quota with seat holds.
@@ -1137,7 +1162,16 @@ booking:
   rate-limit:                                     # per client IP
     orders-per-ten-minutes: 10
     requests-per-minute: 120
+  reconciliation:
+    check-after: 10m                              # ask the bank about PENDING orders this old
+    give-up-after: 60m                            # then EXPIRED (bank: not found) or NEEDS_REVIEW
+    batch-size: 50
+  jobs:
+    enabled: true                                 # false in tests, which run the jobs directly
 ```
+
+Mail has 10-second connect, read and write timeouts (`spring.mail.properties.mail.smtp.*`), so a
+hung mail server never holds up a job; alerts are sent in the background.
 
 `application-dev.yml`:
 - local MySQL (or Testcontainers' dev mode)
@@ -1311,12 +1345,17 @@ locally.
 **Done when:** all eligibility, pricing and quota tests pass, and two parallel orders for the last
 seat give one `201` and one `409`.
 
-### Phase 3: payment (≈ 4 days alone, after the bank's guide arrives)
+### Phase 3: payment (≈ 4 days alone): bank-independent part done 2026-12-08
 
-- [ ] `CpayGateway` or `NestpayGateway` (whichever the bank uses)
-- [ ] `POST /payments/return`, `POST /payments/notify` (if available), `payment_events`
-- [ ] Status changes PENDING → PAID / FAILED, handling repeats
-- [ ] `ReconciliationJob` (status query, late approvals, `NEEDS_REVIEW`)
+- [ ] `CpayGateway` or `NestpayGateway` (whichever the bank uses): waits for the bank's guide.
+      Its status call must time out within 10 s (the job's lock assumes 50 checks × 10 s), and
+      it must throw, never answer `NOT_FOUND`, when the bank can't be reached
+- [x] `POST /payments/return` (303 to `/{locale}/book/result`), `payment_events`
+- [ ] `POST /payments/notify`: only if the bank's gateway offers it
+- [x] Status changes PENDING → PAID / FAILED / NEEDS_REVIEW, handling repeats (`PaymentResults`)
+- [x] `ReconciliationJob` (status query, late approvals, `NEEDS_REVIEW`, `EXPIRED`) with ShedLock
+- [x] `GET /orders/{publicId}` (without tickets until phase 4), office alerts (`OfficeAlerts`)
+- [x] Fake bank page `/dev/fake-gateway` (approve or decline by hand), fake gateway only
 
 **Done when:** in the bank's test environment, an approved payment, a declined payment, a
 cancellation and a closed tab all end in the right status.
@@ -1405,6 +1444,7 @@ built against `FakeGateway` before the bank's guide arrives.
 | 11 | Does the Obilet contract allow direct online sales of the same departures? | Company |
 | 12 | Should the generic "Book ticket" buttons (header, hero) keep linking to Obilet, or go to the timetable? | Company |
 | 13 | Days without service (holidays)? | Company |
+| 14 | How long does the bank's payment page session last? `hold-time` (15 min) must not be shorter, and `give-up-after` (60 min) must be well past it. What does the status API return for a payment page that was opened and then abandoned or timed out? The adapter must map that to a definite `NOT_FOUND` or `DECLINED`, or such orders end up in review | Bank |
 
 ---
 

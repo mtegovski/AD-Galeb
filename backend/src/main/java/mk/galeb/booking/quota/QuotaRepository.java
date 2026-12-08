@@ -45,18 +45,25 @@ class QuotaRepository {
 	}
 
 	/**
-	 * Seats taken on the departure: passengers of paid orders, and of orders still being paid whose
-	 * hold hasn't expired at {@code nowUtc}.
+	 * Seats taken on the departure: passengers of paid orders (also those in review with a payment;
+	 * not those in review that were never paid), and of orders still being paid whose hold hasn't
+	 * expired at {@code nowUtc}.
 	 */
 	int seatsTaken(String runId, LocalDate date, LocalDateTime nowUtc) {
+		return seatsTakenExcept(runId, date, nowUtc, 0);
+	}
+
+	/** {@link #seatsTaken}, leaving out the seats of order {@code orderId} */
+	int seatsTakenExcept(String runId, LocalDate date, LocalDateTime nowUtc, long orderId) {
 		return jdbc.sql("""
 				SELECT COUNT(*)
 				  FROM order_passengers p
 				  JOIN orders o ON o.id = p.order_id
-				 WHERE o.run_id = ? AND o.travel_date = ?
-				   AND (o.status IN ('PAID', 'ISSUED', 'NEEDS_REVIEW')
+				 WHERE o.run_id = ? AND o.travel_date = ? AND o.id <> ?
+				   AND (o.status IN ('PAID', 'ISSUED')
+				        OR (o.status = 'NEEDS_REVIEW' AND o.paid_at IS NOT NULL)
 				        OR (o.status = 'PENDING' AND o.held_until > ?))""")
-			.params(runId, date, nowUtc)
+			.params(runId, date, orderId, nowUtc)
 			.query(Integer.class)
 			.single();
 	}

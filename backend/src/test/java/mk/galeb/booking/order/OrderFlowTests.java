@@ -20,6 +20,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+import mk.galeb.booking.PaidEventsRecorder;
 import mk.galeb.booking.TestcontainersConfiguration;
 import mk.galeb.booking.booking.FareType;
 import mk.galeb.booking.booking.PassengerType;
@@ -46,7 +47,7 @@ import tools.jackson.databind.json.JsonMapper;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Import(TestcontainersConfiguration.class)
+@Import({ TestcontainersConfiguration.class, PaidEventsRecorder.class })
 @Testcontainers(disabledWithoutDocker = true)
 class OrderFlowTests {
 

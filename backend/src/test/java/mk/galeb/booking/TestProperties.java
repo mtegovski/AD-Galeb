@@ -12,6 +12,7 @@ import mk.galeb.booking.config.BookingProperties.Gateway;
 import mk.galeb.booking.config.BookingProperties.GatewayMode;
 import mk.galeb.booking.config.BookingProperties.GatewayType;
 import mk.galeb.booking.config.BookingProperties.RateLimit;
+import mk.galeb.booking.config.BookingProperties.Reconciliation;
 import mk.galeb.booking.config.BookingProperties.Turnstile;
 
 /** Settings for unit tests, matching application.yml's defaults, with a few to change per test. */
@@ -34,6 +35,9 @@ public final class TestProperties {
 	private LocalDate serviceUntil = LocalDate.of(2027, 10, 4);
 
 	private RateLimit rateLimit = new RateLimit(10, 120);
+
+	private Turnstile turnstile = new Turnstile(false, null,
+			URI.create("https://challenges.cloudflare.com/turnstile/v0/siteverify"));
 
 	public static BookingProperties defaults() {
 		return new TestProperties().build();
@@ -88,14 +92,18 @@ public final class TestProperties {
 		return this;
 	}
 
+	public TestProperties turnstile(boolean enabled, String secret, String verifyUrl) {
+		this.turnstile = new Turnstile(enabled, secret, URI.create(verifyUrl));
+		return this;
+	}
+
 	public BookingProperties build() {
 		return new BookingProperties(URI.create("https://galeb.mk"), URI.create("https://api.galeb.mk"),
 				List.of("https://galeb.mk"), defaultQuota, salesCutoff, bookingWindowDays, Duration.ofMinutes(15),
 				maxTicketsPerOrder, 30, childDiscount, childRounding, closedDates, serviceUntil,
 				"АД Галеб <tickets@galeb.mk>", "info@galeb.mk",
 				new Gateway(GatewayType.FAKE, GatewayMode.TEST, null, null, null, null, null, null, null),
-				new Turnstile(false, null, URI.create("https://challenges.cloudflare.com/turnstile/v0/siteverify")),
-				rateLimit);
+				turnstile, rateLimit, new Reconciliation(Duration.ofMinutes(10), Duration.ofMinutes(60), 50));
 	}
 
 }

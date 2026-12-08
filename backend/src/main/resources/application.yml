@@ -16,6 +16,10 @@ spring:
     properties:
       mail.smtp.auth: true
       mail.smtp.ssl.enable: true
+      # JavaMail waits forever by default; a hung mail server must not hold up anything else
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
   threads:
     virtual:
       enabled: true
@@ -77,3 +81,11 @@ booking:
   rate-limit:
     orders-per-ten-minutes: 10
     requests-per-minute: 120
+  reconciliation:
+    check-after: 10m
+    # Must be well past the bank page's session timeout (open question: ask the bank)
+    give-up-after: 60m
+    batch-size: 50
+  # Scheduled jobs (reconciliation; email retries in phase 4). Off in tests, which run them directly.
+  jobs:
+    enabled: true
