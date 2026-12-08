@@ -1,0 +1,79 @@
+# Production settings. Secrets and server-specific values come from environment variables,
+# set in /etc/galeb-booking/env on the VPS (see deploy/env.example and docs/online-booking.md §15–16).
+spring:
+  application:
+    name: galeb-booking
+  datasource:
+    # Sessions in UTC: the app writes and compares UTC times (from its Clock), and they read back unchanged
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/galeb_booking?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  mail:
+    host: ${SMTP_HOST:mail.galeb.mk}
+    port: ${SMTP_PORT:465}
+    username: ${SMTP_USER:tickets@galeb.mk}
+    password: ${SMTP_PASSWORD}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.ssl.enable: true
+  threads:
+    virtual:
+      enabled: true
+  thymeleaf:
+    check-template-location: false
+
+server:
+  port: 8080
+  # Caddy in front sets X-Forwarded-For / -Proto; the app listens on 127.0.0.1 only behind it
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+  health:
+    # A mail server hiccup must not report the whole API as down; failed emails have their own alerts
+    mail:
+      enabled: false
+
+booking:
+  public-site-url: https://galeb.mk
+  public-api-url: https://api.galeb.mk
+  cors-allowed-origins: https://galeb.mk
+  default-quota: 10
+  sales-cutoff: 60m
+  booking-window-days: 60
+  hold-time: 15m
+  max-tickets-per-order: 9
+  # Decided by the company (open question 5); required, so it must be set before going live
+  return-validity-days: ${RETURN_VALIDITY_DAYS}
+  child-discount: 0.5
+  # Decided by the company (open question 6)
+  child-rounding: ${CHILD_ROUNDING:UP_TO_10}
+  closed-dates: []
+  # End of the published timetable (GTFS calendar.txt end_date); no sales after it
+  service-until: 2027-10-04
+  mail-from: "АД Галеб <tickets@galeb.mk>"
+  office-alert-email: info@galeb.mk
+  gateway:
+    type: ${GATEWAY_TYPE}
+    mode: ${GATEWAY_MODE:test}
+    merchant-id: ${GATEWAY_MERCHANT_ID:}
+    merchant-name: ${GATEWAY_MERCHANT_NAME:}
+    secret: ${GATEWAY_SECRET:}
+    payment-url: ${GATEWAY_PAYMENT_URL:}
+    status-url: ${GATEWAY_STATUS_URL:}
+    api-user: ${GATEWAY_API_USER:}
+    api-password: ${GATEWAY_API_PASSWORD:}
+  turnstile:
+    enabled: true
+    secret: ${TURNSTILE_SECRET:}
+    verify-url: https://challenges.cloudflare.com/turnstile/v0/siteverify
+  rate-limit:
+    orders-per-ten-minutes: 10
+    requests-per-minute: 120

@@ -1,0 +1,28 @@
+# Integration tests: the database comes from Testcontainers (@ServiceConnection)
+spring:
+  # Replaced by the container's own connection details; set so the placeholders resolve
+  datasource:
+    username: test
+    password: test
+  mail:
+    host: localhost
+    port: 1025
+    username:
+    password:
+    properties:
+      mail.smtp.auth: false
+      mail.smtp.ssl.enable: false
+
+booking:
+  # CORS stays as in production (https://galeb.mk), which the security tests check
+  public-api-url: http://localhost:8080
+  return-validity-days: 30
+  gateway:
+    type: fake
+    mode: test
+  turnstile:
+    enabled: false
+  # MockMvc requests all come from 127.0.0.1
+  rate-limit:
+    orders-per-ten-minutes: 10000
+    requests-per-minute: 10000

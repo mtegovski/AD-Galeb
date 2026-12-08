@@ -1,4 +1,4 @@
-﻿import {City, Route, Run, TicketPrice} from '../components/trip-selector/trip-selector.models';
+﻿import {City, Route, Run, StopLocation, TicketPrice} from '../components/trip-selector/trip-selector.models';
 import {Locale} from '../utils/languages.util';
 
 const getPartialRoutes = (keys: string[]): Record<string, TicketPrice> => {
@@ -357,6 +357,14 @@ export const pricesByRoutes: Record<string, TicketPrice> = {
   'BEG-SKP': {oneWayTicketMKD: 2100, returnTicketMKD: 3500, oneWayTicketRSD: 4200, returnTicketRSD: 7000},
   'BEG-KUM': {oneWayTicketMKD: 2100, returnTicketMKD: 3500, oneWayTicketRSD: 4200, returnTicketRSD: 7000},
 };
+
+/**
+ * Where passengers board in Ohrid, printed on online tickets and in their emails.
+ * Pending: the company confirms the exact place. Not the `OHR` stop's `boardingLocations` on R1,
+ * which are the Skopje stops shown on the arrival map.
+ */
+export const OHRID_BOARDING_POINT: StopLocation | null = null;
+
 export const ROUTES: Route[] = [
   {
     id: 'R1',

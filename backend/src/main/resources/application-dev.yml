@@ -1,0 +1,31 @@
+# Local development: ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+# Needs MySQL and Mailpit, e.g. from compose.yaml (docker compose up -d).
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/galeb_booking?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+    username: galeb
+    password: galeb
+  mail:
+    # Mailpit: inbox at http://localhost:8025
+    host: localhost
+    port: 1025
+    username:
+    password:
+    properties:
+      mail.smtp.auth: false
+      mail.smtp.ssl.enable: false
+
+server:
+  address: 127.0.0.1
+
+booking:
+  public-site-url: http://localhost:3000
+  public-api-url: http://localhost:8080
+  # serve-locales.mjs (built site) and ng serve
+  cors-allowed-origins: http://localhost:3000, http://localhost:4200
+  return-validity-days: 30
+  gateway:
+    type: fake
+    mode: test
+  turnstile:
+    enabled: false

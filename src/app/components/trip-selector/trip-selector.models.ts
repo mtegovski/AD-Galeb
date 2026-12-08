@@ -83,6 +83,7 @@ export interface StopTime {
 export interface TicketPrice {
   oneWayTicketMKD: number;
   returnTicketMKD?: number;
+  /** Price of a student return ticket (there is no one-way student ticket) */
   studentTicketMKD?: number;
   monthlyTicketMKD?: number;
   oneWayTicketRSD?: number;
