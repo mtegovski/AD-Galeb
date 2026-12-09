@@ -56,6 +56,26 @@ class TicketTokenSignerTest {
 		assertThat(signer.isGenuine(null)).isFalse();
 	}
 
+	/** The unused bits of the last character must be zero: one ticket, one token */
+	@Test
+	void refusesAnotherSpellingOfTheSameToken() {
+		String token = signer.newToken();
+		String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+		// The signature's last character holds 2 bits; adding 1 to it sets an unused one
+		char last = token.charAt(token.length() - 1);
+		String sameSignature = token.substring(0, token.length() - 1) + alphabet.charAt(alphabet.indexOf(last) + 1);
+		// The id's last character likewise
+		int idEnd = TicketTokenSigner.PREFIX.length() + 21;
+		char idLast = token.charAt(idEnd);
+		String sameId = token.substring(0, idEnd) + alphabet.charAt(alphabet.indexOf(idLast) + 1)
+				+ token.substring(idEnd + 1);
+
+		assertThat(java.util.Arrays.equals(Base64.getUrlDecoder().decode(sameSignature.substring(26)),
+				Base64.getUrlDecoder().decode(token.substring(26)))).isTrue();
+		assertThat(signer.isGenuine(sameSignature)).isFalse();
+		assertThat(signer.isGenuine(sameId)).isFalse();
+	}
+
 	@Test
 	void refusesTokensOfAnotherKey() throws Exception {
 		TicketTokenSigner other = new TicketTokenSigner(properties(newKeyPair(), List.of()));

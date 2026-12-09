@@ -97,7 +97,13 @@ public class TicketTokenSigner {
 		byte[] signature;
 		try {
 			signature = DECODER.decode(token.substring(dot + 1));
-			DECODER.decode(token.substring(PREFIX.length(), dot));
+			byte[] id = DECODER.decode(token.substring(PREFIX.length(), dot));
+			// The last character of each part has unused bits the decoder ignores; only the one
+			// spelling we issue is accepted, so a ticket has exactly one token
+			String canonical = PREFIX + ENCODER.encodeToString(id) + "." + ENCODER.encodeToString(signature);
+			if (!canonical.equals(token)) {
+				return false;
+			}
 		}
 		catch (IllegalArgumentException notBase64) {
 			return false;
