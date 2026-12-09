@@ -5,9 +5,9 @@
   <div
     class="container mx-auto flex h-16 items-center justify-between gap-4 px-4 lg:h-24">
     <a routerLink="" class="flex shrink-0 items-center" (click)="closeMobileMenu()">
-      <!-- The JPG logo has a white background, so dark mode shows a transparent version with light letters -->
+      <!-- Both logos are transparent; dark mode swaps in a version with light letters -->
       <img
-        [ngSrc]="'assets/galeb_logo.jpg'"
+        [ngSrc]="'assets/galeb_logo_light.webp'"
         width="566"
         height="200"
         priority
@@ -162,7 +162,7 @@
   aria-label="Мени">
   <div class="flex items-center justify-between border-b border-[var(--light-border-color)] px-5 py-4">
     <img
-      [ngSrc]="'assets/galeb_logo.jpg'"
+      [ngSrc]="'assets/galeb_logo_light.webp'"
       width="566"
       height="200"
       alt="АД Галеб"
