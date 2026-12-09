@@ -657,9 +657,77 @@
         <source>Темен режим</source>
         <target>Dark mode</target>
       </trans-unit>
+      <trans-unit id="pageTitlePartners">
+        <source>Партнери | АД Галеб</source>
+        <target>Partners | AD Galeb</target>
+      </trans-unit>
+      <trans-unit id="navPartners">
+        <source>Партнери</source>
+        <target>Partners</target>
+      </trans-unit>
+      <trans-unit id="partnersPageTitle">
+        <source>Партнери и клиенти</source>
+        <target>Partners and clients</target>
+      </trans-unit>
+      <trans-unit id="partnersPageIntro">
+        <source>Компаниите и организациите со кои секојдневно соработуваме и кои ни ја даваат својата доверба.</source>
+        <target>The companies and organizations we work with every day, and who place their trust in us.</target>
+      </trans-unit>
+      <trans-unit id="partnersSectionTitle">
+        <source>Наши партнери</source>
+        <target>Our partners</target>
+      </trans-unit>
+      <trans-unit id="partnersSectionIntro">
+        <source>Соработници кои ни помагаат да ви обезбедиме подобро патување.</source>
+        <target>The partners who help us give you a better journey.</target>
+      </trans-unit>
+      <trans-unit id="clientsSectionTitle">
+        <source>Задоволни клиенти</source>
+        <target>Happy clients</target>
+      </trans-unit>
+      <trans-unit id="clientsSectionIntro">
+        <source>Компании и организации кои редовно патуваат со нас.</source>
+        <target>Companies and organizations that travel with us regularly.</target>
+      </trans-unit>
       <trans-unit id="opensInNewTab">
         <source>(се отвора во нов прозорец)</source>
         <target>(opens in a new tab)</target>
+      </trans-unit>
+      <trans-unit id="partnerObiletDescription">
+        <source>Официјален партнер за онлајн продажба на билети.</source>
+        <target>Official partner for online ticket sales.</target>
+      </trans-unit>
+      <trans-unit id="clientFfm">
+        <source>Фудбалска федерација на Македонија</source>
+        <target>Football Federation of Macedonia</target>
+      </trans-unit>
+      <trans-unit id="clientVisPoj">
+        <source>Вис Пој</source>
+        <target>Vis Poj</target>
+      </trans-unit>
+      <trans-unit id="clientKomercijalnaBanka">
+        <source>Комерцијална банка</source>
+        <target>Komercijalna banka</target>
+      </trans-unit>
+      <trans-unit id="clientGrkOhrid">
+        <source>ГРК Охрид</source>
+        <target>GRK Ohrid</target>
+      </trans-unit>
+      <trans-unit id="clientGfkOhrid">
+        <source>ГФК Охрид</source>
+        <target>GFK Ohrid</target>
+      </trans-unit>
+      <trans-unit id="clientGkkOhrid">
+        <source>ГКК Охрид</source>
+        <target>GKK Ohrid</target>
+      </trans-unit>
+      <trans-unit id="partnersCtaTitle">
+        <source>Сакате да соработуваме?</source>
+        <target>Want to work with us?</target>
+      </trans-unit>
+      <trans-unit id="partnersCtaText">
+        <source>Ако сакате да станете наш партнер или ви треба превоз за вашата компанија, контактирајте нѐ.</source>
+        <target>If you would like to become our partner, or you need transport for your company, get in touch.</target>
       </trans-unit>
       <trans-unit id="songTitle">
         <source>Имаме и своја песна</source>

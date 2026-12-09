@@ -128,6 +128,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/faq"/>
   </url>
   <url>
+    <loc>https://galeb.mk/mk/partners</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/partners"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/partners"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/partners"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/partners"/>
+  </url>
+  <url>
+    <loc>https://galeb.mk/en/partners</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/partners"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/partners"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/partners"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/partners"/>
+  </url>
+  <url>
+    <loc>https://galeb.mk/sr/partners</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/partners"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/partners"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/partners"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/partners"/>
+  </url>
+  <url>
     <loc>https://galeb.mk/mk/terms</loc>
     <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/terms"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/terms"/>
