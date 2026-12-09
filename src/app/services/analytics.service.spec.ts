@@ -1,6 +1,6 @@
 import {TestBed} from '@angular/core/testing';
 import {provideRouter} from '@angular/router';
-import {AnalyticsService} from './analytics.service';
+import {AnalyticsService, withoutKeys} from './analytics.service';
 
 describe('AnalyticsService purchases', () => {
   let events: unknown[][];
@@ -30,5 +30,14 @@ describe('AnalyticsService purchases', () => {
   it('ignores orders this browser didn\'t start (the result page opened from the email)', () => {
     TestBed.inject(AnalyticsService).purchase('someone-elses-order');
     expect(events.some(e => e[1] === 'purchase')).toBe(false);
+  });
+});
+
+describe('withoutKeys', () => {
+  it('drops the ticket token and the order id from addresses sent to Analytics', () => {
+    expect(withoutKeys('https://galeb.mk/mk/ticket?t=G1.abc.def')).toBe('https://galeb.mk/mk/ticket');
+    expect(withoutKeys('https://galeb.mk/en/book/result?order=q3Z8&error=payment'))
+      .toBe('https://galeb.mk/en/book/result?error=payment');
+    expect(withoutKeys('https://galeb.mk/mk/book?run=R3-1745&to=BEG')).toBe('https://galeb.mk/mk/book?run=R3-1745&to=BEG');
   });
 });

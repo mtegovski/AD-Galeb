@@ -995,6 +995,11 @@ and ticket. `.htaccess` doesn't change. Never call the API during prerendering (
   paid. Status changes are conditional updates, so a repeated return changes nothing.
 - **Unguessable IDs:** `public_id` (128-bit random from `SecureRandom`) and ticket tokens
   (signed). Never use counting numbers in URLs.
+- **Keys stay out of analytics and referrers:** `?t=` (ticket token) and `?order=` (order id)
+  open a ticket or an order. The site strips both from the page address and referrer it reports
+  to Google Analytics (`index.html` for the first page, `AnalyticsService` for the rest), sets
+  `<meta name="referrer" content="strict-origin-when-cross-origin">` so other sites see only
+  `galeb.mk`, and links out from the ticket page with `rel="noreferrer"`.
 - **Spring Security setup:**
   - Public API (`/booking/**`, `/orders/**`, `/tickets/**`): no sessions, no cookies, CSRF off.
     Cross-origin access only from `https://galeb.mk`.

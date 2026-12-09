@@ -19,6 +19,8 @@
     })();
   </script>
 
+  <!-- Other sites see only galeb.mk, never a page address: ticket and order links carry their keys -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>АД Галеб - Охрид</title>
   <!-- Google tag (gtag.js), behind Consent Mode: no analytics cookies until the visitor
        accepts in the consent bar (AnalyticsService), and no ad storage at all -->
@@ -36,7 +38,21 @@
       });
     })();
     gtag('js', new Date());
-    gtag('config', 'G-3BTF44VZNN');
+    // The ticket token (?t=) and the order id (?order=) are keys to a ticket and an order:
+    // they never go to Analytics, neither in the page address nor in the referrer
+    (function () {
+      function withoutKeys(address) {
+        try {
+          var url = new URL(address);
+          url.searchParams.delete('t');
+          url.searchParams.delete('order');
+          return url.toString();
+        } catch (e) { return ''; }
+      }
+      var page = { page_location: withoutKeys(location.href) };
+      if (document.referrer) page.page_referrer = withoutKeys(document.referrer);
+      gtag('config', 'G-3BTF44VZNN', page);
+    })();
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3BTF44VZNN"></script>
 

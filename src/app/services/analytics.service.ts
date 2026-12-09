@@ -11,6 +11,21 @@ export type ConsentChoice = 'granted' | 'denied';
 /** Where on the site a booking link was used */
 export type BookingSource = 'header' | 'mobile_menu' | 'hero' | 'timetable' | 'timetable_online' | 'checkout_fallback';
 
+/**
+ * The address without the ticket token (?t=) and the order id (?order=), which are keys to a
+ * ticket and an order and must never reach Analytics (index.html does the same for the first page)
+ */
+export function withoutKeys(address: string): string {
+  try {
+    const url = new URL(address);
+    url.searchParams.delete('t');
+    url.searchParams.delete('order');
+    return url.toString();
+  } catch {
+    return '';
+  }
+}
+
 /** An order sent to the bank, waiting for its purchase event; kept in this browser until then */
 const PENDING_PURCHASES_KEY = 'galeb.pendingPurchases';
 
@@ -60,7 +75,7 @@ export class AnalyticsService {
       let page = this.router.routerState.snapshot.root;
       while (page.firstChild) page = page.firstChild;
       this.gtag('event', 'page_view', {
-        page_location: this.document.location.href,
+        page_location: withoutKeys(this.document.location.href),
         page_title: page.title ?? this.document.title,
       });
     });
