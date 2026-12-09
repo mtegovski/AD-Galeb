@@ -103,13 +103,21 @@
           <span i18n="@@footerCopyrightText"><span translate="no">АД Галеб</span>. Сите права задржани. Од 1947 година.</span>
         </p>
 
-        <button
-          type="button"
-          (click)="analytics.openConsentSettings()"
-          class="min-h-11 text-sm text-white underline underline-offset-4 hover:no-underline cursor-pointer"
-          i18n="@@cookieSettings">
-          Поставки за колачиња
-        </button>
+        <!-- Card logos (Visa, Mastercard) go here, with the bank's official artwork, before payments go live -->
+        <ul class="flex flex-wrap items-center justify-center gap-x-5 text-sm">
+          <li><a routerLink="terms" class="inline-flex min-h-11 items-center text-white underline underline-offset-4 hover:no-underline" i18n="@@footerTerms">Услови за продажба</a></li>
+          <li><a routerLink="refunds" class="inline-flex min-h-11 items-center text-white underline underline-offset-4 hover:no-underline" i18n="@@footerRefunds">Враќање на пари</a></li>
+          <li><a routerLink="privacy" class="inline-flex min-h-11 items-center text-white underline underline-offset-4 hover:no-underline" i18n="@@footerPrivacy">Приватност</a></li>
+          <li>
+            <button
+              type="button"
+              (click)="analytics.openConsentSettings()"
+              class="min-h-11 text-sm text-white underline underline-offset-4 hover:no-underline cursor-pointer"
+              i18n="@@cookieSettings">
+              Поставки за колачиња
+            </button>
+          </li>
+        </ul>
       </div>
     </div>
   </div>

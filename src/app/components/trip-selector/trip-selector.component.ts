@@ -18,6 +18,7 @@ import {City, CityId, Route, Run, StopLocation, TripOption} from './trip-selecto
 import {StopMapModalComponent} from '../stop-map-modal/stop-map-modal.component';
 import {TicketService} from '../../services/ticket.service';
 import {AnalyticsService} from '../../services/analytics.service';
+import {canBookOnline} from '../../utils/booking-eligibility.util';
 
 type TripForm = FormGroup<{
   fromCityId: import('@angular/forms').FormControl<CityId>;
@@ -234,8 +235,18 @@ export class TripSelectorComponent implements OnInit, OnDestroy {
     return this.ticketService.departureUrl(this.locale, trip.fromCityId, trip.toCityId, trip.departureTimeLocal);
   }
 
+  /** Departures from Ohrid are sold by the site's own checkout (/book); the rest on Obilet */
+  isOwnBooking(trip: TripOption): boolean {
+    return canBookOnline(trip, this.routes, this.mode);
+  }
+
+  /** The checkout's query string for this departure; the date is chosen there */
+  checkoutParams(trip: TripOption): { run: string; to: string } {
+    return {run: trip.runId, to: trip.toCityId};
+  }
+
   trackBooking(trip: TripOption): void {
-    this.analytics.trackBooking('timetable', {
+    this.analytics.trackBooking(this.isOwnBooking(trip) ? 'timetable_online' : 'timetable', {
       from: trip.fromCityId,
       to: trip.toCityId,
       departure: trip.departureTimeLocal,

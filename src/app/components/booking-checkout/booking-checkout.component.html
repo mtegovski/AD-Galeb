@@ -1,0 +1,328 @@
+<div class="min-h-[70vh] bg-gradient-to-br from-[var(--page-color)] to-[var(--light-background-color)] py-10 sm:py-14">
+  <div class="container mx-auto max-w-5xl px-4">
+    <a routerLink="/trips"
+       class="inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--primary-text-color)] underline-offset-4 hover:underline">
+      <i class="fas fa-chevron-down rotate-90" aria-hidden="true"></i>
+      <span i18n="@@bookBackToTimetable">Назад кон возниот ред</span>
+    </a>
+
+    <h1 class="mt-3 text-3xl font-bold text-[var(--dark-text-color)] sm:text-4xl" i18n="@@bookPageHeading">
+      Купете билет онлајн
+    </h1>
+
+    @if (loadError(); as code) {
+      <section class="mt-8 rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-7 sm:p-8" role="alert">
+        <p class="text-lg text-[var(--dark-text-color)]">{{ errorMessage({ error: code }) }}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a routerLink="/trips"
+             class="inline-flex min-h-11 items-center rounded-xl bg-[var(--button-color)] px-5 font-semibold text-white hover:bg-[var(--primary-button-hover-bg-color)]"
+             i18n="@@bookChooseDeparture">Изберете поаѓање</a>
+          @if (code === 'NETWORK' || code === 'SERVER' || code === 'INTERNAL_ERROR' || code === 'RATE_LIMITED') {
+            <a [href]="obiletUrl()" target="_blank" rel="noopener"
+               class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--light-border-color)] px-5 font-semibold text-[var(--primary-text-color)] hover:bg-[var(--light-background-color)]">
+              <span i18n="@@bookOnObilet">Купете преку Obilet</span>
+              <i class="fas fa-external-link-alt text-sm" aria-hidden="true"></i>
+              <span class="sr-only" i18n="@@opensInNewWindow">(се отвора во нов прозорец)</span>
+            </a>
+          }
+        </div>
+      </section>
+    } @else if (options(); as trip) {
+      <!-- The departure, as the timetable shows it -->
+      <section class="mt-6 rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-6 sm:p-8"
+               aria-labelledby="trip-heading">
+        <h2 id="trip-heading" class="sr-only" i18n="@@bookTripHeading">Поаѓање</h2>
+        <div class="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 sm:gap-x-6">
+          <p class="font-heading text-4xl font-bold tabular-nums text-[var(--dark-text-color)] sm:text-5xl">{{ trip.departureTime }}</p>
+          <div class="flex items-center gap-2 text-[var(--primary-text-color)]" aria-hidden="true">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-current"></span>
+            <span class="h-0 flex-1 border-t-2 border-dashed border-current opacity-60"></span>
+            <i class="fas fa-bus"></i>
+            <span class="h-0 flex-1 border-t-2 border-dashed border-current opacity-60"></span>
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full border-2 border-current"></span>
+          </div>
+          <p class="text-right font-heading text-4xl font-bold tabular-nums text-[var(--dark-text-color)] sm:text-5xl">
+            {{ trip.arrivalTime }}@if (trip.arrivalDayOffset > 0) {<sup class="ml-0.5 text-base font-semibold text-[var(--primary-text-color)]"
+                aria-hidden="true">+{{ trip.arrivalDayOffset }}</sup>}
+          </p>
+          <p class="mt-1 text-lg font-semibold text-[var(--dark-text-color)]">{{ fromName }}</p>
+          <span></span>
+          <p class="mt-1 text-right text-lg font-semibold text-[var(--dark-text-color)]">
+            {{ toName() }}
+            @if (trip.arrivalDayOffset > 0) {
+              <span class="block text-sm font-normal text-[var(--gray-text-color)]" i18n="@@bookArrivesNextDay">пристигнува следниот ден</span>
+            }
+          </p>
+        </div>
+        @if (boarding) {
+          <p class="mt-5 flex items-start gap-2 border-t border-[var(--light-border-color)] pt-4 text-[var(--gray-text-color)]">
+            <i class="fas fa-map-marker-alt mt-1 text-[var(--primary-text-color)]" aria-hidden="true"></i>
+            <span>
+              <span i18n="@@bookBoardingAt">Качување:</span> {{ boardingLabel() }}
+              <a [href]="mapUrl()" target="_blank" rel="noopener"
+                 class="ml-1 font-semibold text-[var(--primary-text-color)] underline underline-offset-4">
+                <span i18n="@@bookShowOnMap">на мапа</span>
+                <span class="sr-only" i18n="@@opensInNewWindow">(се отвора во нов прозорец)</span>
+              </a>
+            </span>
+          </p>
+        }
+      </section>
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
+        <form id="checkout-form" [formGroup]="form" (ngSubmit)="pay()" novalidate class="space-y-6 [&_input]:scroll-mt-28 [&_select]:scroll-mt-28 [&_#captcha]:scroll-mt-28">
+          @if (fieldErrors().length && submitted()) {
+            <div #errorSummary tabindex="-1" role="alert" aria-labelledby="error-summary-title"
+                 class="rounded-2xl border-2 border-[var(--error-text-color)] bg-[var(--error-background-color)] p-5">
+              <h2 id="error-summary-title" class="text-lg font-bold text-[var(--error-text-color)]" i18n="@@bookErrorSummary">
+                Поправете го следново:
+              </h2>
+              <ul class="mt-2 list-disc space-y-1 pl-5">
+                @for (error of fieldErrors(); track error.id) {
+                  <li>
+                    <a [href]="'#' + error.id" (click)="focusField($event, error.id)"
+                       class="text-[var(--error-text-color)] underline underline-offset-4">{{ error.message }}</a>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
+          <div class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-6 sm:p-8">
+            <label for="date" class="block font-heading text-xl font-bold text-[var(--dark-text-color)]" i18n="@@bookDateLabel">
+              Датум на патување
+            </label>
+            <input id="date" name="date" type="date" formControlName="date" [min]="dates().min" [max]="dates().max" required
+                   [attr.aria-invalid]="showError(form.controls.date) || null"
+                   [attr.aria-describedby]="showError(form.controls.date) ? 'date-error' : 'date-hint'"
+                   class="mt-3 block min-h-11 w-full max-w-xs rounded-xl border border-[var(--light-border-color)] bg-[var(--page-color)] px-4 text-base text-[var(--dark-text-color)]">
+            @if (showError(form.controls.date)) {
+              <p id="date-error" class="mt-2 text-sm font-semibold text-[var(--error-text-color)]">{{ fieldError(form.controls.date, 'date') }}</p>
+            } @else {
+              <p id="date-hint" class="mt-2 text-sm text-[var(--gray-text-color)]">{{ formatDate(trip.date) }}</p>
+            }
+            @if (loading()) {
+              <p class="mt-3 flex items-center gap-2 text-[var(--gray-text-color)]" role="status">
+                <i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i>
+                <span i18n="@@bookCheckingSeats">Ги проверуваме слободните места…</span>
+              </p>
+            } @else if (!trip.salesOpen) {
+              <div class="mt-4 rounded-xl bg-[var(--light-background-color)] p-4 text-[var(--dark-text-color)]" role="status">
+                <p>{{ closedReasonMessage(trip.closedReason) }}</p>
+                <a [href]="obiletUrl()" target="_blank" rel="noopener"
+                   class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--primary-text-on-tint-color)] underline underline-offset-4">
+                  <span i18n="@@bookOnObilet">Купете преку Obilet</span>
+                  <i class="fas fa-external-link-alt text-sm" aria-hidden="true"></i>
+                  <span class="sr-only" i18n="@@opensInNewWindow">(се отвора во нов прозорец)</span>
+                </a>
+              </div>
+            } @else if (trip.seatsLeft < 10) {
+              <p class="mt-3 font-semibold text-[var(--dark-text-color)]" i18n="@@bookSeatsLeft">
+                Останати места за онлајн продажба: {{ trip.seatsLeft }}
+              </p>
+            }
+          </div>
+
+          <fieldset class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-6 sm:p-8" formArrayName="passengers">
+            <legend class="float-left mb-1 w-full font-heading text-xl font-bold text-[var(--dark-text-color)]" i18n="@@bookPassengersLegend">
+              Патници
+            </legend>
+            <p class="clear-left text-sm text-[var(--gray-text-color)]" i18n="@@bookPassengersHint">
+              Името се печати на билетот. Студентите и децата при качување покажуваат индекс, односно документ за возраста на детето.
+            </p>
+
+            <ol class="mt-4 divide-y divide-[var(--light-border-color)]">
+              @for (passenger of passengers.controls; track passenger; let i = $index) {
+                <li class="py-5 first:pt-1" [formGroupName]="i">
+                  <div class="flex items-center justify-between gap-3">
+                    <h3 class="font-semibold text-[var(--dark-text-color)]">{{ text.passengerN(i + 1) }}</h3>
+                    @if (passengers.length > 1) {
+                      <button type="button" (click)="removePassenger(i)"
+                              class="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-[var(--gray-text-color)] hover:bg-[var(--light-background-color)] hover:text-[var(--dark-text-color)]">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                        <span i18n="@@bookRemovePassenger">Отстрани</span>
+                        <span class="sr-only">{{ text.passengerN(i + 1) }}</span>
+                      </button>
+                    }
+                  </div>
+
+                  <div class="mt-3 grid gap-4 sm:grid-cols-2">
+                    <div class="sm:col-span-2">
+                      <label [for]="'p' + i + '-name'" class="block text-sm font-semibold text-[var(--dark-text-color)]" i18n="@@bookNameLabel">
+                        Име и презиме
+                      </label>
+                      <input [id]="'p' + i + '-name'" type="text" [name]="'passenger-' + i" formControlName="name" autocomplete="name" maxlength="120"
+                             spellcheck="false" required
+                             [attr.aria-invalid]="showError(passenger.controls.name) || null"
+                             [attr.aria-describedby]="showError(passenger.controls.name) ? 'p' + i + '-name-error' : null"
+                             class="mt-1 block min-h-11 w-full rounded-xl border border-[var(--light-border-color)] bg-[var(--page-color)] px-4 text-base text-[var(--dark-text-color)]">
+                      @if (showError(passenger.controls.name)) {
+                        <p [id]="'p' + i + '-name-error'" class="mt-1 text-sm font-semibold text-[var(--error-text-color)]">
+                          {{ fieldError(passenger.controls.name, 'name') }}
+                        </p>
+                      }
+                    </div>
+
+                    @if (typesOffered().length > 1) {
+                      <div>
+                        <label [for]="'p' + i + '-type'" class="block text-sm font-semibold text-[var(--dark-text-color)]" i18n="@@bookTypeLabel">
+                          Категорија
+                        </label>
+                        <select [id]="'p' + i + '-type'" formControlName="type" (change)="onTypeChange(passenger)"
+                                class="mt-1 block min-h-11 w-full rounded-xl border border-[var(--light-border-color)] bg-[var(--page-color)] px-3 text-base text-[var(--dark-text-color)]">
+                          @for (type of typesOffered(); track type) {
+                            <option [value]="type">{{ typeLabel(type) }}</option>
+                          }
+                        </select>
+                      </div>
+                    }
+
+                    @if (faresFor(passenger.controls.type.value).length > 1) {
+                      <div>
+                        <label [for]="'p' + i + '-fare'" class="block text-sm font-semibold text-[var(--dark-text-color)]" i18n="@@bookFareLabel">
+                          Билет
+                        </label>
+                        <select [id]="'p' + i + '-fare'" formControlName="fare"
+                                class="mt-1 block min-h-11 w-full rounded-xl border border-[var(--light-border-color)] bg-[var(--page-color)] px-3 text-base text-[var(--dark-text-color)]">
+                          @for (fare of faresFor(passenger.controls.type.value); track fare) {
+                            <option [value]="fare">{{ fareLabel(fare) }}, {{ money(price(passenger.controls.type.value, fare) ?? 0) }}</option>
+                          }
+                        </select>
+                      </div>
+                    } @else {
+                      <p class="self-end pb-2 text-sm text-[var(--gray-text-color)]">
+                        {{ fareLabel(passenger.controls.fare.value) }}
+                        @if (passenger.controls.fare.value === 'return') {
+                          <span i18n="@@bookReturnValidUntil">(враќањето важи до {{ formatDate(trip.returnValidUntil) }})</span>
+                        }
+                      </p>
+                    }
+                  </div>
+                </li>
+              }
+            </ol>
+
+            @if (passengers.length < maxPassengers()) {
+              <button type="button" (click)="addPassenger()"
+                      class="mt-2 inline-flex min-h-11 items-center gap-2 rounded-xl border border-dashed border-[var(--primary-text-color)] px-4 font-semibold text-[var(--primary-text-color)] hover:bg-[var(--light-background-color)]">
+                <span aria-hidden="true" class="text-lg leading-none">+</span>
+                <span i18n="@@bookAddPassenger">Додај патник</span>
+              </button>
+            }
+          </fieldset>
+
+          <fieldset class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-6 sm:p-8">
+            <legend class="float-left mb-1 w-full font-heading text-xl font-bold text-[var(--dark-text-color)]" i18n="@@bookContactLegend">
+              Каде да ги испратиме билетите
+            </legend>
+            <div class="clear-left grid gap-4 pt-2 sm:grid-cols-2">
+              <div>
+                <label for="email" class="block text-sm font-semibold text-[var(--dark-text-color)]" i18n="@@bookEmailLabel">Е-пошта</label>
+                <input id="email" name="email" type="email" formControlName="email" autocomplete="email" inputmode="email" spellcheck="false" required
+                       [attr.aria-invalid]="showError(form.controls.email) || null"
+                       [attr.aria-describedby]="showError(form.controls.email) ? 'email-error' : null"
+                       class="mt-1 block min-h-11 w-full rounded-xl border border-[var(--light-border-color)] bg-[var(--page-color)] px-4 text-base text-[var(--dark-text-color)]">
+                @if (showError(form.controls.email)) {
+                  <p id="email-error" class="mt-1 text-sm font-semibold text-[var(--error-text-color)]">{{ fieldError(form.controls.email, 'email') }}</p>
+                }
+              </div>
+              <div>
+                <label for="email-confirm" class="block text-sm font-semibold text-[var(--dark-text-color)]" i18n="@@bookEmailConfirmLabel">Повторете ја е-поштата</label>
+                <input id="email-confirm" name="email-confirm" type="email" formControlName="emailConfirm" autocomplete="email" inputmode="email" spellcheck="false" required
+                       [attr.aria-invalid]="showError(form.controls.emailConfirm) || null"
+                       [attr.aria-describedby]="showError(form.controls.emailConfirm) ? 'email-confirm-error' : null"
+                       class="mt-1 block min-h-11 w-full rounded-xl border border-[var(--light-border-color)] bg-[var(--page-color)] px-4 text-base text-[var(--dark-text-color)]">
+                @if (showError(form.controls.emailConfirm)) {
+                  <p id="email-confirm-error" class="mt-1 text-sm font-semibold text-[var(--error-text-color)]">{{ fieldError(form.controls.emailConfirm, 'emailConfirm') }}</p>
+                }
+              </div>
+              <div class="sm:col-span-2">
+                <label for="phone" class="block text-sm font-semibold text-[var(--dark-text-color)]" i18n="@@bookPhoneLabel">Телефон</label>
+                <input id="phone" name="phone" type="tel" formControlName="phone" autocomplete="tel" inputmode="tel" required
+                       [attr.aria-invalid]="showError(form.controls.phone) || null"
+                       [attr.aria-describedby]="showError(form.controls.phone) ? 'phone-error' : 'phone-hint'"
+                       class="mt-1 block min-h-11 w-full max-w-xs rounded-xl border border-[var(--light-border-color)] bg-[var(--page-color)] px-4 text-base text-[var(--dark-text-color)]">
+                @if (showError(form.controls.phone)) {
+                  <p id="phone-error" class="mt-1 text-sm font-semibold text-[var(--error-text-color)]">{{ fieldError(form.controls.phone, 'phone') }}</p>
+                } @else {
+                  <p id="phone-hint" class="mt-1 text-sm text-[var(--gray-text-color)]" i18n="@@bookPhoneHint">
+                    За да ве известиме ако има промена во поаѓањето.
+                  </p>
+                }
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-6 sm:p-8">
+            <div class="flex items-start gap-3">
+              <input id="terms" name="terms" type="checkbox" formControlName="acceptTerms" required
+                     [attr.aria-invalid]="showError(form.controls.acceptTerms) || null"
+                     [attr.aria-describedby]="showError(form.controls.acceptTerms) ? 'terms-error' : null"
+                     class="mt-0.5 h-6 w-6 shrink-0 accent-[var(--button-color)]">
+              <label for="terms" class="text-[var(--dark-text-color)]" i18n="@@bookTermsLabel">
+                Ги прифаќам <a routerLink="/terms" target="_blank" class="font-semibold text-[var(--primary-text-color)] underline underline-offset-4">условите за продажба</a>
+                и <a routerLink="/refunds" target="_blank" class="font-semibold text-[var(--primary-text-color)] underline underline-offset-4">правилата за враќање на пари</a>.
+              </label>
+            </div>
+            @if (showError(form.controls.acceptTerms)) {
+              <p id="terms-error" class="mt-2 text-sm font-semibold text-[var(--error-text-color)]">{{ fieldError(form.controls.acceptTerms, 'terms') }}</p>
+            }
+            @if (captchaEnabled) {
+              <div id="captcha" #captcha class="mt-4" tabindex="-1"></div>
+            }
+          </div>
+        </form>
+
+        <!-- Total and Pay: beside the form on wide screens, after it on phones -->
+        <aside class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-6 lg:sticky lg:top-24"
+               aria-labelledby="summary-heading">
+          <h2 id="summary-heading" class="font-heading text-xl font-bold text-[var(--dark-text-color)]" i18n="@@bookSummaryHeading">Вкупно за плаќање</h2>
+          <ul class="mt-4 space-y-2 text-[var(--gray-text-color)]">
+            @for (line of lines(); track $index) {
+              <li class="flex justify-between gap-3">
+                <span class="min-w-0">{{ typeLabel(line.type) }}, {{ fareLabel(line.fare).toLocaleLowerCase(locale) }}</span>
+                <span class="whitespace-nowrap tabular-nums">{{ money(line.price) }}</span>
+              </li>
+            }
+          </ul>
+          <p class="mt-4 flex items-baseline justify-between gap-3 border-t border-[var(--light-border-color)] pt-4">
+            <span class="font-semibold text-[var(--dark-text-color)]" i18n="@@bookTotal">Вкупно</span>
+            <span class="font-heading text-3xl font-bold tabular-nums text-[var(--dark-text-color)]">{{ money(total()) }}</span>
+          </p>
+
+          @if (orderError(); as error) {
+            <div #statusMessage tabindex="-1" role="alert"
+                 class="mt-4 rounded-xl bg-[var(--error-background-color)] p-4 text-[var(--error-text-color)]">
+              <p>{{ errorMessage(error) }}</p>
+              @if (error.error === 'NOT_BOOKABLE' || error.error === 'SALES_CLOSED' || error.error === 'SOLD_OUT') {
+                <a [href]="obiletUrl()" target="_blank" rel="noopener" class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+                  <span i18n="@@bookOnObilet">Купете преку Obilet</span>
+                  <span class="sr-only" i18n="@@opensInNewWindow">(се отвора во нов прозорец)</span>
+                </a>
+              }
+            </div>
+          }
+
+          <button type="submit" form="checkout-form" [disabled]="sending() || loading() || !trip.salesOpen"
+                  class="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--button-color)] px-5 text-lg font-bold text-white hover:bg-[var(--primary-button-hover-bg-color)] disabled:cursor-not-allowed disabled:opacity-60">
+            @if (sending()) {
+              <i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i>
+              <span i18n="@@bookSending">Ве пренасочуваме кон банката…</span>
+            } @else {
+              <span i18n="@@bookPay">Плати {{ money(total()) }}</span>
+            }
+          </button>
+          <p class="mt-3 text-sm text-[var(--gray-text-color)]" i18n="@@bookBankNote">
+            Плаќањето е на безбедната страница на Комерцијална банка. Билетите ќе ги добиете на е-пошта веднаш по плаќањето.
+          </p>
+          <!-- Card logos (Visa, Mastercard), with the bank's official artwork, before going live -->
+        </aside>
+      </div>
+    } @else {
+      <p class="mt-10 flex items-center gap-3 text-lg text-[var(--gray-text-color)]" role="status">
+        <i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i>
+        <span i18n="@@bookLoading">Го вчитуваме поаѓањето…</span>
+      </p>
+    }
+  </div>
+</div>

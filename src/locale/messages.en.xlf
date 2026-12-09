@@ -240,8 +240,8 @@
         <target>Monthly</target>
       </trans-unit>
       <trans-unit id="tableStudent">
-        <source>Студентска</source>
-        <target>Student</target>
+        <source>Студентска (повратна)</source>
+        <target>Student (return)</target>
       </trans-unit>
       <trans-unit id="tripTypeSubtrip">
         <source>Дел од линија</source>
@@ -478,8 +478,8 @@
         <target>Do we need to print the tickets before travelling?</target>
       </trans-unit>
       <trans-unit id="faqA2">
-        <source>Препорачано е но не е обавезно да ги имате испринтани картите од Обилет.</source>
-        <target>It is preferred but not mandatory to print the tickets from Obilet.</target>
+        <source>Не. Билетите купени на нашата страница покажете ги на телефон: возачот го скенира QR-кодот. Картите од Обилет е препорачано, но не е обавезно да ги испечатите.</source>
+        <target>No. Show tickets bought on our site on your phone: the driver scans the QR code. Obilet tickets are best printed, but it's not mandatory.</target>
       </trans-unit>
       <trans-unit id="faqQ3">
         <source>Кога треба да пристигнам на станица пред тргнување?</source>
@@ -502,8 +502,8 @@
         <target>How can I buy a ticket?</target>
       </trans-unit>
       <trans-unit id="faqA5">
-        <source>Онлајн преку Обилет, на шалтер на билетара или директно во автобусот доколку има слободно место. Во автобусот може да се купи само еднонасочна карта.</source>
-        <target>Online via Obilet, at the ticket office or directly in the bus if there is a free seat. In the bus you can only buy a one way ticket.</target>
+        <source>Онлајн на нашата страница за меѓуградските поаѓања од Охрид, преку Обилет за останатите линии, на шалтер на билетара или директно во автобусот доколку има слободно место. Во автобусот може да се купи само еднонасочна карта.</source>
+        <target>Online on our site for intercity departures from Ohrid, on Obilet for the other routes, at the ticket office, or on the bus if there is a free seat. On the bus you can only buy a one-way ticket.</target>
       </trans-unit>
       <trans-unit id="faqQ6">
         <source>Каде застануваат автобусите?</source>
@@ -526,8 +526,8 @@
         <target>Are there student tickets?</target>
       </trans-unit>
       <trans-unit id="faqA8">
-        <source>Да, за некои од линиите. Достапните студентски билети можете да ги видите во пребарувачот на линии.</source>
-        <target>Yes, there are for some of the routes. You can see the available student tickets in the routes finder.</target>
+        <source>Да, за некои од линиите. Студентскиот билет е секогаш повратен, а цените ги гледате во пребарувачот на линии. При качување покажете индекс.</source>
+        <target>Yes, on some routes. A student ticket is always a return ticket; you'll find the prices in the routes finder. Show your student ID when boarding.</target>
       </trans-unit>
       <trans-unit id="faqQ9">
         <source>Дали има попусти за деца?</source>
@@ -764,6 +764,786 @@
       <trans-unit id="bookDepartureAria">
         <source>Резервирај билет за поаѓањето во <x id="INTERPOLATION" equiv-text="{{ trip.departureTimeLocal }}"/> (се отвора во нов прозорец)</source>
         <target>Book a ticket for the <x id="INTERPOLATION"/> departure (opens in a new tab)</target>
+      </trans-unit>
+      <trans-unit id="pageTitleTerms">
+        <source>Услови за продажба | АД Галеб</source>
+        <target>Terms of sale | AD Galeb</target>
+      </trans-unit>
+      <trans-unit id="pageDescriptionTerms">
+        <source>Услови за купување автобуски билети онлајн на galeb.mk: плаќање, билет со QR-код, студентски и детски билети.</source>
+        <target>Terms for buying bus tickets online on galeb.mk: payment, QR code tickets, student and child tickets.</target>
+      </trans-unit>
+      <trans-unit id="pageTitleRefunds">
+        <source>Враќање на пари | АД Галеб</source>
+        <target>Refunds | AD Galeb</target>
+      </trans-unit>
+      <trans-unit id="pageDescriptionRefunds">
+        <source>Како се враќаат парите за автобуски билети купени онлајн на galeb.mk.</source>
+        <target>How refunds work for bus tickets bought online on galeb.mk.</target>
+      </trans-unit>
+      <trans-unit id="pageTitlePrivacy">
+        <source>Приватност | АД Галеб</source>
+        <target>Privacy | AD Galeb</target>
+      </trans-unit>
+      <trans-unit id="pageDescriptionPrivacy">
+        <source>Кои лични податоци ги собира АД Галеб при купување билети онлајн и што прави со нив.</source>
+        <target>Which personal data AD Galeb collects when you buy tickets online, and what it does with it.</target>
+      </trans-unit>
+      <trans-unit id="pageTitleBook">
+        <source>Купете билет | АД Галеб</source>
+        <target>Buy a ticket | AD Galeb</target>
+      </trans-unit>
+      <trans-unit id="pageTitleBookResult">
+        <source>Плаќање | АД Галеб</source>
+        <target>Payment | AD Galeb</target>
+      </trans-unit>
+      <trans-unit id="pageTitleTicket">
+        <source>Билет | АД Галеб</source>
+        <target>Ticket | AD Galeb</target>
+      </trans-unit>
+      <trans-unit id="bookBackToTimetable">
+        <source>Назад кон возниот ред</source>
+        <target>Back to the timetable</target>
+      </trans-unit>
+      <trans-unit id="bookPageHeading">
+        <source>Купете билет онлајн</source>
+        <target>Buy a ticket online</target>
+      </trans-unit>
+      <trans-unit id="bookChooseDeparture">
+        <source>Изберете поаѓање</source>
+        <target>Choose a departure</target>
+      </trans-unit>
+      <trans-unit id="bookOnObilet">
+        <source>Купете преку Obilet</source>
+        <target>Buy on Obilet</target>
+      </trans-unit>
+      <trans-unit id="opensInNewWindow">
+        <source>(се отвора во нов прозорец)</source>
+        <target>(opens in a new tab)</target>
+      </trans-unit>
+      <trans-unit id="bookTripHeading">
+        <source>Поаѓање</source>
+        <target>Departure</target>
+      </trans-unit>
+      <trans-unit id="bookArrivesNextDay">
+        <source>пристигнува следниот ден</source>
+        <target>arrives the next day</target>
+      </trans-unit>
+      <trans-unit id="bookBoardingAt">
+        <source>Качување:</source>
+        <target>Boarding:</target>
+      </trans-unit>
+      <trans-unit id="bookShowOnMap">
+        <source>на мапа</source>
+        <target>on the map</target>
+      </trans-unit>
+      <trans-unit id="bookErrorSummary">
+        <source>Поправете го следново:</source>
+        <target>Please fix the following:</target>
+      </trans-unit>
+      <trans-unit id="bookDateLabel">
+        <source>Датум на патување</source>
+        <target>Travel date</target>
+      </trans-unit>
+      <trans-unit id="bookCheckingSeats">
+        <source>Ги проверуваме слободните места…</source>
+        <target>Checking free seats…</target>
+      </trans-unit>
+      <trans-unit id="bookSeatsLeft">
+        <source>Останати места за онлајн продажба: <x id="INTERPOLATION" equiv-text="{{ trip.seatsLeft }}"/></source>
+        <target>Seats left for online sale: <x id="INTERPOLATION"/></target>
+      </trans-unit>
+      <trans-unit id="bookPassengersLegend">
+        <source>Патници</source>
+        <target>Passengers</target>
+      </trans-unit>
+      <trans-unit id="bookPassengersHint">
+        <source>Името се печати на билетот. Студентите и децата при качување покажуваат индекс, односно документ за возраста на детето.</source>
+        <target>The name is printed on the ticket. When boarding, students show their student ID and children a document with their age.</target>
+      </trans-unit>
+      <trans-unit id="bookRemovePassenger">
+        <source>Отстрани</source>
+        <target>Remove</target>
+      </trans-unit>
+      <trans-unit id="bookNameLabel">
+        <source>Име и презиме</source>
+        <target>Full name</target>
+      </trans-unit>
+      <trans-unit id="bookTypeLabel">
+        <source>Категорија</source>
+        <target>Category</target>
+      </trans-unit>
+      <trans-unit id="bookFareLabel">
+        <source>Билет</source>
+        <target>Ticket</target>
+      </trans-unit>
+      <trans-unit id="bookReturnValidUntil">
+        <source>(враќањето важи до <x id="INTERPOLATION" equiv-text="{{ formatDate(trip.returnValidUntil) }}"/>)</source>
+        <target>(return valid until <x id="INTERPOLATION"/>)</target>
+      </trans-unit>
+      <trans-unit id="bookAddPassenger">
+        <source>Додај патник</source>
+        <target>Add a passenger</target>
+      </trans-unit>
+      <trans-unit id="bookContactLegend">
+        <source>Каде да ги испратиме билетите</source>
+        <target>Where to send the tickets</target>
+      </trans-unit>
+      <trans-unit id="bookEmailLabel">
+        <source>Е-пошта</source>
+        <target>Email</target>
+      </trans-unit>
+      <trans-unit id="bookEmailConfirmLabel">
+        <source>Повторете ја е-поштата</source>
+        <target>Repeat the email</target>
+      </trans-unit>
+      <trans-unit id="bookPhoneLabel">
+        <source>Телефон</source>
+        <target>Phone</target>
+      </trans-unit>
+      <trans-unit id="bookPhoneHint">
+        <source>За да ве известиме ако има промена во поаѓањето.</source>
+        <target>So we can tell you if the departure changes.</target>
+      </trans-unit>
+      <trans-unit id="bookTermsLabel">
+        <source>Ги прифаќам <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot; target=&quot;_blank&quot; class=&quot;font-semibold text-[var(--primary-text-color)] underline underline-offset-4&quot;&gt;"/>условите за продажба<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> и <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/refunds&quot; target=&quot;_blank&quot; class=&quot;font-semibold text-[var(--primary-text-color)] underline underline-offset-4&quot;&gt;"/>правилата за враќање на пари<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</source>
+        <target>I accept the <x id="START_LINK"/>terms of sale<x id="CLOSE_LINK"/> and the <x id="START_LINK_1"/>refund policy<x id="CLOSE_LINK"/>.</target>
+      </trans-unit>
+      <trans-unit id="bookSummaryHeading">
+        <source>Вкупно за плаќање</source>
+        <target>Total to pay</target>
+      </trans-unit>
+      <trans-unit id="bookTotal">
+        <source>Вкупно</source>
+        <target>Total</target>
+      </trans-unit>
+      <trans-unit id="bookSending">
+        <source>Ве пренасочуваме кон банката…</source>
+        <target>Taking you to the bank…</target>
+      </trans-unit>
+      <trans-unit id="bookPay">
+        <source>Плати <x id="INTERPOLATION" equiv-text="{{ money(total()) }}"/></source>
+        <target>Pay <x id="INTERPOLATION"/></target>
+      </trans-unit>
+      <trans-unit id="bookBankNote">
+        <source>Плаќањето е на безбедната страница на Комерцијална банка. Билетите ќе ги добиете на е-пошта веднаш по плаќањето.</source>
+        <target>You pay on Komercijalna banka's secure page. The tickets arrive by email right after payment.</target>
+      </trans-unit>
+      <trans-unit id="bookLoading">
+        <source>Го вчитуваме поаѓањето…</source>
+        <target>Loading the departure…</target>
+      </trans-unit>
+      <trans-unit id="bookErrDateRequired">
+        <source>Изберете датум на патување.</source>
+        <target>Choose a travel date.</target>
+      </trans-unit>
+      <trans-unit id="bookErrNameRequired">
+        <source>Внесете име и презиме.</source>
+        <target>Enter the full name.</target>
+      </trans-unit>
+      <trans-unit id="bookErrEmailRequired">
+        <source>Внесете е-пошта.</source>
+        <target>Enter an email address.</target>
+      </trans-unit>
+      <trans-unit id="bookErrEmailConfirmRequired">
+        <source>Повторете ја е-поштата.</source>
+        <target>Repeat the email address.</target>
+      </trans-unit>
+      <trans-unit id="bookErrPhoneRequired">
+        <source>Внесете телефонски број.</source>
+        <target>Enter a phone number.</target>
+      </trans-unit>
+      <trans-unit id="bookErrTermsRequired">
+        <source>Прифатете ги условите за да продолжите.</source>
+        <target>Accept the terms to continue.</target>
+      </trans-unit>
+      <trans-unit id="bookErrDateInvalid">
+        <source>Изберете друг датум.</source>
+        <target>Choose another date.</target>
+      </trans-unit>
+      <trans-unit id="bookErrNameInvalid">
+        <source>Проверете го името.</source>
+        <target>Check the name.</target>
+      </trans-unit>
+      <trans-unit id="bookErrEmailInvalid">
+        <source>Внесете е-пошта во облик ime@primer.mk.</source>
+        <target>Enter an email address like name@example.com.</target>
+      </trans-unit>
+      <trans-unit id="bookErrEmailMismatch">
+        <source>Двете е-пошти не се исти.</source>
+        <target>The two email addresses don't match.</target>
+      </trans-unit>
+      <trans-unit id="bookErrPhoneInvalid">
+        <source>Внесете телефонски број само со бројки, на пр. 070 123 456.</source>
+        <target>Enter a phone number using digits only, e.g. +389 70 123 456.</target>
+      </trans-unit>
+      <trans-unit id="bookErrTooLong">
+        <source>Текстот е предолг.</source>
+        <target>The text is too long.</target>
+      </trans-unit>
+      <trans-unit id="bookErrCaptcha">
+        <source>Почекајте проверката дека не сте робот, па обидете се повторно.</source>
+        <target>Wait for the check that you're not a robot, then try again.</target>
+      </trans-unit>
+      <trans-unit id="bookPassengerN">
+        <source>Патник <x id="INDEX" equiv-text="n"/></source>
+        <target>Passenger <x id="INDEX"/></target>
+      </trans-unit>
+      <trans-unit id="bookTypeAdult">
+        <source>Возрасен</source>
+        <target>Adult</target>
+      </trans-unit>
+      <trans-unit id="bookTypeStudent">
+        <source>Студент</source>
+        <target>Student</target>
+      </trans-unit>
+      <trans-unit id="bookTypeChild">
+        <source>Дете (4–10 год.)</source>
+        <target>Child (4–10 years)</target>
+      </trans-unit>
+      <trans-unit id="bookFareReturn">
+        <source>Повратен</source>
+        <target>Return</target>
+      </trans-unit>
+      <trans-unit id="bookFareOneWay">
+        <source>Во еден правец</source>
+        <target>One way</target>
+      </trans-unit>
+      <trans-unit id="bookClosedCutoff">
+        <source>Онлајн продажбата за ова поаѓање заврши: се затвора 60 минути пред поаѓање. Изберете друг датум или купете билет на шалтер.</source>
+        <target>Online sales for this departure have ended: they close 60 minutes before departure. Choose another date or buy a ticket at the counter.</target>
+      </trans-unit>
+      <trans-unit id="bookClosedSoldOut">
+        <source>Нема слободни места за онлајн продажба на овој датум. Изберете друг датум.</source>
+        <target>No seats are left for online sale on this date. Choose another date.</target>
+      </trans-unit>
+      <trans-unit id="bookClosedWindow">
+        <source>Онлајн може да резервирате до 60 дена однапред. Изберете поблизок датум.</source>
+        <target>You can book online up to 60 days ahead. Choose an earlier date.</target>
+      </trans-unit>
+      <trans-unit id="bookClosedNoService">
+        <source>Овој автобус не сообраќа на избраниот датум. Изберете друг датум.</source>
+        <target>This bus doesn't run on the chosen date. Choose another date.</target>
+      </trans-unit>
+      <trans-unit id="bookClosedSales">
+        <source>Онлајн продажбата за ова поаѓање е затворена. Купете билет на шалтер или преку Obilet.</source>
+        <target>Online sales for this departure are closed. Buy a ticket at the counter or on Obilet.</target>
+      </trans-unit>
+      <trans-unit id="bookErrNetwork">
+        <source>Нема врска со системот за резервации. Проверете ја интернет врската и обидете се повторно.</source>
+        <target>The booking system can't be reached. Check your internet connection and try again.</target>
+      </trans-unit>
+      <trans-unit id="bookErrRateLimited">
+        <source>Премногу обиди за кратко време. Почекајте една минута и обидете се повторно.</source>
+        <target>Too many attempts in a short time. Wait a minute and try again.</target>
+      </trans-unit>
+      <trans-unit id="bookErrCaptchaFailed">
+        <source>Проверката дека не сте робот не успеа. Обидете се повторно.</source>
+        <target>The check that you're not a robot failed. Try again.</target>
+      </trans-unit>
+      <trans-unit id="bookErrNotBookable">
+        <source>Ова поаѓање не се продава онлајн на нашата страница. Купете билет преку Obilet или на шалтер.</source>
+        <target>This departure isn't sold online on our site. Buy a ticket on Obilet or at the counter.</target>
+      </trans-unit>
+      <trans-unit id="bookErrTypeNotAvailable">
+        <source>Еден од избраните билети не се продава за ова поаѓање. Проверете ги патниците.</source>
+        <target>One of the chosen tickets isn't sold for this departure. Check the passengers.</target>
+      </trans-unit>
+      <trans-unit id="bookErrTooManyPassengers">
+        <source>Една резервација може да има најмногу 9 патници.</source>
+        <target>One booking can have at most 9 passengers.</target>
+      </trans-unit>
+      <trans-unit id="bookErrInvalidInput">
+        <source>Некои податоци не се точни. Проверете ги и обидете се повторно.</source>
+        <target>Some details aren't right. Check them and try again.</target>
+      </trans-unit>
+      <trans-unit id="bookErrServer">
+        <source>Резервацијата не успеа поради грешка во нашиот систем. Обидете се повторно за неколку минути или јавете се на +389 46 260 339.</source>
+        <target>The booking failed because of an error in our system. Try again in a few minutes or call +389 46 260 339.</target>
+      </trans-unit>
+      <trans-unit id="resultLoadingHeading">
+        <source>Ја проверуваме нарачката</source>
+        <target>Checking your order</target>
+      </trans-unit>
+      <trans-unit id="resultLoading">
+        <source>Се вчитува…</source>
+        <target>Loading…</target>
+      </trans-unit>
+      <trans-unit id="resultWaitingHeading">
+        <source>Го потврдуваме плаќањето</source>
+        <target>Confirming your payment</target>
+      </trans-unit>
+      <trans-unit id="resultWaiting">
+        <source>Чекаме одговор од банката. Ова трае неколку секунди.</source>
+        <target>Waiting for the bank's answer. This takes a few seconds.</target>
+      </trans-unit>
+      <trans-unit id="resultUnclearHeading">
+        <source>Банката сè уште не го потврди плаќањето</source>
+        <target>The bank hasn't confirmed the payment yet</target>
+      </trans-unit>
+      <trans-unit id="resultUnclear">
+        <source>Штом банката го потврди, билетите ќе ги испратиме на <x id="INTERPOLATION" equiv-text="{{ order()?.emailMasked }}"/>. Не плаќајте повторно.</source>
+        <target>As soon as the bank confirms it, we'll send the tickets to <x id="INTERPOLATION"/>. Don't pay again.</target>
+      </trans-unit>
+      <trans-unit id="resultCallIfNoEmail">
+        <source>Ако не добиете е-пошта за 30 минути, јавете ни се:</source>
+        <target>If no email arrives within 30 minutes, call us:</target>
+      </trans-unit>
+      <trans-unit id="resultPaid">
+        <source>Платено</source>
+        <target>Paid</target>
+      </trans-unit>
+      <trans-unit id="resultIssuedHeading">
+        <source>Вашите билети се подготвени</source>
+        <target>Your tickets are ready</target>
+      </trans-unit>
+      <trans-unit id="resultEmailSent">
+        <source>Ги испративме на <x id="INTERPOLATION" equiv-text="{{ order()?.emailMasked }}"/>, заедно со PDF за печатење.</source>
+        <target>We've sent them to <x id="INTERPOLATION"/>, with a PDF to print.</target>
+      </trans-unit>
+      <trans-unit id="resultEmailFailed">
+        <source>Е-поштата до <x id="INTERPOLATION" equiv-text="{{ order()?.emailMasked }}"/> не стигна. Билетите се подолу; можете и да ги симнете како PDF.</source>
+        <target>The email to <x id="INTERPOLATION"/> didn't arrive. The tickets are below; you can also download them as a PDF.</target>
+      </trans-unit>
+      <trans-unit id="resultEmailSending">
+        <source>Ги испраќаме на <x id="INTERPOLATION" equiv-text="{{ order()?.emailMasked }}"/>.</source>
+        <target>Sending them to <x id="INTERPOLATION"/>.</target>
+      </trans-unit>
+      <trans-unit id="resultShowQr">
+        <source>При качување покажете го QR-кодот на телефон или испечатен.</source>
+        <target>When boarding, show the QR code on your phone or printed.</target>
+      </trans-unit>
+      <trans-unit id="resultReviewHeading">
+        <source>Плаќањето е примено</source>
+        <target>Payment received</target>
+      </trans-unit>
+      <trans-unit id="resultReview">
+        <source>Пред да ги издадеме билетите, нашата канцеларија треба да ја провери нарачката. Ќе ве контактираме денес. Не плаќајте повторно.</source>
+        <target>Before we issue the tickets, our office needs to check the order. We'll contact you today. Don't pay again.</target>
+      </trans-unit>
+      <trans-unit id="resultReviewCall">
+        <source>Прашања? Јавете ни се:</source>
+        <target>Questions? Call us:</target>
+      </trans-unit>
+      <trans-unit id="resultFailedHeading">
+        <source>Плаќањето не помина</source>
+        <target>The payment didn't go through</target>
+      </trans-unit>
+      <trans-unit id="resultFailed">
+        <source>Банката не го одобри плаќањето, па билети не се издадени. Проверете ги податоците од картичката или обидете се со друга картичка.</source>
+        <target>The bank didn't approve the payment, so no tickets were issued. Check the card details or try another card.</target>
+      </trans-unit>
+      <trans-unit id="resultExpiredHeading">
+        <source>Времето за плаќање истече</source>
+        <target>The time to pay ran out</target>
+      </trans-unit>
+      <trans-unit id="resultExpired">
+        <source>Местата се чуваат 15 минути, а плаќањето не беше завршено во тоа време. Билети не се издадени.</source>
+        <target>Seats are held for 15 minutes, and the payment wasn't finished in that time. No tickets were issued.</target>
+      </trans-unit>
+      <trans-unit id="resultCancelledHeading">
+        <source>Нарачката е откажана</source>
+        <target>The order was cancelled</target>
+      </trans-unit>
+      <trans-unit id="resultCancelled">
+        <source>Билетите од оваа нарачка не важат. За повеќе информации јавете ни се:</source>
+        <target>The tickets from this order aren't valid. For more information, call us:</target>
+      </trans-unit>
+      <trans-unit id="resultRefundedHeading">
+        <source>Парите се вратени</source>
+        <target>Your money was refunded</target>
+      </trans-unit>
+      <trans-unit id="resultRefunded">
+        <source>Износот е вратен на вашата картичка, а билетите од оваа нарачка повеќе не важат. Банката може да го прикаже враќањето по неколку дена.</source>
+        <target>The amount was returned to your card, and the tickets from this order are no longer valid. Your bank may take a few days to show the refund.</target>
+      </trans-unit>
+      <trans-unit id="resultNotFoundHeading">
+        <source>Не ја најдовме нарачката</source>
+        <target>We couldn't find the order</target>
+      </trans-unit>
+      <trans-unit id="resultNotFound">
+        <source>Отворете ја врската од е-поштата со билетите уште еднаш, целосно.</source>
+        <target>Open the link from the ticket email again, in full.</target>
+      </trans-unit>
+      <trans-unit id="resultErrorHeading">
+        <source>Не можевме да ја провериме нарачката</source>
+        <target>We couldn't check the order</target>
+      </trans-unit>
+      <trans-unit id="resultError">
+        <source>Проверете ја интернет врската и освежете ја страницата. Ако сте платиле, билетите ќе стигнат на е-пошта.</source>
+        <target>Check your internet connection and reload the page. If you've paid, the tickets will arrive by email.</target>
+      </trans-unit>
+      <trans-unit id="resultPaymentErrorHeading">
+        <source>Не го добивме одговорот од банката</source>
+        <target>We didn't get the bank's answer</target>
+      </trans-unit>
+      <trans-unit id="resultPaymentError">
+        <source>Ако плаќањето помина, билетите ќе ги добиете на е-пошта. Ако не стигнат за 30 минути, а парите се наплатени, јавете ни се.</source>
+        <target>If the payment went through, you'll get the tickets by email. If they don't arrive within 30 minutes and you were charged, call us.</target>
+      </trans-unit>
+      <trans-unit id="resultTryAgain">
+        <source>Обидете се повторно</source>
+        <target>Try again</target>
+      </trans-unit>
+      <trans-unit id="resultToTimetable">
+        <source>Кон возниот ред</source>
+        <target>To the timetable</target>
+      </trans-unit>
+      <trans-unit id="resultTicketsHeading">
+        <source>Билети</source>
+        <target>Tickets</target>
+      </trans-unit>
+      <trans-unit id="resultDownloadPdf">
+        <source>Симни PDF</source>
+        <target>Download PDF</target>
+      </trans-unit>
+      <trans-unit id="resultOpenTicket">
+        <source>Отвори го билетот</source>
+        <target>Open the ticket</target>
+      </trans-unit>
+      <trans-unit id="resultResendQuestion">
+        <source>Не ја добивте е-поштата? Проверете во непосакувана пошта (spam), или побарајте ја повторно.</source>
+        <target>Didn't get the email? Check your spam folder, or ask for it again.</target>
+      </trans-unit>
+      <trans-unit id="resultResend">
+        <source>Испрати ја е-поштата повторно</source>
+        <target>Send the email again</target>
+      </trans-unit>
+      <trans-unit id="resultResendSending">
+        <source>Се испраќа…</source>
+        <target>Sending…</target>
+      </trans-unit>
+      <trans-unit id="resultResendSent">
+        <source>Испратено на <x id="INTERPOLATION" equiv-text="{{ order.emailMasked }}"/>.</source>
+        <target>Sent to <x id="INTERPOLATION"/>.</target>
+      </trans-unit>
+      <trans-unit id="resultResendLimit">
+        <source>Е-поштата е испратена 3 пати во последниот час. Обидете се подоцна.</source>
+        <target>The email was sent 3 times in the last hour. Try again later.</target>
+      </trans-unit>
+      <trans-unit id="resultResendFailed">
+        <source>Не успеавме да ја испратиме. Обидете се повторно за една минута.</source>
+        <target>We couldn't send it. Try again in a minute.</target>
+      </trans-unit>
+      <trans-unit id="resultOrderHeading">
+        <source>Нарачка</source>
+        <target>Order</target>
+      </trans-unit>
+      <trans-unit id="resultDepartsAt">
+        <source>поаѓа во <x id="INTERPOLATION" equiv-text="{{ order.departureTime }}"/></source>
+        <target>departs at <x id="INTERPOLATION"/></target>
+      </trans-unit>
+      <trans-unit id="faqQ10">
+        <source>Кои билети може да се купат на оваа страница?</source>
+        <target>Which tickets can I buy on this site?</target>
+      </trans-unit>
+      <trans-unit id="faqA10">
+        <source>Билети за меѓуградските поаѓања од Охрид, до 60 дена однапред и најдоцна 60 минути пред поаѓањето. Плаќате со картичка, а билетите со QR-код стигнуваат на е-пошта веднаш по плаќањето.</source>
+        <target>Tickets for intercity departures from Ohrid, up to 60 days ahead and no later than 60 minutes before departure. You pay by card, and the tickets with a QR code arrive by email right after payment.</target>
+      </trans-unit>
+      <trans-unit id="faqQ11">
+        <source>Како да вратам пари за билет купен онлајн?</source>
+        <target>How do I get a refund for a ticket bought online?</target>
+      </trans-unit>
+      <trans-unit id="faqA11">
+        <source>Јавете ни се или пишете на info@galeb.mk со бројот на билетот. Ако ние го откажеме поаѓањето, ви ги враќаме сите пари на картичката. Повеќе има во правилата за враќање на пари.</source>
+        <target>Call us or write to info@galeb.mk with the ticket number. If we cancel the departure, we refund the full amount to your card. More in the refund policy.</target>
+      </trans-unit>
+      <trans-unit id="termsHeading">
+        <source>Услови за продажба на билети онлајн</source>
+        <target>Terms of sale for online tickets</target>
+      </trans-unit>
+      <trans-unit id="termsIntro">
+        <source>Овие услови важат за билетите купени на galeb.mk. Со купувањето ги прифаќате.</source>
+        <target>These terms apply to tickets bought on galeb.mk. By buying, you accept them.</target>
+      </trans-unit>
+      <trans-unit id="termsSellerHeading">
+        <source>Продавач</source>
+        <target>Seller</target>
+      </trans-unit>
+      <trans-unit id="termsSeller">
+        <source>АД Галеб, Питу Гули 4, 6000 Охрид. Телефон +389 46 260 339, е-пошта info@galeb.mk.</source>
+        <target>AD Galeb, Pitu Guli 4, 6000 Ohrid, North Macedonia. Phone +389 46 260 339, email info@galeb.mk.</target>
+      </trans-unit>
+      <trans-unit id="termsWhatHeading">
+        <source>Што може да се купи</source>
+        <target>What you can buy</target>
+      </trans-unit>
+      <trans-unit id="termsWhat1">
+        <source>Билети за меѓуградските поаѓања од Охрид, во еден правец или повратни, по цените во возниот ред, во денари.</source>
+        <target>Tickets for intercity departures from Ohrid, one way or return, at the timetable prices, in Macedonian denars.</target>
+      </trans-unit>
+      <trans-unit id="termsWhat2">
+        <source>Од денес до 60 дена однапред. Онлајн продажбата за едно поаѓање завршува 60 минути пред поаѓањето.</source>
+        <target>From today up to 60 days ahead. Online sales for a departure end 60 minutes before it leaves.</target>
+      </trans-unit>
+      <trans-unit id="termsWhat3">
+        <source>Најмногу 9 патници во една нарачка, сите на исто поаѓање и до иста дестинација.</source>
+        <target>At most 9 passengers per order, all on the same departure and to the same destination.</target>
+      </trans-unit>
+      <trans-unit id="termsPaymentHeading">
+        <source>Плаќање</source>
+        <target>Payment</target>
+      </trans-unit>
+      <trans-unit id="termsPayment">
+        <source>Плаќате со платежна картичка на безбедната страница на Комерцијална банка. Податоците од картичката ги гледа само банката, не и ние. Додека плаќате, местата ви се чуваат 15 минути.</source>
+        <target>You pay by card on Komercijalna banka's secure page. Only the bank sees your card details, not us. While you pay, your seats are held for 15 minutes.</target>
+      </trans-unit>
+      <trans-unit id="termsTicketHeading">
+        <source>Билетот</source>
+        <target>The ticket</target>
+      </trans-unit>
+      <trans-unit id="termsTicket1">
+        <source>По плаќањето билетите стигнуваат на е-пошта, со QR-код и PDF. Секој патник има свој билет.</source>
+        <target>After payment, the tickets arrive by email, with a QR code and a PDF. Each passenger has their own ticket.</target>
+      </trans-unit>
+      <trans-unit id="termsTicket2">
+        <source>При качување покажете го QR-кодот на телефон или испечатен. Возачот го скенира.</source>
+        <target>When boarding, show the QR code on your phone or printed. The driver scans it.</target>
+      </trans-unit>
+      <trans-unit id="termsTicket3">
+        <source>Билетот важи за патникот, датумот и поаѓањето што се напишани на него. Враќањето кај повратниот билет е отворено до датумот на билетот.</source>
+        <target>The ticket is valid for the passenger, date and departure written on it. The return part of a return ticket is open until the date on the ticket.</target>
+      </trans-unit>
+      <trans-unit id="termsDiscountsHeading">
+        <source>Студентски и детски билети</source>
+        <target>Student and child tickets</target>
+      </trans-unit>
+      <trans-unit id="termsStudent">
+        <source>Студентскиот билет е секогаш повратен. При качување покажете индекс.</source>
+        <target>A student ticket is always a return ticket. Show your student ID when boarding.</target>
+      </trans-unit>
+      <trans-unit id="termsChild">
+        <source>Детскиот билет е за деца од 4 до 10 години, на меѓународните линии. При качување покажете документ за возраста на детето.</source>
+        <target>A child ticket is for children aged 4 to 10, on international routes. Show a document with the child's age when boarding.</target>
+      </trans-unit>
+      <trans-unit id="termsUnder4">
+        <source>За деца под 4 години онлајн не се продаваат билети: јавете ни се.</source>
+        <target>Tickets for children under 4 aren't sold online: call us.</target>
+      </trans-unit>
+      <trans-unit id="termsCancelHeading">
+        <source>Откажани поаѓања и враќање на пари</source>
+        <target>Cancelled departures and refunds</target>
+      </trans-unit>
+      <trans-unit id="termsCancel">
+        <source>Ако ние го откажеме поаѓањето, ви ги враќаме сите пари на картичката. За сè друго важат <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/refunds&quot;&gt;"/>правилата за враќање на пари<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</source>
+        <target>If we cancel the departure, we refund the full amount to your card. For everything else, the <x id="START_LINK"/>refund policy<x id="CLOSE_LINK"/> applies.</target>
+      </trans-unit>
+      <trans-unit id="termsBaggageHeading">
+        <source>Багаж</source>
+        <target>Baggage</target>
+      </trans-unit>
+      <trans-unit id="termsBaggage">
+        <source>Не плаќате дополнително за багаж. Повеќе одговори има во <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/faq&quot;&gt;"/>најчестите прашања<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</source>
+        <target>You don't pay extra for baggage. More answers are in the <x id="START_LINK"/>frequently asked questions<x id="CLOSE_LINK"/>.</target>
+      </trans-unit>
+      <trans-unit id="refundsHeading">
+        <source>Враќање на пари за билети купени онлајн</source>
+        <target>Refunds for tickets bought online</target>
+      </trans-unit>
+      <trans-unit id="refundsCancelledHeading">
+        <source>Ако ние го откажеме поаѓањето</source>
+        <target>If we cancel the departure</target>
+      </trans-unit>
+      <trans-unit id="refundsCancelled">
+        <source>Ви ги враќаме сите пари на картичката со која сте платиле. Ќе ве известиме на е-пошта или телефон.</source>
+        <target>We refund the full amount to the card you paid with. We'll let you know by email or phone.</target>
+      </trans-unit>
+      <trans-unit id="refundsRequestHeading">
+        <source>Ако сакате да откажете</source>
+        <target>If you want to cancel</target>
+      </trans-unit>
+      <trans-unit id="refundsRequest">
+        <source>Јавете ни се на +389 46 260 339 или пишете на info@galeb.mk пред поаѓањето, со бројот на билетот (на пр. GL7K3M9QX2). Ќе ви одговориме дали и колку може да се врати.</source>
+        <target>Call us on +389 46 260 339 or write to info@galeb.mk before the departure, with the ticket number (e.g. GL7K3M9QX2). We'll tell you whether and how much can be refunded.</target>
+      </trans-unit>
+      <trans-unit id="refundsHowHeading">
+        <source>Како се враќаат парите</source>
+        <target>How the money is returned</target>
+      </trans-unit>
+      <trans-unit id="refundsHow">
+        <source>Парите се враќаат на истата картичка, преку Комерцијална банка. Вашата банка може да го прикаже враќањето по неколку дена. Билетите за кои се вратени пари повеќе не важат.</source>
+        <target>The money goes back to the same card, through Komercijalna banka. Your bank may take a few days to show the refund. Refunded tickets are no longer valid.</target>
+      </trans-unit>
+      <trans-unit id="privacyHeading">
+        <source>Приватност</source>
+        <target>Privacy</target>
+      </trans-unit>
+      <trans-unit id="privacyIntro">
+        <source>Овде пишува кои лични податоци ги собира АД Галеб кога купувате билет на galeb.mk и што правиме со нив.</source>
+        <target>This page explains which personal data AD Galeb collects when you buy a ticket on galeb.mk, and what we do with it.</target>
+      </trans-unit>
+      <trans-unit id="privacyWhoHeading">
+        <source>Кој ги обработува податоците</source>
+        <target>Who processes the data</target>
+      </trans-unit>
+      <trans-unit id="privacyWho">
+        <source>АД Галеб, Питу Гули 4, 6000 Охрид, info@galeb.mk, +389 46 260 339.</source>
+        <target>AD Galeb, Pitu Guli 4, 6000 Ohrid, North Macedonia, info@galeb.mk, +389 46 260 339.</target>
+      </trans-unit>
+      <trans-unit id="privacyWhatHeading">
+        <source>Што собираме и зошто</source>
+        <target>What we collect and why</target>
+      </trans-unit>
+      <trans-unit id="privacyWhat1">
+        <source>Името на секој патник: се печати на билетот, за возачот да го провери.</source>
+        <target>Each passenger's name: it's printed on the ticket, for the driver to check.</target>
+      </trans-unit>
+      <trans-unit id="privacyWhat2">
+        <source>Е-пошта: за да ви ги испратиме билетите.</source>
+        <target>Email: to send you the tickets.</target>
+      </trans-unit>
+      <trans-unit id="privacyWhat3">
+        <source>Телефон: за да ве известиме ако има промена во поаѓањето.</source>
+        <target>Phone: to let you know if the departure changes.</target>
+      </trans-unit>
+      <trans-unit id="privacyWhat4">
+        <source>Нарачката (поаѓање, датум, билети, износ) и одговорот од банката за плаќањето: за издавање на билетите, проверка при качување и сметководство.</source>
+        <target>The order (departure, date, tickets, amount) and the bank's answer about the payment: to issue the tickets, check them at boarding, and for accounting.</target>
+      </trans-unit>
+      <trans-unit id="privacyCard">
+        <source>Податоците од платежната картичка ги внесувате на страницата на Комерцијална банка; ние не ги гледаме и не ги чуваме.</source>
+        <target>You enter your card details on Komercijalna banka's page; we neither see nor keep them.</target>
+      </trans-unit>
+      <trans-unit id="privacyWhoElseHeading">
+        <source>Кој уште ги добива</source>
+        <target>Who else receives them</target>
+      </trans-unit>
+      <trans-unit id="privacyWhoElse1">
+        <source>Комерцијална банка, за плаќањето.</source>
+        <target>Komercijalna banka, for the payment.</target>
+      </trans-unit>
+      <trans-unit id="privacyWhoElse2">
+        <source>Давателите на услугите на кои работи системот за билети: серверот и е-поштата.</source>
+        <target>The providers the ticket system runs on: the server and email.</target>
+      </trans-unit>
+      <trans-unit id="privacyWhoElse3">
+        <source>Cloudflare, кој на страницата за купување проверува дека не сте робот.</source>
+        <target>Cloudflare, which checks on the booking page that you're not a robot.</target>
+      </trans-unit>
+      <trans-unit id="privacyAnalyticsHeading">
+        <source>Колачиња и статистика</source>
+        <target>Cookies and statistics</target>
+      </trans-unit>
+      <trans-unit id="privacyAnalytics">
+        <source>Google Analytics поставува колачиња само ако се согласите во лентата за колачиња. Изборот го менувате преку „Поставки за колачиња“ на дното на страницата.</source>
+        <target>Google Analytics sets cookies only if you agree in the cookie bar. You can change your choice with “Cookie settings” at the bottom of the page.</target>
+      </trans-unit>
+      <trans-unit id="privacyKeepHeading">
+        <source>Колку долго ги чуваме</source>
+        <target>How long we keep them</target>
+      </trans-unit>
+      <trans-unit id="privacyKeep">
+        <source>Колку што е потребно за патувањето и колку што бараат прописите за сметководство.</source>
+        <target>As long as the journey needs, and as long as accounting rules require.</target>
+      </trans-unit>
+      <trans-unit id="privacyRightsHeading">
+        <source>Вашите права</source>
+        <target>Your rights</target>
+      </trans-unit>
+      <trans-unit id="privacyRights">
+        <source>Можете да побарате увид во вашите податоци, нивна исправка или бришење, како и да се спротивставите на обработката. Пишете на info@galeb.mk. Приговор можете да поднесете до Агенцијата за заштита на личните податоци.</source>
+        <target>You can ask to see your data, to correct or delete it, and object to its processing. Write to info@galeb.mk. You can complain to the Personal Data Protection Agency.</target>
+      </trans-unit>
+      <trans-unit id="footerTerms">
+        <source>Услови за продажба</source>
+        <target>Terms of sale</target>
+      </trans-unit>
+      <trans-unit id="footerRefunds">
+        <source>Враќање на пари</source>
+        <target>Refunds</target>
+      </trans-unit>
+      <trans-unit id="footerPrivacy">
+        <source>Приватност</source>
+        <target>Privacy</target>
+      </trans-unit>
+      <trans-unit id="ticketLoading">
+        <source>Го вчитуваме билетот…</source>
+        <target>Loading the ticket…</target>
+      </trans-unit>
+      <trans-unit id="ticketNotFoundHeading">
+        <source>Билетот не е пронајден</source>
+        <target>Ticket not found</target>
+      </trans-unit>
+      <trans-unit id="ticketNotFound">
+        <source>Отворете ја врската од е-поштата со билетите уште еднаш, целосно. Во PDF-от од е-поштата е истиот QR-код.</source>
+        <target>Open the link from the ticket email again, in full. The PDF in that email has the same QR code.</target>
+      </trans-unit>
+      <trans-unit id="ticketErrorHeading">
+        <source>Билетот не може да се вчита</source>
+        <target>The ticket can't be loaded</target>
+      </trans-unit>
+      <trans-unit id="ticketError">
+        <source>Проверете ја интернет врската. Без врска, покажете го QR-кодот од PDF-от во е-поштата.</source>
+        <target>Check your internet connection. Without one, show the QR code from the PDF in the email.</target>
+      </trans-unit>
+      <trans-unit id="ticketRetry">
+        <source>Обиди се повторно</source>
+        <target>Try again</target>
+      </trans-unit>
+      <trans-unit id="ticketVoid">
+        <source>Овој билет не важи</source>
+        <target>This ticket isn't valid</target>
+      </trans-unit>
+      <trans-unit id="ticketHeading">
+        <source>Билет за <x id="INTERPOLATION" equiv-text="{{ t.name }}"/></source>
+        <target>Ticket for <x id="INTERPOLATION"/></target>
+      </trans-unit>
+      <trans-unit id="ticketPassenger">
+        <source>Патник</source>
+        <target>Passenger</target>
+      </trans-unit>
+      <trans-unit id="ticketType">
+        <source>Билет</source>
+        <target>Ticket</target>
+      </trans-unit>
+      <trans-unit id="ticketPrice">
+        <source>Цена</source>
+        <target>Price</target>
+      </trans-unit>
+      <trans-unit id="ticketReturnLabel">
+        <source>Враќање</source>
+        <target>Return</target>
+      </trans-unit>
+      <trans-unit id="ticketReturnText">
+        <source>Отворено, важи до <x id="INTERPOLATION" equiv-text="{{ formatDate(t.returnValidUntil) }}"/>.</source>
+        <target>Open, valid until <x id="INTERPOLATION"/>.</target>
+      </trans-unit>
+      <trans-unit id="ticketBoarding">
+        <source>Качување</source>
+        <target>Boarding</target>
+      </trans-unit>
+      <trans-unit id="ticketQrAlt">
+        <source>QR-код на билетот <x id="INTERPOLATION" equiv-text="{{ t.ticketNo }}"/></source>
+        <target>QR code of ticket <x id="INTERPOLATION"/></target>
+      </trans-unit>
+      <trans-unit id="ticketShowDriver">
+        <source>Покажете го кодот на возачот при качување. Зголемете ја осветленоста на екранот.</source>
+        <target>Show the code to the driver when boarding. Turn up your screen brightness.</target>
+      </trans-unit>
+      <trans-unit id="ticketProofStudent">
+        <source>Понесете индекс: возачот може да побара да го види.</source>
+        <target>Bring your student ID: the driver may ask to see it.</target>
+      </trans-unit>
+      <trans-unit id="ticketProofChild">
+        <source>Понесете документ за возраста на детето: возачот може да побара да го види.</source>
+        <target>Bring a document showing the child's age: the driver may ask to see it.</target>
+      </trans-unit>
+      <trans-unit id="ticketQuestions">
+        <source>Прашања за билетот:</source>
+        <target>Questions about the ticket:</target>
+      </trans-unit>
+      <trans-unit id="buyDepartureAria">
+        <source>Купете билет за поаѓањето во <x id="INTERPOLATION" equiv-text="{{ trip.departureTimeLocal }}"/></source>
+        <target>Buy a ticket for the <x id="INTERPOLATION"/> departure</target>
+      </trans-unit>
+      <trans-unit id="buyTicketOnline">
+        <source>Купи билет</source>
+        <target>Buy ticket</target>
+      </trans-unit>
+      <trans-unit id="buyTicketShort">
+        <source>Купи</source>
+        <target>Buy</target>
       </trans-unit>
     </body>
   </file>

@@ -56,6 +56,12 @@
   /* Blue text that stays readable: on white/cards, and on the pale blue tint */
   --primary-text-color: #1976d2;
   --primary-text-on-tint-color: #1565c0;
+
+  /* Form errors and confirmations (booking pages); each pair stays readable at 4.5:1 */
+  --error-text-color: #c62828;
+  --error-background-color: #fdecea;
+  --success-text-color: #2e7d32;
+  --success-background-color: #e8f5e9;
 }
 
 /* Dark mode: the same company blues on darker surfaces */
@@ -71,6 +77,11 @@
 
   --primary-text-color: #64b5f6;
   --primary-text-on-tint-color: #64b5f6;
+
+  --error-text-color: #ef9a9a;
+  --error-background-color: #3a1f24;
+  --success-text-color: #81c784;
+  --success-background-color: #1b3326;
 }
 
 /* Headings and timetable times use Nunito; body text stays Open Sans */

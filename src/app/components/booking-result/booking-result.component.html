@@ -1,0 +1,201 @@
+<div class="min-h-[70vh] bg-gradient-to-br from-[var(--page-color)] to-[var(--light-background-color)] py-10 sm:py-14">
+  <div class="container mx-auto max-w-3xl px-4">
+    <section class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-6 sm:p-8" aria-live="polite" aria-atomic="true">
+      @switch (state()) {
+        @case ('loading') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultLoadingHeading">Ја проверуваме нарачката</h1>
+          <p class="mt-4 flex items-center gap-3 text-lg text-[var(--gray-text-color)]">
+            <i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i>
+            <span i18n="@@resultLoading">Се вчитува…</span>
+          </p>
+        }
+        @case ('waiting') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultWaitingHeading">Го потврдуваме плаќањето</h1>
+          <p class="mt-4 flex items-center gap-3 text-lg text-[var(--gray-text-color)]">
+            <i class="fas fa-circle-notch fa-spin text-[var(--primary-text-color)]" aria-hidden="true"></i>
+            <span i18n="@@resultWaiting">Чекаме одговор од банката. Ова трае неколку секунди.</span>
+          </p>
+        }
+        @case ('unclear') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultUnclearHeading">Банката сè уште не го потврди плаќањето</h1>
+          <p class="mt-4 text-lg text-[var(--dark-text-color)]" i18n="@@resultUnclear">
+            Штом банката го потврди, билетите ќе ги испратиме на {{ order()?.emailMasked }}. Не плаќајте повторно.
+          </p>
+          <p class="mt-3 text-[var(--gray-text-color)]">
+            <span i18n="@@resultCallIfNoEmail">Ако не добиете е-пошта за 30 минути, јавете ни се:</span>
+            <a [href]="phone.href" class="whitespace-nowrap font-semibold text-[var(--primary-text-color)] underline underline-offset-4">{{ phone.text }}</a>
+          </p>
+        }
+        @case ('issued') {
+          <p class="flex items-center gap-2 font-semibold text-[var(--success-text-color)]">
+            <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+            <span i18n="@@resultPaid">Платено</span>
+          </p>
+          <h1 class="mt-1 text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultIssuedHeading">Вашите билети се подготвени</h1>
+          <p class="mt-3 text-lg text-[var(--dark-text-color)]">
+            @switch (order()?.emailStatus) {
+              @case ('SENT') {
+                <span i18n="@@resultEmailSent">Ги испративме на {{ order()?.emailMasked }}, заедно со PDF за печатење.</span>
+              }
+              @case ('FAILED') {
+                <span i18n="@@resultEmailFailed">Е-поштата до {{ order()?.emailMasked }} не стигна. Билетите се подолу; можете и да ги симнете како PDF.</span>
+              }
+              @default {
+                <span i18n="@@resultEmailSending">Ги испраќаме на {{ order()?.emailMasked }}.</span>
+              }
+            }
+          </p>
+          <p class="mt-2 text-[var(--gray-text-color)]" i18n="@@resultShowQr">
+            При качување покажете го QR-кодот на телефон или испечатен.
+          </p>
+        }
+        @case ('review') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultReviewHeading">Плаќањето е примено</h1>
+          <p class="mt-4 text-lg text-[var(--dark-text-color)]" i18n="@@resultReview">
+            Пред да ги издадеме билетите, нашата канцеларија треба да ја провери нарачката. Ќе ве контактираме денес. Не плаќајте повторно.
+          </p>
+          <p class="mt-3 text-[var(--gray-text-color)]">
+            <span i18n="@@resultReviewCall">Прашања? Јавете ни се:</span>
+            <a [href]="phone.href" class="whitespace-nowrap font-semibold text-[var(--primary-text-color)] underline underline-offset-4">{{ phone.text }}</a>
+          </p>
+        }
+        @case ('failed') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultFailedHeading">Плаќањето не помина</h1>
+          <p class="mt-4 text-lg text-[var(--dark-text-color)]" i18n="@@resultFailed">
+            Банката не го одобри плаќањето, па билети не се издадени. Проверете ги податоците од картичката или обидете се со друга картичка.
+          </p>
+        }
+        @case ('expired') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultExpiredHeading">Времето за плаќање истече</h1>
+          <p class="mt-4 text-lg text-[var(--dark-text-color)]" i18n="@@resultExpired">
+            Местата се чуваат 15 минути, а плаќањето не беше завршено во тоа време. Билети не се издадени.
+          </p>
+        }
+        @case ('cancelled') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultCancelledHeading">Нарачката е откажана</h1>
+          <p class="mt-4 text-lg text-[var(--dark-text-color)]">
+            <span i18n="@@resultCancelled">Билетите од оваа нарачка не важат. За повеќе информации јавете ни се:</span>
+            <a [href]="phone.href" class="whitespace-nowrap font-semibold text-[var(--primary-text-color)] underline underline-offset-4">{{ phone.text }}</a>
+          </p>
+        }
+        @case ('refunded') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultRefundedHeading">Парите се вратени</h1>
+          <p class="mt-4 text-lg text-[var(--dark-text-color)]" i18n="@@resultRefunded">
+            Износот е вратен на вашата картичка, а билетите од оваа нарачка повеќе не важат. Банката може да го прикаже враќањето по неколку дена.
+          </p>
+        }
+        @case ('notFound') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultNotFoundHeading">Не ја најдовме нарачката</h1>
+          <p class="mt-4 text-lg text-[var(--dark-text-color)]" i18n="@@resultNotFound">
+            Отворете ја врската од е-поштата со билетите уште еднаш, целосно.
+          </p>
+        }
+        @case ('error') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultErrorHeading">Не можевме да ја провериме нарачката</h1>
+          <p class="mt-4 text-lg text-[var(--dark-text-color)]" i18n="@@resultError">
+            Проверете ја интернет врската и освежете ја страницата. Ако сте платиле, билетите ќе стигнат на е-пошта.
+          </p>
+        }
+        @case ('paymentError') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultPaymentErrorHeading">Не го добивме одговорот од банката</h1>
+          <p class="mt-4 text-lg text-[var(--dark-text-color)]" i18n="@@resultPaymentError">
+            Ако плаќањето помина, билетите ќе ги добиете на е-пошта. Ако не стигнат за 30 минути, а парите се наплатени, јавете ни се.
+          </p>
+          <p class="mt-3">
+            <a [href]="phone.href" class="whitespace-nowrap font-semibold text-[var(--primary-text-color)] underline underline-offset-4">{{ phone.text }}</a>
+          </p>
+        }
+      }
+
+      @if (state() === 'failed' || state() === 'expired') {
+        <div class="mt-6 flex flex-wrap gap-3">
+          @if (retryParams(); as retry) {
+            <a routerLink="/book" [queryParams]="retry"
+               class="inline-flex min-h-11 items-center rounded-xl bg-[var(--button-color)] px-5 font-semibold text-white hover:bg-[var(--primary-button-hover-bg-color)]"
+               i18n="@@resultTryAgain">Обидете се повторно</a>
+          }
+          <a routerLink="/trips"
+             class="inline-flex min-h-11 items-center rounded-xl border border-[var(--light-border-color)] px-5 font-semibold text-[var(--primary-text-color)] hover:bg-[var(--light-background-color)]"
+             i18n="@@bookChooseDeparture">Изберете поаѓање</a>
+        </div>
+      }
+      @if (state() === 'notFound' || state() === 'paymentError') {
+        <a routerLink="/trips"
+           class="mt-6 inline-flex min-h-11 items-center rounded-xl border border-[var(--light-border-color)] px-5 font-semibold text-[var(--primary-text-color)] hover:bg-[var(--light-background-color)]"
+           i18n="@@resultToTimetable">Кон возниот ред</a>
+      }
+    </section>
+
+    @if (order(); as order) {
+      @if (state() === 'issued' && order.tickets?.length) {
+        <section class="mt-6" aria-labelledby="tickets-heading">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="tickets-heading" class="text-2xl font-bold text-[var(--dark-text-color)]" i18n="@@resultTicketsHeading">Билети</h2>
+            @if (order.pdfUrl) {
+              <a [href]="order.pdfUrl" download
+                 class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--button-color)] px-5 font-semibold text-white hover:bg-[var(--primary-button-hover-bg-color)]">
+                <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                <span i18n="@@resultDownloadPdf">Симни PDF</span>
+              </a>
+            }
+          </div>
+          <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+            @for (ticket of order.tickets; track ticket.ticketNo) {
+              <li class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-5">
+                <p class="break-words font-semibold text-[var(--dark-text-color)]">{{ ticket.name }}</p>
+                <p class="text-sm text-[var(--gray-text-color)]">{{ typeLabel(ticket.type) }}, {{ fareLabel(ticket.fare).toLocaleLowerCase(locale) }}</p>
+                <img [src]="ticket.qrUrl" width="160" height="160" alt="" loading="lazy"
+                     class="mx-auto my-4 h-40 w-40 rounded-lg bg-white p-2">
+                <p class="text-center font-heading text-lg font-bold tracking-wide tabular-nums text-[var(--dark-text-color)]" translate="no">{{ ticket.ticketNo }}</p>
+                @if (ticketLink(ticket.viewUrl); as link) {
+                  <a [routerLink]="link.path" [queryParams]="{ t: link.token }"
+                     class="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[var(--light-border-color)] font-semibold text-[var(--primary-text-color)] hover:bg-[var(--light-background-color)]">
+                    <span i18n="@@resultOpenTicket">Отвори го билетот</span>
+                    <span class="sr-only">{{ ticket.name }}</span>
+                  </a>
+                }
+              </li>
+            }
+          </ul>
+
+          <div class="mt-6 rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-5">
+            <p class="text-[var(--dark-text-color)]" i18n="@@resultResendQuestion">Не ја добивте е-поштата? Проверете во непосакувана пошта (spam), или побарајте ја повторно.</p>
+            <button type="button" (click)="resendEmail()" [disabled]="resend() === 'sending' || resend() === 'limit'"
+                    class="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--light-border-color)] px-5 font-semibold text-[var(--primary-text-color)] hover:bg-[var(--light-background-color)] disabled:cursor-not-allowed disabled:opacity-60">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+              <span i18n="@@resultResend">Испрати ја е-поштата повторно</span>
+            </button>
+            <p class="mt-2 text-sm" role="status">
+              @switch (resend()) {
+                @case ('sending') { <span class="text-[var(--gray-text-color)]" i18n="@@resultResendSending">Се испраќа…</span> }
+                @case ('sent') { <span class="font-semibold text-[var(--success-text-color)]" i18n="@@resultResendSent">Испратено на {{ order.emailMasked }}.</span> }
+                @case ('limit') { <span class="font-semibold text-[var(--error-text-color)]" i18n="@@resultResendLimit">Е-поштата е испратена 3 пати во последниот час. Обидете се подоцна.</span> }
+                @case ('failed') { <span class="font-semibold text-[var(--error-text-color)]" i18n="@@resultResendFailed">Не успеавме да ја испратиме. Обидете се повторно за една минута.</span> }
+              }
+            </p>
+          </div>
+        </section>
+      }
+
+      <section class="mt-6 rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-6" aria-labelledby="order-heading">
+        <h2 id="order-heading" class="text-xl font-bold text-[var(--dark-text-color)]" i18n="@@resultOrderHeading">Нарачка</h2>
+        <p class="mt-3 text-lg font-semibold text-[var(--dark-text-color)]">{{ fromName }} – {{ toName() }}</p>
+        <p class="text-[var(--gray-text-color)]">
+          {{ formatDate(order.date) }}, <span i18n="@@resultDepartsAt">поаѓа во {{ order.departureTime }}</span>
+        </p>
+        <ul class="mt-4 space-y-1 text-[var(--gray-text-color)]">
+          @for (passenger of order.passengers; track $index) {
+            <li class="flex justify-between gap-3">
+              <span class="min-w-0 break-words">{{ passenger.name }}, {{ typeLabel(passenger.type).toLocaleLowerCase(locale) }}, {{ fareLabel(passenger.fare).toLocaleLowerCase(locale) }}</span>
+              <span class="whitespace-nowrap tabular-nums">{{ money(passenger.priceMkd) }}</span>
+            </li>
+          }
+        </ul>
+        <p class="mt-3 flex justify-between gap-3 border-t border-[var(--light-border-color)] pt-3 font-semibold text-[var(--dark-text-color)]">
+          <span i18n="@@bookTotal">Вкупно</span>
+          <span class="tabular-nums">{{ money(order.amountMkd) }}</span>
+        </p>
+      </section>
+    }
+  </div>
+</div>

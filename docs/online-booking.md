@@ -792,6 +792,9 @@ G1.<base64url(ticket id, 16 random bytes)>.<base64url(Ed25519 signature of "G1."
   correction level M, ZXing).
 - **What is signed:** the ASCII bytes of everything before the second dot, i.e.
   `"G1." + base64url(id)`. base64url is without padding. The offline scanner checks exactly this.
+- Only the canonical spelling is valid: the unused low bits of each part's last character must
+  be zero (re-encode and compare), so a ticket has exactly one token and duplicates can be found
+  by the token string.
 - **Ed25519** (built into the JDK): the backend signs with the private key. The scanner can check
   a ticket **offline** with the public key, which can't be used to make tickets.
 - The token contains no personal data. Everything else is looked up on the server.
@@ -920,7 +923,7 @@ Following `CLAUDE.md`: **frontend-design** for direction, then **ui-ux-pro-max**
 | `src/app/components/trip-selector/trip-selector.component.{ts,html}` | Ohrid intercity trips get a `routerLink` to `/book` (same tab, no "opens in new window" label); other trips keep Obilet. The table and mobile cards both change. Relabel the student column "Student (return)" |
 | `src/app/components/trip-selector/trip-selector.models.ts` | Comment on `studentTicketMKD`: price of a student return ticket |
 | `src/app/data/trip-selector.data.ts` | Add the Ohrid boarding point (address and coordinates) |
-| `src/app/services/analytics.service.ts` | GA4 ecommerce: `begin_checkout` (on submit) and `purchase` (on the result page, once per order, guarded by `sessionStorage`) with `value` and `currency: 'MKD'`, behind the existing consent; new `BookingSource` values |
+| `src/app/services/analytics.service.ts` | GA4 ecommerce: `begin_checkout` (on submit) and `purchase` (on the result page, once per order: `begin_checkout` keeps the order in `localStorage`, and only that browser sends its `purchase`, so opening the result page again from the ticket email doesn't count it twice) with `value` and `currency: 'MKD'`, behind the existing consent; new `BookingSource` values |
 | `src/app/components/faq/faq.component.ts` | Update Q1, Q2 and Q5 (they assume Obilet only); add questions on online tickets from Ohrid, QR codes, returns, refunds, and student and child proof |
 | `src/app/components/site-footer/…` | Links to terms, refunds and privacy; Visa/Mastercard logos as the bank requires |
 | `src/locale/messages*.xlf` | All new text with `@@` IDs; `ng extract-i18n`, then translate en and sr |
@@ -1397,18 +1400,25 @@ cancellation and a closed tab all end in the right status.
 **Done when:** a test payment produces an email that displays correctly in Gmail and Outlook, and
 its QR codes decode to valid tokens.
 
-### Phase 5: frontend (≈ 6 days alone)
+### Phase 5: frontend (≈ 6 days alone): built 2026-12-09; browser purchase check pending
 
-- [ ] Design direction (frontend-design) for checkout, result and ticket pages
-- [ ] Environments and `API_BASE_URL`, `provideHttpClient`
-- [ ] `BookingService`, `booking-checkout`, `booking-result`, `ticket-view`
-- [ ] Timetable buttons: own checkout for Ohrid trips, Obilet for the rest; "Student (return)"
+- [x] Design direction (frontend-design) for checkout, result and ticket pages
+- [x] Environments and `API_BASE_URL`, `provideHttpClient`
+- [x] `BookingService`, `booking-checkout`, `booking-result`, `ticket-view`
+- [x] Timetable buttons: own checkout for Ohrid trips, Obilet for the rest; "Student (return)"
       label
-- [ ] Routes, prerendered shells
-- [ ] GA4 `begin_checkout` and `purchase`
-- [ ] i18n: extract, translate en and sr
-- [ ] FAQ updates; legal pages; footer links and card logos; sitemap
-- [ ] web-design-guidelines review of all changed files
+- [x] Routes, prerendered shells
+- [x] GA4 `begin_checkout` and `purchase`
+- [x] i18n: extract, translate en and sr
+- [x] FAQ updates; legal pages; footer links; sitemap
+- [ ] Card logos in the footer and under Pay (official artwork from the bank)
+- [ ] Legal pages approved by the company, with its tax and registration numbers, refund
+      deadlines and fees, and how long records are kept (they are drafts from what the system does)
+- [ ] Turnstile site key in `src/environments/environment.ts` (empty = every live order is refused)
+- [x] web-design-guidelines review of all changed files
+- [ ] A complete purchase in a browser, in all three languages, desktop and mobile
+      (`./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`, `npm run build`,
+      `node serve-locales.mjs`, then book from `http://localhost:3000/mk/trips`)
 
 **Done when:** a complete purchase works in all three languages on desktop and mobile, with no
 accessibility findings left open.

@@ -381,7 +381,7 @@
                         </dd>
                       </div>
                       <div>
-                        <dt class="text-xs font-semibold text-[var(--gray-text-color)]" i18n="@@tableStudent">Студентска</dt>
+                        <dt class="text-xs font-semibold text-[var(--gray-text-color)]" i18n="@@tableStudent">Студентска (повратна)</dt>
                         <dd class="mt-1 font-semibold text-[var(--dark-text-color)] whitespace-nowrap">
                           @if (trip.price.studentTicketMKD !== undefined) {
                             {{ trip.price.studentTicketMKD }} MKD
@@ -392,17 +392,30 @@
                       </div>
                     </dl>
 
-                    <a
-                      [href]="bookingUrl(trip)"
-                      target="_blank"
-                      rel="noopener"
-                      (click)="trackBooking(trip)"
-                      i18n-aria-label="@@bookDepartureAria"
-                      aria-label="Резервирај билет за поаѓањето во {{ trip.departureTimeLocal }} (се отвора во нов прозорец)"
-                      class="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--button-color)] px-4 text-sm font-semibold text-white transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--primary-button-hover-bg-color)] active:scale-97">
-                      <i class="fas fa-ticket-alt" aria-hidden="true"></i>
-                      <span i18n="@@navBookTicket">Резервирај билет</span>
-                    </a>
+                    @if (isOwnBooking(trip)) {
+                      <a
+                        routerLink="/book"
+                        [queryParams]="checkoutParams(trip)"
+                        (click)="trackBooking(trip)"
+                        i18n-aria-label="@@buyDepartureAria"
+                        aria-label="Купете билет за поаѓањето во {{ trip.departureTimeLocal }}"
+                        class="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--button-color)] px-4 text-sm font-semibold text-white transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--primary-button-hover-bg-color)] active:scale-97">
+                        <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                        <span i18n="@@buyTicketOnline">Купи билет</span>
+                      </a>
+                    } @else {
+                      <a
+                        [href]="bookingUrl(trip)"
+                        target="_blank"
+                        rel="noopener"
+                        (click)="trackBooking(trip)"
+                        i18n-aria-label="@@bookDepartureAria"
+                        aria-label="Резервирај билет за поаѓањето во {{ trip.departureTimeLocal }} (се отвора во нов прозорец)"
+                        class="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--button-color)] px-4 text-sm font-semibold text-white transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--primary-button-hover-bg-color)] active:scale-97">
+                        <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                        <span i18n="@@navBookTicket">Резервирај билет</span>
+                      </a>
+                    }
                   </article>
                 }
               </div>
@@ -421,7 +434,7 @@
                     <th class="px-4 py-3 font-semibold text-left" i18n="@@tableStops">Постојки</th>
                     <th class="px-4 py-3 font-semibold text-left" i18n="@@tableOneWay">Еднонасочна</th>
                     <th class="px-4 py-3 font-semibold text-left" i18n="@@tableReturn">Повратна</th>
-                    <th class="px-4 py-3 font-semibold text-left" i18n="@@tableStudent">Студентска</th>
+                    <th class="px-4 py-3 font-semibold text-left" i18n="@@tableStudent">Студентска (повратна)</th>
                     <th class="px-4 py-3"><span class="sr-only" i18n="@@tableBooking">Резервација</span></th>
                   </tr>
                   </thead>
@@ -523,17 +536,30 @@
                           }
                         </td>
                         <td class="px-4 py-3 text-right">
-                          <a
-                            [href]="bookingUrl(trip)"
-                            target="_blank"
-                            rel="noopener"
-                            (click)="trackBooking(trip)"
-                            i18n-aria-label="@@bookDepartureAria"
-                            aria-label="Резервирај билет за поаѓањето во {{ trip.departureTimeLocal }} (се отвора во нов прозорец)"
-                            class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--button-color)] px-4 text-xs font-semibold text-white transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--primary-button-hover-bg-color)] active:scale-97">
-                            <i class="fas fa-ticket-alt" aria-hidden="true"></i>
-                            <span i18n="@@navBookShort">Резервирај</span>
-                          </a>
+                          @if (isOwnBooking(trip)) {
+                            <a
+                              routerLink="/book"
+                              [queryParams]="checkoutParams(trip)"
+                              (click)="trackBooking(trip)"
+                              i18n-aria-label="@@buyDepartureAria"
+                              aria-label="Купете билет за поаѓањето во {{ trip.departureTimeLocal }}"
+                              class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--button-color)] px-4 text-xs font-semibold text-white transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--primary-button-hover-bg-color)] active:scale-97">
+                              <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                              <span i18n="@@buyTicketShort">Купи</span>
+                            </a>
+                          } @else {
+                            <a
+                              [href]="bookingUrl(trip)"
+                              target="_blank"
+                              rel="noopener"
+                              (click)="trackBooking(trip)"
+                              i18n-aria-label="@@bookDepartureAria"
+                              aria-label="Резервирај билет за поаѓањето во {{ trip.departureTimeLocal }} (се отвора во нов прозорец)"
+                              class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--button-color)] px-4 text-xs font-semibold text-white transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--primary-button-hover-bg-color)] active:scale-97">
+                              <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                              <span i18n="@@navBookShort">Резервирај</span>
+                            </a>
+                          }
                         </td>
                       </tr>
                       @if (isExpanded(trip)) {

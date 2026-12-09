@@ -127,4 +127,67 @@
     <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/faq"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/faq"/>
   </url>
+  <url>
+    <loc>https://galeb.mk/mk/terms</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/terms"/>
+  </url>
+  <url>
+    <loc>https://galeb.mk/en/terms</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/terms"/>
+  </url>
+  <url>
+    <loc>https://galeb.mk/sr/terms</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/terms"/>
+  </url>
+  <url>
+    <loc>https://galeb.mk/mk/refunds</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/refunds"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/refunds"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/refunds"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/refunds"/>
+  </url>
+  <url>
+    <loc>https://galeb.mk/en/refunds</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/refunds"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/refunds"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/refunds"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/refunds"/>
+  </url>
+  <url>
+    <loc>https://galeb.mk/sr/refunds</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/refunds"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/refunds"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/refunds"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/refunds"/>
+  </url>
+  <url>
+    <loc>https://galeb.mk/mk/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/privacy"/>
+  </url>
+  <url>
+    <loc>https://galeb.mk/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/privacy"/>
+  </url>
+  <url>
+    <loc>https://galeb.mk/sr/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://galeb.mk/mk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://galeb.mk/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://galeb.mk/sr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://galeb.mk/mk/privacy"/>
+  </url>
 </urlset>
