@@ -789,26 +789,6 @@
         <source>Одговори на најчестите прашања за патување со АД Галеб: купување билети преку Обилет, багаж, студентски билети, попусти за деца и постојки.</source>
         <target>Answers to common questions about travelling with AD Galeb: buying tickets on Obilet, luggage, student tickets, child discounts and stops.</target>
       </trans-unit>
-      <trans-unit id="consentBarAria">
-        <source>Колачиња</source>
-        <target>Cookies</target>
-      </trans-unit>
-      <trans-unit id="consentBarText">
-        <source> Користиме Google Analytics за да видиме како се користи страницата. Колачињата за анализа ги поставуваме само ако се согласите. </source>
-        <target>We use Google Analytics to see how the site is used. Analytics cookies are set only if you agree.</target>
-      </trans-unit>
-      <trans-unit id="consentAccept">
-        <source> Прифати </source>
-        <target>Accept</target>
-      </trans-unit>
-      <trans-unit id="consentDecline">
-        <source> Одбиј </source>
-        <target>Decline</target>
-      </trans-unit>
-      <trans-unit id="cookieSettings">
-        <source> Поставки за колачиња </source>
-        <target>Cookie settings</target>
-      </trans-unit>
       <trans-unit id="notFoundTitle">
         <source> Оваа страница не постои </source>
         <target>This page doesn’t exist</target>

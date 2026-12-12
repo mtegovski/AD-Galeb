@@ -20,21 +20,10 @@
   </script>
 
   <title>АД Галеб - Охрид</title>
-  <!-- Google tag (gtag.js), behind Consent Mode: no analytics cookies until the visitor
-       accepts in the consent bar (AnalyticsService), and no ad storage at all -->
+  <!-- Google tag (gtag.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    (function () {
-      var choice = null;
-      try { choice = localStorage.getItem('galeb.analyticsConsent'); } catch (e) {}
-      gtag('consent', 'default', {
-        analytics_storage: choice === 'granted' ? 'granted' : 'denied',
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied'
-      });
-    })();
     gtag('js', new Date());
     gtag('config', 'G-3BTF44VZNN');
   </script>
