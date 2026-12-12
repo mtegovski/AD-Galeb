@@ -38,7 +38,13 @@ async function request(path, { query, body } = {}) {
   try {
     return JSON.parse(text);
   } catch {
-    throw new Error(`${path}: unexpected response: ${text.slice(0, 200)}`);
+    // An HTML page instead of JSON: usually the host's bot protection or a login page
+    const title = text.match(/<title[^>]*>([^<]*)</i)?.[1]?.trim();
+    const server = response.headers.get('server');
+    throw new Error(
+      `${path}: expected JSON, got HTTP ${response.status} from server "${server}"` +
+        (title ? `, page title "${title}"` : '') + `: ${text.replace(/\s+/g, ' ').slice(0, 600)}`,
+    );
   }
 }
 
