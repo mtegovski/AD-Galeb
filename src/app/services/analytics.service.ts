@@ -65,27 +65,6 @@ export class AnalyticsService {
     });
   }
 
-  /** A visitor followed a link to book on Obilet */
-  setConsent(choice: ConsentChoice): void {
-    this.consent.set(choice);
-    this.isConsentBarOpen.set(false);
-    this.gtag('consent', 'update', { analytics_storage: choice });
-    try {
-      localStorage.setItem(CONSENT_KEY, choice);
-    } catch {
-      // Storage unavailable (private mode): the choice holds for this visit only
-    }
-    if (choice === 'denied') {
-      this.removeAnalyticsCookies();
-    }
-  }
-
-  /** Reopens the consent bar so the visitor can change their choice (footer "Cookie settings") */
-  openConsentSettings(): void {
-    this.isConsentBarOpen.set(true);
-    this.consentBarRequests.update(n => n + 1);
-  }
-
   /** A visitor followed a booking link: to Obilet, or to the site's own checkout (timetable_online) */
   trackBooking(source: BookingSource, trip?: { from: string; to: string; departure: string }): void {
     this.gtag('event', 'book_ticket_click', {

@@ -1474,8 +1474,8 @@
         <target>Cookies and statistics</target>
       </trans-unit>
       <trans-unit id="privacyAnalytics">
-        <source>Google Analytics поставува колачиња само ако се согласите во лентата за колачиња. Изборот го менувате преку „Поставки за колачиња“ на дното на страницата.</source>
-        <target>Google Analytics sets cookies only if you agree in the cookie bar. You can change your choice with “Cookie settings” at the bottom of the page.</target>
+        <source>Страницата користи Google Analytics, кој поставува колачиња за да ги брои посетите и да покаже како се користи страницата. Колачињата можете да ги блокирате или избришете во поставките на вашиот прелистувач.</source>
+        <target>The site uses Google Analytics, which sets cookies to count visits and show how the site is used. You can block or delete cookies in your browser's settings.</target>
       </trans-unit>
       <trans-unit id="privacyKeepHeading">
         <source>Колку долго ги чуваме</source>
