@@ -1,0 +1,58 @@
+# Builds the site on every push to master and deploys each language folder to cPanel through
+# the cPanel API (scripts/deploy-cpanel.mjs): zip mk/en/sr, upload each zip into
+# ~/public_html/<locale>, delete everything there except the zip and .htaccess, unzip, then
+# delete the zip.
+#
+# Repository secret (Settings > Secrets and variables > Actions):
+#   CPANEL_TOKEN  a cPanel API token (cPanel > Security > Manage API Tokens)
+name: Deploy to cPanel
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits for the running one instead of cutting it off mid-unzip
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LOCALES: mk en sr
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx ng build --configuration=production
+
+      - name: Zip each language folder
+        working-directory: dist/ad-galeb/browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/zips"
+          for locale in $LOCALES; do
+            # The zip holds the folder's contents, so it unzips in place inside public_html/<locale>
+            (cd "$locale" && zip -qr "$RUNNER_TEMP/zips/$locale.zip" .)
+          done
+          ls -l "$RUNNER_TEMP/zips"
+
+      - name: Deploy to cPanel
+        env:
+          CPANEL_URL: https://galeb.mk:2083
+          CPANEL_USER: galebmk
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+          ZIP_DIR: ${{ runner.temp }}/zips
+        run: node scripts/deploy-cpanel.mjs

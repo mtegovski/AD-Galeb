@@ -789,26 +789,6 @@
         <source>Одговори на најчестите прашања за патување со АД Галеб: купување билети преку Обилет, багаж, студентски билети, попусти за деца и постојки.</source>
         <target>Одговори на најчешћа питања о путовању са АД Галеб: куповина карата преко Обилета, пртљаг, студентске карте, попусти за децу и стајалишта.</target>
       </trans-unit>
-      <trans-unit id="consentBarAria">
-        <source>Колачиња</source>
-        <target>Колачићи</target>
-      </trans-unit>
-      <trans-unit id="consentBarText">
-        <source> Користиме Google Analytics за да видиме како се користи страницата. Колачињата за анализа ги поставуваме само ако се согласите. </source>
-        <target>Користимо Google Analytics да видимо како се сајт користи. Колачиће за анализу постављамо само ако се сложите.</target>
-      </trans-unit>
-      <trans-unit id="consentAccept">
-        <source> Прифати </source>
-        <target>Прихвати</target>
-      </trans-unit>
-      <trans-unit id="consentDecline">
-        <source> Одбиј </source>
-        <target>Одбиј</target>
-      </trans-unit>
-      <trans-unit id="cookieSettings">
-        <source> Поставки за колачиња </source>
-        <target>Подешавања колачића</target>
-      </trans-unit>
       <trans-unit id="notFoundTitle">
         <source> Оваа страница не постои </source>
         <target>Ова страница не постоји</target>

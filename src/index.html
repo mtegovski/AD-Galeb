@@ -22,21 +22,10 @@
   <!-- Other sites see only galeb.mk, never a page address: ticket and order links carry their keys -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>АД Галеб - Охрид</title>
-  <!-- Google tag (gtag.js), behind Consent Mode: no analytics cookies until the visitor
-       accepts in the consent bar (AnalyticsService), and no ad storage at all -->
+  <!-- Google tag (gtag.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    (function () {
-      var choice = null;
-      try { choice = localStorage.getItem('galeb.analyticsConsent'); } catch (e) {}
-      gtag('consent', 'default', {
-        analytics_storage: choice === 'granted' ? 'granted' : 'denied',
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied'
-      });
-    })();
     gtag('js', new Date());
     // The ticket token (?t=) and the order id (?order=) are keys to a ticket and an order:
     // they never go to Analytics, neither in the page address nor in the referrer
