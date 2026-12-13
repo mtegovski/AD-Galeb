@@ -1505,6 +1505,11 @@ refuses the fake gateway, and there is no other yet. The server can be prepared 
       `camera=()` there would break the scanner only on the live site). On the VPS, check with
       `curl -sI https://api.galeb.mk/staff/login` that each header appears once
 - [ ] The ticket key pair and the restic password in the company's password manager
+- [ ] First start on the VPS (the deploy files were only checked for syntax, the tests ran on
+      Windows): no errors in `journalctl -u galeb-booking` under the unit's sandbox; one purchase
+      in the bank's test mode end to end, with the PDF, QR codes and email rendered on the
+      server's JRE; a failed staff sign-in logs the phone's real address, not `127.0.0.1` (else
+      the per-address sign-in limit would lock out every driver at once)
 - [ ] cPanel: `tickets@galeb.mk`, SPF/DKIM/DMARC
 - [ ] Production environment file with the live bank credentials and a newly generated ticket
       signing key
