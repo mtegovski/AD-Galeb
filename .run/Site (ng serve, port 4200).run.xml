@@ -1,0 +1,5 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Site (ng serve, port 4200)" type="NodeJSConfigurationType" application-parameters="serve" path-to-js-file="node_modules/@angular/cli/bin/ng.js" working-dir="$PROJECT_DIR$">
+    <method v="2" />
+  </configuration>
+</component>

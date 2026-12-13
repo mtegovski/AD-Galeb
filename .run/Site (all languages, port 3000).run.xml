@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Site (all languages, port 3000)" type="NodeJSConfigurationType" path-to-js-file="serve-locales.mjs" working-dir="$PROJECT_DIR$">
+    <method v="2">
+      <option name="RunConfigurationTask" enabled="true" run_configuration_name="Site build (all languages)" run_configuration_type="NodeJSConfigurationType" />
+    </method>
+  </configuration>
+</component>

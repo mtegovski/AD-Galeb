@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="API + site" type="CompoundRunConfigurationType">
+    <toRun name="API (dev)" type="MavenRunConfiguration" />
+    <toRun name="Site (all languages, port 3000)" type="NodeJSConfigurationType" />
+    <method v="2" />
+  </configuration>
+</component>
