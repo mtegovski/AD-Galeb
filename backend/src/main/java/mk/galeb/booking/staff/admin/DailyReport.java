@@ -142,6 +142,21 @@ public class DailyReport {
 		report.append("\nOrders waiting for review: ").append(review.size()).append('\n');
 		review.forEach(line -> report.append("  ").append(line).append('\n'));
 
+		// Every late-arriving scan, by who made it: an account with many more than the others is worth a look
+		List<String> offlineByUser = jdbc.sql("""
+				SELECT CONCAT(u.username, ' ', COUNT(*))
+				  FROM offline_scans s JOIN staff_users u ON u.id = s.staff_user_id
+				 WHERE s.received_at >= ? AND s.received_at < ?
+				 GROUP BY u.username ORDER BY COUNT(*) DESC, u.username""")
+			.params(from, to)
+			.query(String.class)
+			.list();
+		if (!offlineByUser.isEmpty()) {
+			int total = offlineByUser.stream().mapToInt(line -> Integer.parseInt(line.substring(line.lastIndexOf(' ') + 1))).sum();
+			report.append("\nScanned without a connection, recorded later: ").append(total)
+				.append(" (").append(String.join(", ", offlineByUser)).append(")\n");
+		}
+
 		List<String> refusedOffline = jdbc.sql("""
 				SELECT CONCAT(COALESCE(s.ticket_no, 'unknown code'), ' on ', s.run_id, ' ', s.travel_date, ': ', s.result,
 				              ' (', u.username, ')')

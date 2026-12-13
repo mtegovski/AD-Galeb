@@ -127,9 +127,16 @@ public class ScanService {
 	 * @param staffId who scanned, recorded with the coupon
 	 * @throws BookingException {@code UNKNOWN_RUN}, or {@code DATE_NOT_ALLOWED} for a date other
 	 *                          than the scan's day or the day before it, or an offline scan older
-	 *                          than {@link #OFFLINE_MAX_AGE} or dated in the future
+	 *                          than {@link #OFFLINE_MAX_AGE} or dated in the future, or
+	 *                          {@code INVALID_INPUT} for an offline scan of anything but a QR code
 	 */
 	public ScanResult scan(String code, String runId, LocalDate date, int staffId, Origin origin) {
+		if (origin.offline() && (code == null || !code.strip().startsWith("G1."))) {
+			// The phone queues only QR codes, whose signature it checked: a typed number with a past
+			// time would only widen which departures can be marked used
+			throw new BookingException(HttpStatus.UNPROCESSABLE_CONTENT, "INVALID_INPUT",
+					"Only a QR code is scanned without a connection");
+		}
 		Run run = timetable.run(runId)
 			.orElseThrow(() -> new BookingException(HttpStatus.UNPROCESSABLE_CONTENT, "UNKNOWN_RUN", "No such run"));
 		Instant now = clock.instant();

@@ -879,11 +879,14 @@ G1.<base64url(ticket id, 16 random bytes)>.<base64url(Ed25519 signature of "G1."
     Sent scans are removed (a token opens the ticket's page). Scanning a waiting ticket again for
     the same departure sends that scan, not a second one that would later look like a second use.
   - A typed ticket number can't be checked offline (it has no signature): the page says so and
-    queues nothing. Neither does a phone whose browser can't check Ed25519 signatures.
+    queues nothing. Neither does a phone whose browser can't check Ed25519 signatures. The server
+    takes `scannedAt` only with a QR code (else `INVALID_INPUT`), so a past time can't widen
+    which departures a typed number marks used.
   - The server judges a queued scan as of `scannedAt`: its day (or the day before, for overnight
     runs), no more than 36 hours old and not in the future (5 minutes' clock skew allowed); the
     coupon's `used_at` is the scan's time. Every queued scan is recorded in `offline_scans` with
-    its result; the morning report lists those refused, since the passenger may have ridden.
+    its result. The morning report counts them per staff account (one with far more than the
+    others is worth a look) and lists those refused, since the passenger may have ridden.
   - The page doesn't reload itself for a new day while it has no connection.
 
 ### Passenger list (manifest)
@@ -1347,6 +1350,14 @@ Settings the company must decide:
 - QR scanning from a phone screen at low brightness, and from a printed PDF.
 - Keyboard-only and screen-reader pass through checkout (web-design-guidelines).
 
+### CI (`.github/workflows/ci.yml`)
+
+Every push and pull request, on every branch: `npm ci`, `src/icons.css` up to date
+(`npm run icons` changes nothing), `ng test`, the production build; and `./mvnw verify` on
+Java 25 with MySQL in Docker. The backend job fails if any test is skipped: the Testcontainers
+tests skip themselves without Docker. CI deploys nothing; `deploy.yml` deploys `master` to cPanel
+(the site only) and runs `ng test` first.
+
 ---
 
 ## 18. Operations
@@ -1580,7 +1591,6 @@ built against `FakeGateway` before the bank's guide arrives.
 - Choosing the return date (with a seat) for returns on international lines
 - Customer self-service cancellation within the refund policy
 - Apple Wallet / Google Wallet passes
-- CI/CD with GitHub Actions
 - Opening own booking for departures from other cities (needs per-segment seat counting)
 
 ---

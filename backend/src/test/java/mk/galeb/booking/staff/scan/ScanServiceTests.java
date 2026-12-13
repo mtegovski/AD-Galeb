@@ -379,6 +379,24 @@ class ScanServiceTests {
 				.containsEntry("used_offline", true);
 			assertThat(jdbc.sql("SELECT result FROM offline_scans WHERE scan_id = ?").param(scanId)
 				.query(String.class).single()).isEqualTo("VALID");
+			assertThat(dailyReport.send(today.plusDays(1)))
+				.contains("Scanned without a connection, recorded later: 1 (driver 1)")
+				.doesNotContain("refused when it reached the server");
+		}
+
+		@Test
+		void onlyAQrCodeCanBeScannedOffline() throws Exception {
+			CreatedOrder order = skopjeToday();
+			String typed = support.ticketNumbers(order).getFirst();
+
+			assertThatThrownBy(() -> scans.scan(typed, "R1-0530", today, driver,
+					new ScanService.Origin(id(), clock.instant().minus(Duration.ofMinutes(5)))))
+				.hasFieldOrPropertyWithValue("code", "INVALID_INPUT");
+			assertThat(outboundCoupon()).containsEntry("used_at", null);
+			assertThat(jdbc.sql("SELECT COUNT(*) FROM offline_scans").query(Integer.class).single()).isZero();
+			// Live, the typed number still works
+			assertThat(scans.scan(typed, "R1-0530", today, driver, new ScanService.Origin(id(), null)).result())
+				.isEqualTo(Outcome.VALID);
 		}
 
 		@Test
