@@ -18,6 +18,7 @@ import java.time.LocalDate;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.ZoneOffset;
 import java.util.UUID;
 import java.util.List;
@@ -36,6 +37,7 @@ import mk.galeb.booking.TestcontainersConfiguration;
 import mk.galeb.booking.booking.FareType;
 import mk.galeb.booking.common.BookingException;
 import mk.galeb.booking.common.SkopjeTime;
+import mk.galeb.booking.config.BookingProperties;
 import mk.galeb.booking.order.CreatedOrder;
 import mk.galeb.booking.order.OrderService;
 import mk.galeb.booking.payment.FakeGateway;
@@ -489,6 +491,82 @@ class ScanServiceTests {
 				.andExpect(content().string(containsString(
 						"data-ticket-keys=\"MCowBQYDK2VwAyEAhpkj6frru+yOY63V2urEwtWyii7Byt59iPcLw1rs4I0=\"")))
 				.andExpect(content().string(containsString("data-user=\"driver\"")));
+		}
+
+	}
+
+	@Nested
+	class OfflineList {
+
+		@Autowired
+		BookingProperties properties;
+
+		StaffUser driverUser() {
+			return (StaffUser) accounts.loadUserByUsername("driver");
+		}
+
+		@Test
+		void aRunFromOhridListsItsTicketsWithoutNames() throws Exception {
+			CreatedOrder ana = skopjeToday();
+			CreatedOrder marko = support.issued("R1-0530", "SKP", bookable, today, student("Марко Марковски"));
+			CreatedOrder iva = support.issued("R1-0530", "SKP", bookable, today, adult("Ива Ивановска", FareType.ONE_WAY));
+			CreatedOrder elsewhere = support.issued("R1-1045", "SKP", bookable, today, adult("Лела Лазова", FareType.ONE_WAY));
+			assertThat(scans.scan(token(marko), "R1-0530", today, driver).result()).isEqualTo(Outcome.VALID);
+			jdbc.sql("UPDATE tickets SET status = 'VOID' WHERE order_id = ?").param(support.orderId(iva)).update();
+
+			String body = mvc.perform(get("/staff/scan/list").param("run", "R1-0530").param("date", today.toString())
+				.with(user(driverUser())))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.listed").value(true))
+				.andExpect(jsonPath("$.tickets.length()").value(3))
+				.andExpect(jsonPath("$.tickets['" + OfflineLists.key(token(ana)) + "']").value("OPEN"))
+				.andExpect(jsonPath("$.tickets['" + OfflineLists.key(token(marko)) + "']").value("USED"))
+				.andExpect(jsonPath("$.tickets['" + OfflineLists.key(token(iva)) + "']").value("VOID"))
+				.andExpect(jsonPath("$.tickets['" + OfflineLists.key(token(elsewhere)) + "']").doesNotExist())
+				.andReturn().getResponse().getContentAsString();
+
+			// Nothing that names a passenger or opens a ticket
+			assertThat(body).doesNotContain("Ана", "Марко", "GL", token(ana).substring(3, 25), token(ana));
+		}
+
+		@Test
+		void completeOnceSalesHaveClosedAndEveryPaidOrderHasItsTickets() throws Exception {
+			CreatedOrder order = skopjeToday();
+			boolean salesClosed = !clock.instant().isBefore(SkopjeTime.at(today, LocalTime.of(5, 30))
+				.minus(properties.salesCutoff()).toInstant());
+
+			mvc.perform(get("/staff/scan/list").param("run", "R1-0530").param("date", today.toString())
+				.with(user(driverUser())))
+				.andExpect(jsonPath("$.complete").value(salesClosed));
+
+			// A paid order the office is still checking may yet get tickets on this departure
+			jdbc.sql("UPDATE orders SET status = 'PAID' WHERE id = ?").param(support.orderId(order)).update();
+			mvc.perform(get("/staff/scan/list").param("run", "R1-0530").param("date", today.toString())
+				.with(user(driverUser())))
+				.andExpect(jsonPath("$.complete").value(false));
+		}
+
+		@Test
+		void aRunBackToOhridHasNoList() throws Exception {
+			skopjeToday();
+			mvc.perform(get("/staff/scan/list").param("run", "R2-0800").param("date", today.toString())
+				.with(user(driverUser())))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.listed").value(false))
+				.andExpect(jsonPath("$.tickets").isEmpty());
+		}
+
+		@Test
+		void onlyForDeparturesThatCanBeScannedAndOnlyForStaff() throws Exception {
+			mvc.perform(get("/staff/scan/list").param("run", "R1-0530").param("date", today.minusDays(1).toString())
+				.with(user(driverUser())))
+				.andExpect(status().isUnprocessableContent())
+				.andExpect(jsonPath("$.error").value("DATE_NOT_ALLOWED"));
+			mvc.perform(get("/staff/scan/list").param("run", "R99-0000").param("date", today.toString())
+				.with(user(driverUser())))
+				.andExpect(jsonPath("$.error").value("UNKNOWN_RUN"));
+			mvc.perform(get("/staff/scan/list").param("run", "R1-0530").param("date", today.toString()))
+				.andExpect(status().is3xxRedirection());
 		}
 
 	}

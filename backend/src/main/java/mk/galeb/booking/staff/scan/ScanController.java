@@ -29,9 +29,12 @@ class ScanController {
 
 	private final StaffRuns runs;
 
-	ScanController(ScanService scans, StaffRuns runs) {
+	private final OfflineLists lists;
+
+	ScanController(ScanService scans, StaffRuns runs, OfflineLists lists) {
 		this.scans = scans;
 		this.runs = runs;
+		this.lists = lists;
 	}
 
 	/**
@@ -54,6 +57,13 @@ class ScanController {
 		}
 		return scans.scan(request.token(), request.run(), request.date(), staff.id(),
 				new ScanService.Origin(request.scanId(), request.scannedAt()));
+	}
+
+	/** The departure's tickets for checking without a connection: hashes and states, no names */
+	@GetMapping(path = "/staff/scan/list", produces = MediaType.APPLICATION_JSON_VALUE)
+	OfflineLists.OfflineList list(@RequestParam @Size(max = 16) String run,
+			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+		return lists.of(run, date);
 	}
 
 	@GetMapping(path = "/staff/runs", produces = MediaType.APPLICATION_JSON_VALUE)

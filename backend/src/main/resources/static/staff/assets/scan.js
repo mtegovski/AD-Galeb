@@ -3,7 +3,7 @@
 // and shows the server's verdict over the whole screen. Without a connection it checks the QR
 // code's signature on the phone and queues the scan until it can be recorded (offline.js).
 import QrScanner from './vendor/qr-scanner/1.4.2/qr-scanner.min.js';
-import { importKeys, isGenuine, isToken, ScanQueue } from './offline.js';
+import { importKeys, isGenuine, isToken, listKey, OfflineLists, ScanQueue } from './offline.js';
 
 const page = document.getElementById('main');
 const runSelect = document.getElementById('run');
@@ -21,6 +21,7 @@ const verdict = document.getElementById('verdict');
 const queueBox = document.getElementById('queue');
 const queueText = document.getElementById('queue-text');
 const queueSend = document.getElementById('queue-send');
+const listStatus = document.getElementById('list-status');
 
 const RUN_KEY = 'galeb.staff.run';
 /** A valid ticket's verdict clears itself after this long; refusals wait for a tap */
@@ -32,6 +33,8 @@ const RECENT_SHOWN = 8;
 const REQUEST_TIMEOUT_MS = 6000;
 /** While scans wait, try sending them this often (also as soon as the phone says it's online) */
 const RETRY_MS = 30000;
+/** The picked departure's ticket list is fetched again this often while online */
+const LIST_REFRESH_MS = 5 * 60000;
 
 const TYPES = { adult: 'возрасен', student: 'студент', child: 'дете' };
 const FARES = { one_way: 'во еден правец', return: 'повратен' };
@@ -49,6 +52,7 @@ let flushing = false;
 const waitingRows = new Map();
 
 const queue = new ScanQueue(page.dataset.user || 'staff');
+const lists = new OfflineLists(page.dataset.user || 'staff');
 // Imported now, while the page has just loaded: ready for when the signal goes
 const keysReady = importKeys(page.dataset.ticketKeys);
 
@@ -57,7 +61,62 @@ const remembered = sessionStorage.getItem(RUN_KEY);
 if (remembered && [...runSelect.options].some(option => option.value === remembered)) {
   runSelect.value = remembered;
 }
-runSelect.addEventListener('change', () => sessionStorage.setItem(RUN_KEY, runSelect.value));
+runSelect.addEventListener('change', () => {
+  sessionStorage.setItem(RUN_KEY, runSelect.value);
+  showListStatus();
+  fetchList();
+});
+
+// ---- The departure's ticket list, for checking without a connection ----
+
+/** A list's time, as the driver's clock shows it */
+const LIST_TIME = new Intl.DateTimeFormat('mk-MK', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Skopje' });
+
+/** Only the days this page can scan; nobody else's lists */
+function tidyLists() {
+  const today = page.dataset.today;
+  const yesterday = new Date(`${today}T12:00:00Z`);
+  yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+  lists.keepDates([today, yesterday.toISOString().slice(0, 10)]);
+  lists.dropOthers();
+}
+
+async function fetchList() {
+  const [date, run] = runSelect.value.split('|');
+  try {
+    const url = `${page.dataset.listUrl}?run=${encodeURIComponent(run)}&date=${encodeURIComponent(date)}`;
+    const response = await fetch(url, {
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' },
+      signal: timeoutSignal(REQUEST_TIMEOUT_MS),
+    });
+    if (!response.ok) return;
+    const list = await response.json();
+    lists.put(list);
+    // Scans still waiting here count as used, whatever the server knew when it made the list
+    for (const item of queue.items()) {
+      if (item.date === list.date && item.run === list.run) lists.markUsed(item.date, item.run, await listKey(item.token));
+    }
+  } catch {
+    // No connection: the list from before stays, with its time
+  } finally {
+    showListStatus();
+  }
+}
+
+function showListStatus() {
+  const [date, run] = runSelect.value.split('|');
+  const list = lists.get(date, run);
+  if (!list) {
+    listStatus.textContent = 'Список за проверка без интернет: сè уште не е преземен.';
+  } else if (!list.listed) {
+    listStatus.textContent = 'Кон Охрид нема список: без интернет се проверува само дали билетот е вистински.';
+  } else {
+    const count = Object.keys(list.tickets).length;
+    listStatus.textContent = `Список за проверка без интернет: ${count} ${count === 1 ? 'билет' : 'билети'}, `
+      + `преземен во ${LIST_TIME.format(new Date(list.at))}.`;
+  }
+}
 
 // ---- Camera ----
 
@@ -231,6 +290,7 @@ async function check(code) {
     }
     show(body);
     if (body.result !== 'INVALID') ticketNo.value = '';
+    if (body.result === 'VALID' && isToken(code)) lists.markUsed(date, run, await listKey(code));
     flush();
   } catch {
     showNotice('Не е проверено', 'Нешто не успеа на телефонот. Скенирајте повторно.');
@@ -258,14 +318,52 @@ async function checkOffline(scan) {
     show({ result: 'INVALID' });
     return;
   }
+  const list = lists.get(scan.date, scan.run);
+  const ticketKey = await listKey(scan.token);
+  let word = 'Вистински билет';
+  let reason = 'Нема интернет: не е проверено дали е за ова поаѓање, дали е веќе искористен или откажан. '
+    + 'Ќе се запише и провери кога ќе има врска.';
+  if (list?.listed) {
+    const state = list.tickets[ticketKey];
+    const asOf = `списокот од ${LIST_TIME.format(new Date(list.at))}`;
+    // What the list is sure of: the passenger doesn't board on it
+    const refusals = {
+      VOID: ['Поништен', `Билетот е откажан или парите се вратени (${asOf}).`],
+      USED: ['Веќе искористен', `Билетот е веќе искористен за ова поаѓање (${asOf}).`],
+      MISSING: ['Не за овој автобус', 'Билетот е вистински, но не е за ова поаѓање. '
+        + 'Проверете го датумот и поаѓањето на билетот.'],
+    };
+    const refusal = refusals[state ?? (list.complete ? 'MISSING' : '')];
+    if (refusal) {
+      refuseOffline(...refusal);
+      return;
+    }
+    if (state === 'OPEN') {
+      word = 'На списокот';
+      reason = `Нема интернет. Билетот е на ${asOf} за ова поаѓање. Не е проверено дали оттогаш е искористен `
+        + 'на друг телефон или откажан. Ќе се запише кога ќе има врска.';
+    } else {
+      word = 'Не е на списокот';
+      reason = `Нема интернет. Билетот е вистински, но не е на ${asOf}: можеби е купен подоцна, или е за друго `
+        + 'поаѓање. Проверете го датумот и поаѓањето на билетот. Ќе се запише кога ќе има врска.';
+    }
+  }
   queue.add({ ...scan, scannedAt: new Date().toISOString() });
-  fillVerdict('unchecked', 'Вистински билет',
-    'Нема интернет: не е проверено дали е за ова поаѓање, дали е веќе искористен или откажан. '
-    + 'Ќе се запише и провери кога ќе има врска.');
+  lists.markUsed(scan.date, scan.run, ticketKey);
+  fillVerdict('unchecked', word, reason);
   clearPassenger();
   navigator.vibrate?.([80, 60, 80]);
   waitingRows.set(scan.scanId, addRecent('Чека врска', 'wait', 'вистински билет, непроверен'));
   showQueue();
+  openVerdict(false);
+}
+
+/** A refusal the phone's list is sure of: nothing is queued, as the passenger doesn't board */
+function refuseOffline(word, reason) {
+  fillVerdict('refused', word, reason);
+  clearPassenger();
+  navigator.vibrate?.([200, 100, 200]);
+  addRecent(word, 'no', 'без интернет, според списокот');
   openVerdict(false);
 }
 
@@ -339,7 +437,17 @@ function showQueue() {
 }
 
 queueSend.addEventListener('click', flush);
-window.addEventListener('online', flush);
+window.addEventListener('online', () => {
+  flush();
+  fetchList();
+});
+setInterval(() => { if (!document.hidden) fetchList(); }, LIST_REFRESH_MS);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchList(); });
+// Signing out leaves no list behind (scans still waiting stay, to be sent at the next sign-in)
+document.querySelector('form[action$="/staff/logout"]')?.addEventListener('submit', () => lists.clear());
+tidyLists();
+showListStatus();
+fetchList();
 setInterval(() => { if (queue.size > 0) flush(); }, RETRY_MS);
 flush();
 

@@ -785,6 +785,7 @@ resend before the tickets exist), `429 RESEND_LIMIT`.
 | `GET /staff` | DRIVER, ADMIN | Home: what this role can do |
 | `GET /staff/scan` | DRIVER, ADMIN | Scanner page (Thymeleaf plus `scan.js`) |
 | `GET /staff/runs?date=` | DRIVER, ADMIN | Departures for a run picker, JSON (including the return runs to Ohrid) |
+| `GET /staff/scan/list?run=&date=` | DRIVER, ADMIN | The departure's tickets for checking offline: `{ run, date, at, listed, complete, tickets: { key: OPEN\|USED\|VOID } }`; no names, numbers or tokens |
 | `POST /staff/scan` `{ token, run, date, scanId?, scannedAt? }` | DRIVER, ADMIN | Check a ticket and mark the coupon used (JSON; `token` is the QR content or a typed ticket number; `scanId` a UUID per scan, `scannedAt` only for a scan queued offline) |
 | `GET /staff/manifest?run=&date=` | DRIVER, ADMIN | Passenger list (printable HTML; `?format=json`) |
 | `GET /staff/orders?date=&status=&run=&paidFrom=&paidTo=&q=` | ADMIN | Search orders; `&format=csv` exports them for the bank statement |
@@ -888,6 +889,23 @@ G1.<base64url(ticket id, 16 random bytes)>.<base64url(Ed25519 signature of "G1."
     its result. The morning report counts them per staff account (one with far more than the
     others is worth a look) and lists those refused, since the passenger may have ridden.
   - The page doesn't reload itself for a new day while it has no connection.
+- **The departure's list** (`OfflineLists`): for a run from Ohrid the page fetches its tickets when
+  the run is picked, on load, when the phone comes back online, and every 5 minutes while open.
+  Each ticket is only a key (SHA-256 of the token's id part, 16 bytes in base64url: it identifies
+  a ticket only to someone holding its code) and `OPEN`, `USED` or `VOID`. `complete` means the
+  list can't grow: online sales have closed and no paid order waits for its tickets. Under the
+  run picker the page shows how many tickets the list has and when it was fetched. Offline, a
+  genuine QR code is then:
+  - `VOID` or `USED` on the list, or missing from a complete list: **red** ("Поништен", "Веќе
+    искористен", "Не за овој автобус"), nothing queued.
+  - `OPEN`: amber "На списокот" with the list's time (it may have been used on another phone or
+    refunded since). Queued, and marked used in the phone's copy.
+  - Missing from a list that can still grow: amber "Не е на списокот" (bought since, or another
+    departure). Queued.
+  - Runs back to Ohrid have no list (return tickets are open-dated): amber as before.
+
+  Kept in `localStorage` per signed-in user; lists of other days and other users are dropped when
+  the page opens, and the user's own on sign-out.
 
 ### Passenger list (manifest)
 
@@ -1408,7 +1426,8 @@ Before the bank switches on live payments, usually required on the site:
 - [ ] Refund and cancellation policy (deadlines, fees, how to ask)
 - [ ] Privacy policy under North Macedonia's 2020 data protection law, which follows GDPR: what is
       collected (name, email, phone), why, how long it's kept, who receives it (bank, VPS
-      provider, email provider), the customer's rights
+      provider, email provider), the customer's rights. (Drivers' phones keep no personal data:
+      the offline list holds only ticket hashes and states, [§11](#11-tickets-qr-codes-and-checking-tickets).)
 - [ ] Full company details: name, address, tax number, registration number, contact
 - [ ] Prices shown in MKD, card logos, and a line saying the payment is processed by Komercijalna
       banka
@@ -1542,8 +1561,9 @@ accessibility findings left open.
       also issuing or closing orders in review
 - [x] `DailyReport` (06:00) and alerts (ticket emails failing more than 3 times in a row)
 - [x] Offline scanning (2026-12-13): signature checked on the phone, scans queued and recorded
-      later; the same scan sent twice uses a ticket once. Checked against server-made tokens in
-      Node; not yet on the drivers' phones
+      later; the same scan sent twice uses a ticket once. With the departure's ticket list
+      (hashes only) for runs from Ohrid: used, voided and other departures' tickets are refused
+      offline too. Checked against server-made tokens in Node; not yet on the drivers' phones
 - [x] Cancelled departures (2026-12-13): cancel, email the passengers (mk/en/sr), settle each
       order at the ticket office as a refund or a rebooking (`REBOOKED`); late payments go to
       review

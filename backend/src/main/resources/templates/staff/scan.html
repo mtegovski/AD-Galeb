@@ -4,7 +4,7 @@
 <body class="scanner-page">
 <header th:replace="~{staff/fragments :: bar('scan')}"></header>
 <main class="scanner" id="main" th:data-today="${today}"
-      th:data-scan-url="@{/staff/scan}" th:data-csrf-header="${_csrf.headerName}" th:data-csrf-token="${_csrf.token}"
+      th:data-scan-url="@{/staff/scan}" th:data-list-url="@{/staff/scan/list}" th:data-csrf-header="${_csrf.headerName}" th:data-csrf-token="${_csrf.token}"
       th:data-ticket-keys="${ticketKeys}" th:data-user="${#authentication.name}">
   <h1 class="visually-hidden">Скенер на билети</h1>
 
@@ -28,6 +28,7 @@
       </optgroup>
     </select>
     <p class="hint" id="run-hint">Од Охрид се проверува поаѓањето на билетот, кон Охрид повратниот дел.</p>
+    <p class="hint" id="list-status"></p>
   </div>
 
   <section class="camera" aria-labelledby="camera-heading">

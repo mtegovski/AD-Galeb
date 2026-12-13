@@ -1,7 +1,8 @@
 // Checking tickets without a connection (docs/online-booking.md §11). The phone can tell a genuine
 // ticket from a forged one with the public keys, nothing more: not its run or date, not whether it
 // was used, voided or refunded. Those scans wait in a queue on the phone until there's a
-// connection, and the server judges them as of when they were made.
+// connection, and the server judges them as of when they were made. A departure's ticket list,
+// fetched while online, adds which tickets are on it and whether they were used or voided.
 
 const TOKEN = /^G1\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{86}$/;
 
@@ -102,5 +103,87 @@ export class ScanQueue {
   save(items) {
     if (items.length === 0) this.storage.removeItem(this.key);
     else this.storage.setItem(this.key, JSON.stringify(items));
+  }
+}
+
+/**
+ * A QR code's key in the departure's list: SHA-256 of its ticket id part, the first 16 bytes in
+ * base64url (the server's OfflineLists.key).
+ */
+export async function listKey(token, subtle = globalThis.crypto?.subtle) {
+  const idPart = token.split('.')[1] ?? '';
+  const hash = new Uint8Array(await subtle.digest('SHA-256', new TextEncoder().encode(idPart)));
+  return toBase64Url(hash.slice(0, 16));
+}
+
+const LISTS_PREFIX = 'galeb.staff.lists.';
+
+/**
+ * The departures' ticket lists kept for checking without a connection, per signed-in user: for
+ * each, when it was fetched, whether it can still grow, and each ticket's key and state (OPEN,
+ * USED, VOID). No names or ticket numbers.
+ */
+export class OfflineLists {
+  constructor(user, storage = globalThis.localStorage) {
+    this.key = `${LISTS_PREFIX}${user}`;
+    this.storage = storage;
+  }
+
+  all() {
+    try {
+      const lists = JSON.parse(this.storage.getItem(this.key) ?? '{}');
+      return lists && typeof lists === 'object' && !Array.isArray(lists) ? lists : {};
+    } catch {
+      return {};
+    }
+  }
+
+  /** The list of a run on a date, or undefined */
+  get(date, run) {
+    return this.all()[`${date}|${run}`];
+  }
+
+  /** Keeps a list as the server sent it */
+  put(list) {
+    const lists = this.all();
+    lists[`${list.date}|${list.run}`] = list;
+    this.save(lists);
+  }
+
+  /** A ticket used through this phone: a later offline scan of it is then refused */
+  markUsed(date, run, ticketKey) {
+    const lists = this.all();
+    const list = lists[`${date}|${run}`];
+    if (list?.tickets?.[ticketKey] !== 'OPEN') return;
+    list.tickets[ticketKey] = 'USED';
+    this.save(lists);
+  }
+
+  /** Drops the lists of other days: they can't be scanned any more */
+  keepDates(dates) {
+    const lists = this.all();
+    for (const id of Object.keys(lists)) {
+      if (!dates.includes(id.split('|')[0])) delete lists[id];
+    }
+    this.save(lists);
+  }
+
+  /** Drops the lists every other user left on this phone */
+  dropOthers() {
+    const others = [];
+    for (let i = 0; i < (this.storage.length ?? 0); i++) {
+      const key = this.storage.key(i);
+      if (key?.startsWith(LISTS_PREFIX) && key !== this.key) others.push(key);
+    }
+    others.forEach(key => this.storage.removeItem(key));
+  }
+
+  clear() {
+    this.storage.removeItem(this.key);
+  }
+
+  save(lists) {
+    if (Object.keys(lists).length === 0) this.storage.removeItem(this.key);
+    else this.storage.setItem(this.key, JSON.stringify(lists));
   }
 }

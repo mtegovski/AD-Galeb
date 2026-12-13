@@ -4,6 +4,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import mk.galeb.booking.booking.FareType;
@@ -43,6 +44,21 @@ class ScanRepository {
 			return usedAt != null;
 		}
 
+	}
+
+	/** A ticket booked on a run from Ohrid, for the phone's offline list */
+	record ListedTicket(String token, boolean voided, boolean used) {
+	}
+
+	/** Tickets whose outbound part is this run and date */
+	List<ListedTicket> outboundOf(String runId, LocalDate date) {
+		return jdbc.sql("""
+				SELECT t.qr_token, t.status, c.used_at FROM ticket_coupons c JOIN tickets t ON t.id = c.ticket_id
+				 WHERE c.leg = 'outbound' AND c.run_id = ? AND c.travel_date = ?""")
+			.params(runId, date)
+			.query((rs, row) -> new ListedTicket(rs.getString("qr_token"), "VOID".equals(rs.getString("status")),
+					rs.getObject("used_at") != null))
+			.list();
 	}
 
 	Optional<Ticket> byToken(String token) {
