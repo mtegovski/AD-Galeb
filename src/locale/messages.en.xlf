@@ -1205,6 +1205,30 @@
         <source>Износот е вратен на вашата картичка, а билетите од оваа нарачка повеќе не важат. Банката може да го прикаже враќањето по неколку дена.</source>
         <target>The amount was returned to your card, and the tickets from this order are no longer valid. Your bank may take a few days to show the refund.</target>
       </trans-unit>
+      <trans-unit id="resultDepartureCancelledLabel">
+        <source>Откажано поаѓање</source>
+        <target>Departure cancelled</target>
+      </trans-unit>
+      <trans-unit id="resultDepartureCancelledHeading">
+        <source>Вашето поаѓање е откажано</source>
+        <target>Your departure is cancelled</target>
+      </trans-unit>
+      <trans-unit id="resultDepartureCancelled">
+        <source>Ни е жал: ова поаѓање нема да тргне. Можете да изберете враќање на целиот износ на картичката или билет за друго поаѓање.</source>
+        <target>We’re sorry: this departure will not run. You can choose a full refund to your card, or a ticket for another departure.</target>
+      </trans-unit>
+      <trans-unit id="resultDepartureCancelledOffice">
+        <source>Тоа се договара само на нашиот шалтер во Охрид. Јавете ни се или дојдете, со бројот на резервацијата од е-поштата:</source>
+        <target>This is arranged only at our ticket office in Ohrid. Call us or come by, with the booking reference from your email:</target>
+      </trans-unit>
+      <trans-unit id="resultRebookedHeading">
+        <source>Пребукирано на шалтер</source>
+        <target>Rebooked at the ticket office</target>
+      </trans-unit>
+      <trans-unit id="resultRebooked">
+        <source>Наместо ова поаѓање, на нашиот шалтер добивте билет за друго. Онлајн билетите од оваа нарачка повеќе не важат.</source>
+        <target>Instead of this departure, you got a ticket for another one at our ticket office. The online tickets from this order are no longer valid.</target>
+      </trans-unit>
       <trans-unit id="resultNotFoundHeading">
         <source>Не ја најдовме нарачката</source>
         <target>We couldn't find the order</target>

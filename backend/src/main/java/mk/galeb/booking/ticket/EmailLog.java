@@ -12,7 +12,8 @@ import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 /**
- * The ticket emails to send, one row per email (the first, and each resend). A sender claims a
+ * The emails to an order's customer, one row per email: the tickets, each resend, and the notice
+ * that the departure is cancelled. A sender claims a
  * row by moving its {@code next_attempt_at} forward, so the background sender and the retry job
  * never send the same row at once. Times come from the app's clock, in UTC.
  */
@@ -20,7 +21,12 @@ import org.springframework.stereotype.Repository;
 public class EmailLog {
 
 	public enum Kind {
-		TICKETS, RESEND
+		TICKETS, RESEND, CANCELLATION;
+
+		static Kind of(String column) {
+			return valueOf(column.toUpperCase(Locale.ROOT));
+		}
+
 	}
 
 	public enum Status {
@@ -28,7 +34,7 @@ public class EmailLog {
 	}
 
 	/** A row claimed for one attempt; {@code attempts} counts this one */
-	record Claimed(long id, long orderId, int attempts) {
+	record Claimed(long id, long orderId, Kind kind, int attempts) {
 	}
 
 	private final JdbcClient jdbc;
@@ -37,7 +43,7 @@ public class EmailLog {
 		this.jdbc = jdbc;
 	}
 
-	long queue(long orderId, Kind kind, LocalDateTime now) {
+	public long queue(long orderId, Kind kind, LocalDateTime now) {
 		// DATETIME rounds fractions to the nearest second, which could put the row's first attempt
 		// in the future; whole seconds keep it due at once
 		LocalDateTime at = now.truncatedTo(ChronoUnit.SECONDS);
@@ -64,9 +70,10 @@ public class EmailLog {
 		if (claimed == 0) {
 			return Optional.empty();
 		}
-		return jdbc.sql("SELECT id, order_id, attempts FROM email_log WHERE id = ?")
+		return jdbc.sql("SELECT id, order_id, kind, attempts FROM email_log WHERE id = ?")
 			.param(id)
-			.query((rs, row) -> new Claimed(rs.getLong("id"), rs.getLong("order_id"), rs.getInt("attempts")))
+			.query((rs, row) -> new Claimed(rs.getLong("id"), rs.getLong("order_id"), Kind.of(rs.getString("kind")),
+					rs.getInt("attempts")))
 			.optional();
 	}
 
@@ -108,9 +115,11 @@ public class EmailLog {
 			.single();
 	}
 
-	/** Status of the order's latest email, if it has one */
+	/** Status of the order's latest ticket email (first or resend), if it has one */
 	public Optional<Status> latestStatus(long orderId) {
-		return jdbc.sql("SELECT status FROM email_log WHERE order_id = ? ORDER BY id DESC LIMIT 1")
+		return jdbc.sql("""
+				SELECT status FROM email_log WHERE order_id = ? AND kind IN ('tickets', 'resend')
+				 ORDER BY id DESC LIMIT 1""")
 			.param(orderId)
 			.query((rs, row) -> Status.valueOf(rs.getString("status")))
 			.optional();

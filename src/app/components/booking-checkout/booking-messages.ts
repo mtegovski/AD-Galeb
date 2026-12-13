@@ -87,9 +87,15 @@ export function errorMessage(error: ApiErrorBody): string {
 }
 
 /** The result page's state for an order's status */
-export type ResultState = 'waiting' | 'issued' | 'review' | 'failed' | 'expired' | 'cancelled' | 'refunded' | 'unclear';
+export type ResultState =
+  | 'waiting' | 'issued' | 'review' | 'failed' | 'expired' | 'cancelled' | 'refunded' | 'rebooked'
+  | 'departureCancelled' | 'unclear';
 
-export function resultStateOf(status: OrderStatus): ResultState {
+/** A paid order on a cancelled departure shows the cancellation, not its tickets or the review */
+export function resultStateOf(status: OrderStatus, departureCancelled = false): ResultState {
+  if (departureCancelled && (status === 'ISSUED' || status === 'NEEDS_REVIEW')) {
+    return 'departureCancelled';
+  }
   switch (status) {
     case 'PENDING':
     case 'PAID':
@@ -100,6 +106,7 @@ export function resultStateOf(status: OrderStatus): ResultState {
     case 'EXPIRED': return 'expired';
     case 'CANCELLED': return 'cancelled';
     case 'REFUNDED': return 'refunded';
+    case 'REBOOKED': return 'rebooked';
   }
 }
 

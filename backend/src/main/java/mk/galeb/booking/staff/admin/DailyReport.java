@@ -7,6 +7,7 @@ import java.util.List;
 
 import mk.galeb.booking.common.OfficeAlerts;
 import mk.galeb.booking.common.SkopjeTime;
+import mk.galeb.booking.order.DepartureCancellations;
 import mk.galeb.booking.quota.QuotaService;
 import mk.galeb.booking.staff.StaffTime;
 import mk.galeb.booking.staff.scan.StaffRuns;
@@ -17,8 +18,8 @@ import org.springframework.stereotype.Component;
 
 /**
  * The office's morning email (docs/online-booking.md §18), at 06:00 North Macedonia time: today's
- * departures with the seats sold online, yesterday's payments and refunds, and the orders waiting
- * for review.
+ * departures with the seats sold online, yesterday's payments, refunds and rebookings, the
+ * cancelled departures whose orders are still to settle, and the orders waiting for review.
  */
 @Component
 public class DailyReport {
@@ -29,14 +30,21 @@ public class DailyReport {
 
 	private final QuotaService quota;
 
+	private final DepartureCancellations cancellations;
+
 	private final OfficeAlerts alerts;
 
 	private final Clock clock;
 
-	DailyReport(JdbcClient jdbc, StaffRuns runs, QuotaService quota, OfficeAlerts alerts, Clock clock) {
+	/** How far back the report looks for cancelled departures with orders still to settle */
+	static final int CANCELLED_DAYS_BACK = 60;
+
+	DailyReport(JdbcClient jdbc, StaffRuns runs, QuotaService quota, DepartureCancellations cancellations,
+			OfficeAlerts alerts, Clock clock) {
 		this.jdbc = jdbc;
 		this.runs = runs;
 		this.quota = quota;
+		this.cancellations = cancellations;
 		this.alerts = alerts;
 		this.clock = clock;
 	}
@@ -65,7 +73,10 @@ public class DailyReport {
 			}
 			QuotaService.DepartureSeats seats = quota.seats(run.id(), day);
 			report.append("  ").append(run.label()).append(": ").append(seats.taken()).append(" / ").append(seats.capacity());
-			if (seats.salesClosed()) {
+			if (seats.cancelled()) {
+				report.append(", CANCELLED");
+			}
+			else if (seats.salesClosed()) {
 				report.append(", online sales closed");
 			}
 			report.append('\n');
@@ -92,6 +103,36 @@ public class DailyReport {
 		report.append("  Paid: ").append(paid.orders()).append(" orders, ").append(paid.amount()).append(" MKD\n");
 		report.append("  Marked refunded: ").append(refunded.orders()).append(" orders, ").append(refunded.amount())
 			.append(" MKD\n");
+		Totals rebooked = jdbc.sql("""
+				SELECT COUNT(DISTINCT o.id) AS orders, COALESCE(SUM(o.amount_mkd), 0) AS amount
+				  FROM orders o
+				 WHERE o.status = 'REBOOKED' AND EXISTS (
+				       SELECT 1 FROM payment_events e
+				        WHERE e.order_id = o.id AND e.kind = 'rebooked' AND e.created_at >= ? AND e.created_at < ?)""")
+			.params(from, to)
+			.query((rs, row) -> new Totals(rs.getInt("orders"), rs.getLong("amount")))
+			.single();
+		if (rebooked.orders() > 0) {
+			report.append("  Rebooked at the ticket office: ").append(rebooked.orders()).append(" orders, ")
+				.append(rebooked.amount()).append(" MKD\n");
+		}
+
+		StringBuilder open = new StringBuilder();
+		for (QuotaService.CancelledDeparture run : quota.cancelledFrom(day.minusDays(CANCELLED_DAYS_BACK))) {
+			DepartureCancellations.Summary orders = cancellations.summary(run.runId(), run.date());
+			if (orders.unsettled() == 0) {
+				continue;
+			}
+			open.append("  ").append(run.runId()).append(' ').append(run.date()).append(": ")
+				.append(orders.unsettled()).append(" to refund or rebook");
+			if (orders.toNotify() > 0) {
+				open.append(", ").append(orders.toNotify()).append(" NOT YET TOLD (Departures page: notify)");
+			}
+			open.append('\n');
+		}
+		if (!open.isEmpty()) {
+			report.append("\nCancelled departures with paid orders still to settle:\n").append(open);
+		}
 
 		List<String> review = jdbc.sql("""
 				SELECT CONCAT(gateway_order_id, ' (', run_id, ' ', travel_date, '): ', COALESCE(review_reason, '-'))
@@ -106,8 +147,8 @@ public class DailyReport {
 			.query(Integer.class)
 			.single();
 		if (failedEmails > 0) {
-			report.append("\nTicket emails that failed since yesterday: ").append(failedEmails)
-				.append(" (resend them from the order page)\n");
+			report.append("\nEmails that failed since yesterday: ").append(failedEmails)
+				.append(" (see the order pages: resend tickets, or call about a cancellation)\n");
 		}
 		report.append("\nDetails: the staff pages, Orders and Departures.\n");
 		return report.toString();

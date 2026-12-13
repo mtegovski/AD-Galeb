@@ -7,6 +7,7 @@ import java.util.List;
 import mk.galeb.booking.booking.BookingRules;
 import mk.galeb.booking.booking.Departure;
 import mk.galeb.booking.common.BookingException;
+import mk.galeb.booking.quota.QuotaService;
 import mk.galeb.booking.ticket.EmailLog;
 import mk.galeb.booking.ticket.TicketRepository;
 import mk.galeb.booking.ticket.TicketTexts;
@@ -31,13 +32,16 @@ class OrderQueryController {
 
 	private final TicketTexts texts;
 
+	private final QuotaService quota;
+
 	OrderQueryController(OrderRepository orders, BookingRules rules, TicketRepository tickets, EmailLog emails,
-			TicketTexts texts) {
+			TicketTexts texts, QuotaService quota) {
 		this.orders = orders;
 		this.rules = rules;
 		this.tickets = tickets;
 		this.emails = emails;
 		this.texts = texts;
+		this.quota = quota;
 	}
 
 	/** The random public id is the key to the order: whoever has it may see it */
@@ -61,6 +65,7 @@ class OrderQueryController {
 		return new OrderView(order.status(), order.runId(), order.toCity(), order.travelDate(),
 				order.departureTime(), arrivalTime, arrivalDayOffset, order.amountMkd(), maskEmail(order.email()),
 				order.status() == OrderStatus.PENDING ? order.heldUntil().toInstant(ZoneOffset.UTC) : null,
+				quota.cancelled(order.runId(), order.travelDate()),
 				orders.passengers(order.id())
 					.stream()
 					.map(p -> new OrderView.Passenger(p.name(), p.type(), p.fare(), p.priceMkd()))

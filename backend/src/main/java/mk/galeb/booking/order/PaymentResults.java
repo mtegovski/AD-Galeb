@@ -139,7 +139,11 @@ public class PaymentResults {
 			String reason;
 			if (unpaid) {
 				boolean stillHeld = current == OrderStatus.PENDING && order.heldUntil().isAfter(now);
-				if (!amountMatches) {
+				if (room == QuotaService.Room.CANCELLED) {
+					// Even within the hold: the bus doesn't run, so no tickets; the office refunds or rebooks
+					reason = "Paid for a departure the office cancelled";
+				}
+				else if (!amountMatches) {
 					reason = "The bank charged %s (currency %s); the order is %d MKD (807)".formatted(
 							amountMinor == null ? "an unknown amount" : formatMinor(amountMinor), currency,
 							order.amountMkd());
@@ -152,6 +156,7 @@ public class PaymentResults {
 						case FITS -> null;
 						case FULL -> "Paid after the seat hold ran out, and the departure has no free online seats left";
 						case SALES_CLOSED -> "Paid after the seat hold ran out, and online sales for the departure are closed";
+						case CANCELLED -> throw new IllegalStateException("handled above");
 					};
 				}
 			}

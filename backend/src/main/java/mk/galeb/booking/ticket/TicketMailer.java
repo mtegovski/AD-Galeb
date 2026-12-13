@@ -16,6 +16,7 @@ import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import mk.galeb.booking.common.OfficeAlerts;
 import mk.galeb.booking.config.BookingProperties;
+import mk.galeb.booking.order.OrderRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.MessageSource;
@@ -140,10 +141,12 @@ public class TicketMailer {
 		OrderTickets tickets = null;
 		try {
 			tickets = loader.load(email.orderId());
-			mailSender.send(compose(tickets));
+			mailSender.send(email.kind() == EmailLog.Kind.CANCELLATION ? composeCancellation(tickets) : compose(tickets));
 			emails.sent(emailId, now());
 			failingSinceLastSent.clear();
-			log.info("Tickets of order {} emailed (attempt {})", tickets.order().publicId(), email.attempts());
+			log.info("{} of order {} emailed (attempt {})",
+					email.kind() == EmailLog.Kind.CANCELLATION ? "Cancellation notice" : "Tickets",
+					tickets.order().publicId(), email.attempts());
 			return true;
 		}
 		catch (MessagingException | RuntimeException e) {
@@ -157,8 +160,18 @@ public class TicketMailer {
 			}
 			if (email.attempts() >= MAX_ATTEMPTS) {
 				emails.failed(emailId, error, now());
-				log.error("Tickets of order {} could not be emailed after {} attempts", order, email.attempts(), e);
-				alerts.ticketEmailFailed(order, tickets == null ? "-" : tickets.order().email(), email.attempts(), error);
+				log.error("Email {} ({}) of order {} could not be sent after {} attempts", emailId, email.kind(), order,
+						email.attempts(), e);
+				if (email.kind() == EmailLog.Kind.CANCELLATION) {
+					OrderRepository.OrderRow row = tickets == null ? null : tickets.order();
+					alerts.cancellationEmailFailed(order,
+							row == null ? "-" : row.runId() + " " + row.travelDate() + " " + row.departureTime(),
+							row == null ? "-" : row.email(), row == null ? "-" : row.phone(), email.attempts(), error);
+				}
+				else {
+					alerts.ticketEmailFailed(order, tickets == null ? "-" : tickets.order().email(), email.attempts(),
+							error);
+				}
 			}
 			else {
 				Duration wait = BACKOFF.get(email.attempts() - 1);
@@ -188,6 +201,19 @@ public class TicketMailer {
 		}
 		helper.addAttachment("galeb-tickets-" + tickets.order().gatewayOrderId() + ".pdf",
 				new ByteArrayResource(pdf.render(tickets)), "application/pdf");
+		return message;
+	}
+
+	/** The email saying the departure is cancelled: text only, no tickets attached */
+	MimeMessage composeCancellation(OrderTickets tickets) throws MessagingException {
+		MimeMessage message = mailSender.createMimeMessage();
+		MimeMessageHelper helper = new MimeMessageHelper(message, MimeMessageHelper.MULTIPART_MODE_MIXED_RELATED,
+				"UTF-8");
+		helper.setFrom(properties.mailFrom());
+		helper.setTo(tickets.order().email());
+		helper.setSubject(texts.cancellationSubject(tickets));
+		Context context = new Context(tickets.order().locale().toLocale(), texts.cancellationModel(tickets));
+		helper.setText(templates.process("cancellation.txt", context), templates.process("cancellation.html", context));
 		return message;
 	}
 

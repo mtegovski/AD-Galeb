@@ -8,6 +8,10 @@
   <h1>Нарачка <span class="code" translate="no" th:text="${o.gatewayOrderId}">GLB-…</span></h1>
   <p th:if="${notice}" class="notice success" role="status" th:text="${notice}">Готово.</p>
   <p th:if="${error}" class="notice error" role="alert" th:text="${error}">Не успеа.</p>
+  <p th:if="${departureCancelled}" class="notice error">
+    <strong>Поаѓањето е откажано.</strong>
+    <th:block th:if="${canRefund}">Патникот избира: враќање на парите или билет за друго поаѓање. И двете се договараат само на шалтер.</th:block>
+  </p>
 
   <dl class="facts">
     <dt>Статус</dt>
@@ -84,6 +88,20 @@
       <button type="submit">Издај и испрати билети</button>
     </form>
 
+    <details th:if="${canRebook}">
+      <summary>Пребукирано на шалтер…</summary>
+      <form method="post" th:action="@{/staff/orders/{id}/rebook(id=${o.publicId})}">
+        <p>Патникот наместо враќање пари доби билет за друго поаѓање на шалтерот. Парите остануваат; онлајн билетите ќе се поништат.</p>
+        <div class="field">
+          <label for="note">Што доби патникот на шалтерот</label>
+          <textarea id="note" name="note" rows="2" required th:maxlength="${maxNote}" autocomplete="off"
+                    aria-describedby="note-hint"></textarea>
+          <p class="hint" id="note-hint">На пр. бројот на билетот од шалтерот, датумот и поаѓањето.</p>
+        </div>
+        <button type="submit" class="danger">Означи како пребукирано</button>
+      </form>
+    </details>
+
     <details th:if="${canRefund}">
       <summary>Означи како вратени пари…</summary>
       <form method="post" th:action="@{/staff/orders/{id}/refund(id=${o.publicId})}">
@@ -102,7 +120,7 @@
       </form>
     </details>
 
-    <p th:unless="${canResend or canIssue or canRefund or canCancel}" class="muted">Нема дејства за нарачка со овој статус.</p>
+    <p th:unless="${canResend or canIssue or canRefund or canCancel or canRebook}" class="muted">Нема дејства за нарачка со овој статус.</p>
   </div>
 
   <h2>Е-пошта</h2>
@@ -112,7 +130,7 @@
       <thead><tr><th scope="col">Порака</th><th scope="col">Статус</th><th scope="col" class="num">Обиди</th><th scope="col">Последно</th><th scope="col">Грешка</th></tr></thead>
       <tbody>
       <tr th:each="e : ${emails}">
-        <td th:text="${e.kind == 'resend' ? 'повторно' : 'билети'}">билети</td>
+        <td th:text="${e.kind == 'resend' ? 'повторно' : (e.kind == 'cancellation' ? 'откажување' : 'билети')}">билети</td>
         <td th:text="${e.status}">SENT</td>
         <td class="num" th:text="${e.attempts}">1</td>
         <td th:text="${#temporals.format(e.updatedLocal(), 'dd.MM. HH:mm')}">12.12. 09:43</td>

@@ -8,6 +8,14 @@ describe('booking messages', () => {
     expect(resultStateOf('FAILED')).toBe('failed');
   });
 
+  it('shows a cancelled departure instead of its tickets, until the office settles the order', () => {
+    expect(resultStateOf('ISSUED', true)).toBe('departureCancelled');
+    expect(resultStateOf('NEEDS_REVIEW', true)).toBe('departureCancelled');
+    expect(resultStateOf('ISSUED', false)).toBe('issued');
+    expect(resultStateOf('REFUNDED', true)).toBe('refunded');
+    expect(resultStateOf('REBOOKED', true)).toBe('rebooked');
+  });
+
   it('writes amounts the local way', () => {
     expect(formatMoney('mk', 2300)).toBe('2.300 ден.');
     expect(formatMoney('en', 7050)).toBe('7,050 MKD');

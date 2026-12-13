@@ -16,6 +16,11 @@ public enum OrderStatus {
 	CANCELLED,
 	REFUNDED,
 	/** Paid, but something doesn't add up (amount, no seats left…): the office decides */
-	NEEDS_REVIEW
+	NEEDS_REVIEW,
+	/**
+	 * Paid, its departure was cancelled, and the passenger took a ticket for another departure at
+	 * the ticket office instead of a refund: the money stays, the online tickets are void
+	 */
+	REBOOKED
 
 }

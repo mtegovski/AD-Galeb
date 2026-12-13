@@ -87,6 +87,23 @@ public class OfficeAlerts {
 	}
 
 	/**
+	 * A passenger could not be told by email that their departure is cancelled: someone must call
+	 * them before they go to the bus station.
+	 */
+	public void cancellationEmailFailed(String publicId, String trip, String email, String phone, int attempts,
+			String error) {
+		send("Online booking: passenger of order " + publicId + " NOT told of the cancellation", """
+				The email saying the departure is cancelled could not be sent after %d attempts.
+				Call the passenger: they may still go to the bus station.
+
+				Order:     %s
+				Departure: %s
+				Customer:  %s, %s
+				Error:     %s
+				""".formatted(attempts, publicId, trip, email, phone, error));
+	}
+
+	/**
 	 * Ticket emails keep failing, whichever order they're for: the mail server or its account is
 	 * likely the problem. Sent at most hourly while it lasts (and may itself fail to go out: the
 	 * server log has it either way).

@@ -71,7 +71,7 @@ export interface CreatedOrder {
 }
 
 export type OrderStatus =
-  | 'PENDING' | 'PAID' | 'ISSUED' | 'FAILED' | 'EXPIRED' | 'CANCELLED' | 'REFUNDED' | 'NEEDS_REVIEW';
+  | 'PENDING' | 'PAID' | 'ISSUED' | 'FAILED' | 'EXPIRED' | 'CANCELLED' | 'REFUNDED' | 'NEEDS_REVIEW' | 'REBOOKED';
 
 export interface OrderTicket {
   ticketNo: string;
@@ -95,6 +95,8 @@ export interface OrderView {
   amountMkd: number;
   emailMasked: string;
   heldUntil?: string;
+  /** The office cancelled the departure: the passenger settles a refund or another departure at the ticket office */
+  departureCancelled: boolean;
   passengers: { name: string; type: PassengerType; fare: FareType; priceMkd: number }[];
   emailStatus?: 'QUEUED' | 'SENT' | 'FAILED';
   tickets?: OrderTicket[];

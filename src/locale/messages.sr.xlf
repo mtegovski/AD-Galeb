@@ -1205,6 +1205,30 @@
         <source>Износот е вратен на вашата картичка, а билетите од оваа нарачка повеќе не важат. Банката може да го прикаже враќањето по неколку дена.</source>
         <target>Износ је враћен на вашу картицу, а карте из ове поруџбине више не важе. Банка може приказати поврат након неколико дана.</target>
       </trans-unit>
+      <trans-unit id="resultDepartureCancelledLabel">
+        <source>Откажано поаѓање</source>
+        <target>Отказан полазак</target>
+      </trans-unit>
+      <trans-unit id="resultDepartureCancelledHeading">
+        <source>Вашето поаѓање е откажано</source>
+        <target>Ваш полазак је отказан</target>
+      </trans-unit>
+      <trans-unit id="resultDepartureCancelled">
+        <source>Ни е жал: ова поаѓање нема да тргне. Можете да изберете враќање на целиот износ на картичката или билет за друго поаѓање.</source>
+        <target>Жао нам је: овај полазак неће кренути. Можете да изаберете повраћај целог износа на картицу или карту за други полазак.</target>
+      </trans-unit>
+      <trans-unit id="resultDepartureCancelledOffice">
+        <source>Тоа се договара само на нашиот шалтер во Охрид. Јавете ни се или дојдете, со бројот на резервацијата од е-поштата:</source>
+        <target>То се договара само на нашем шалтеру у Охриду. Позовите нас или дођите, са бројем резервације из е-поште:</target>
+      </trans-unit>
+      <trans-unit id="resultRebookedHeading">
+        <source>Пребукирано на шалтер</source>
+        <target>Пребукирано на шалтеру</target>
+      </trans-unit>
+      <trans-unit id="resultRebooked">
+        <source>Наместо ова поаѓање, на нашиот шалтер добивте билет за друго. Онлајн билетите од оваа нарачка повеќе не важат.</source>
+        <target>Уместо овог поласка, на нашем шалтеру сте добили карту за други. Онлајн карте из ове поруџбине више не важе.</target>
+      </trans-unit>
       <trans-unit id="resultNotFoundHeading">
         <source>Не ја најдовме нарачката</source>
         <target>Нисмо пронашли поруџбину</target>

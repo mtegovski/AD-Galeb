@@ -328,7 +328,8 @@ backend/
   src/main/resources/
     application.yml
     application-dev.yml
-    db/migration/V1__init.sql, V2__…, V3__ticket_delivery.sql, V4__staff_credentials_version.sql
+    db/migration/V1__init.sql, V2__…, V3__ticket_delivery.sql, V4__staff_credentials_version.sql,
+    V5__departure_cancellation.sql
     timetable.json
     fonts/OpenSans-Regular.ttf, OpenSans-Bold.ttf, OFL.txt (the fonts' licence)
     messages.properties (English, also the fallback), messages_mk.properties, messages_sr.properties
@@ -460,9 +461,15 @@ The implementation is chosen with `booking.gateway.type` (`cpay`, `nestpay`, `fa
             ┌──────── bank declines ───────► FAILED
             │
  PENDING ───┼──────── bank approves ───────► PAID ──► ISSUED ──► REFUNDED / CANCELLED
-            │
+            │                                                   └──► REBOOKED (cancelled departure)
             └──────── hold expires, bank never approved ──► EXPIRED
 ```
+
+- **Departure cancelled by the office** ([§18](#18-operations)): a payment that arrives
+  afterwards goes to `NEEDS_REVIEW` even within its hold, and a `PAID` order not yet issued goes
+  there too instead of getting tickets. `REBOOKED`: paid, and the passenger took a ticket for
+  another departure at the ticket office instead of a refund; the money stays, the online tickets
+  are void.
 
 - **Approved after the hold expired** (found late by reconciliation):
   - If the quota still has room, issue the tickets as normal.
@@ -751,7 +758,9 @@ Same checks as the return. Answers in whatever format the gateway expects.
 ```
 
 `tickets` and `pdfUrl` are returned only when the status is `ISSUED`; `emailStatus` is the latest
-ticket email's (`QUEUED` while being sent or retried, `SENT`, `FAILED`). `publicId` is random
+ticket email's (`QUEUED` while being sent or retried, `SENT`, `FAILED`; the cancellation email
+doesn't count). `departureCancelled` is `true` once the office cancels the departure: the result
+page then says so, with the ticket office's phone, instead of showing the tickets. `publicId` is random
 (128 bits) and works as the key to the order.
 
 Errors of the ticket endpoints below: `404 ORDER_NOT_FOUND`, `404 TICKET_NOT_FOUND` (forged and
@@ -784,9 +793,13 @@ resend before the tickets exist), `429 RESEND_LIMIT`.
 | `POST /staff/orders/{publicId}/refund` `confirmed` | ADMIN | Mark refunded (after refunding in the bank portal): tickets void, seats free |
 | `POST /staff/orders/{publicId}/issue` | ADMIN | A paid order in review gets its tickets after all |
 | `POST /staff/orders/{publicId}/cancel` `confirmed` | ADMIN | An order in review the bank never charged: CANCELLED |
+| `POST /staff/orders/{publicId}/rebook` `note` | ADMIN | Paid order of a cancelled departure, given another departure at the ticket office: REBOOKED, tickets void |
 | `POST /staff/tickets/{ticketNo}/void` | ADMIN | Void one ticket (its seat stays counted) |
 | `GET /staff/departures?date=` | ADMIN | Online seats per departure from Ohrid |
-| `POST /staff/quota` `run, date, capacity, salesClosed` | ADMIN | Change a departure's quota or close its online sales |
+| `POST /staff/quota` `run, date, capacity, salesClosed` | ADMIN | Change a departure's quota or close its online sales (a cancelled one stays closed) |
+| `POST /staff/departures/cancel` `run, date, confirmed` | ADMIN | Cancel a departure (today or later): sales close, later payments go to review |
+| `POST /staff/departures/notify` `run, date, confirmed` | ADMIN | Email every paid, unsettled order of the cancelled departure not yet told |
+| `POST /staff/departures/restore` `run, date` | ADMIN | Take a cancellation back, only while nobody has been emailed; sales stay closed |
 
 Unauthenticated page requests go to the sign-in page; the scanner's JSON calls get a bare `401`
 (or `403` for an expired CSRF token), and the page sends the driver to sign in again. Staff pages
@@ -1321,7 +1334,8 @@ Settings the company must decide:
 ## 18. Operations
 
 - **Daily report email** (`DailyReport`, 06:00) to the office: tickets sold per departure for
-  the day, revenue, orders in `NEEDS_REVIEW`.
+  the day, revenue, refunds and rebookings, cancelled departures with paid orders still to settle
+  (and any passenger not yet told), orders in `NEEDS_REVIEW`.
 - **Passenger lists** printable per departure; drivers scan with phones.
 - **Alerts** by email to `office-alert-email`:
   - `NEEDS_REVIEW` orders
@@ -1337,8 +1351,22 @@ Settings the company must decide:
   isn't pending, there's free disk space, and the backups worked.
 - **Price or timetable change:** edit `trip-selector.data.ts`, run `npm run export-timetable`,
   then release **both** the website and the backend.
-- **Cancelled bus:** close the departure in the admin, list affected orders, refund in the bank
-  portal, mark them `REFUNDED`. A bulk email to affected customers is a later addition.
+- **Cancelled bus** (Departures page, `DepartureCancellations`), in three steps:
+  1. **Cancel the departure.** Online sales close and stay closed; a payment that still arrives
+     goes to review without tickets. Can be taken back while no passenger has been emailed.
+  2. **Notify the passengers.** One email per paid order not yet refunded or rebooked
+     (`email_log.kind = 'cancellation'`, no attachments, in the booking's language): the
+     departure is cancelled; the passenger chooses a full refund to the card or a ticket for
+     another departure, arranged **only at the ticket office** (phone and booking reference).
+     Pressing it again reaches only orders paid since, or whose email failed. A cancellation
+     email that fails after every retry alerts the office to call the passenger. Unpaid orders
+     get no email.
+  3. **Settle each order at the ticket office**, as the passenger chooses: refund in the bank
+     portal and mark `REFUNDED`, or issue a ticket at the counter and mark `REBOOKED` with a note
+     of what was given. Issuing a cancelled departure's order in review is refused.
+
+  Each step takes the departure's seat lock first, like payments, so a payment lands either before
+  the cancellation (and is notified) or after it (and goes to review).
 
 ---
 
@@ -1484,6 +1512,9 @@ accessibility findings left open.
 - [x] Admin: orders search (and CSV), resend, refund and void, quota and closed departures;
       also issuing or closing orders in review
 - [x] `DailyReport` (06:00) and alerts (ticket emails failing more than 3 times in a row)
+- [x] Cancelled departures (2026-12-13): cancel, email the passengers (mk/en/sr), settle each
+      order at the ticket office as a refund or a rebooking (`REBOOKED`); late payments go to
+      review
 - [ ] On the drivers' actual phones (Android and iPhone): sign in, pick a run, scan from a screen
       and from paper, in daylight
 
@@ -1529,7 +1560,6 @@ built against `FakeGateway` before the bank's guide arrives.
 - Choosing the return date (with a seat) for returns on international lines
 - Customer self-service cancellation within the refund policy
 - Apple Wallet / Google Wallet passes
-- Bulk email to passengers of a cancelled departure
 - CI/CD with GitHub Actions
 - Opening own booking for departures from other cities (needs per-segment seat counting)
 

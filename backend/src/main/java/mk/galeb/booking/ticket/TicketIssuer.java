@@ -8,9 +8,11 @@ import java.time.ZoneOffset;
 import mk.galeb.booking.booking.BookingRules;
 import mk.galeb.booking.booking.FareType;
 import mk.galeb.booking.common.LockingTransactions;
+import mk.galeb.booking.common.OfficeAlerts;
 import mk.galeb.booking.order.OrderPaid;
 import mk.galeb.booking.order.OrderRepository;
 import mk.galeb.booking.order.OrderStatus;
+import mk.galeb.booking.quota.QuotaService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.event.EventListener;
@@ -25,6 +27,9 @@ import org.springframework.stereotype.Component;
  * Runs right after the payment is applied (in the bank return's request, or the status check's
  * job), and again from {@link TicketDeliveryJob} for any paid order left without tickets. Only
  * database work happens here: the QR images and the PDF are made when the email is sent.
+ * <p>
+ * An order paid just before its departure was cancelled gets no tickets: it goes to review, for
+ * the ticket office to refund or rebook, and the passenger hears from the cancellation email.
  */
 @Component
 public class TicketIssuer {
@@ -48,10 +53,15 @@ public class TicketIssuer {
 
 	private final LockingTransactions transactions;
 
+	private final QuotaService quota;
+
+	private final OfficeAlerts alerts;
+
 	private final Clock clock;
 
 	TicketIssuer(OrderRepository orders, TicketRepository tickets, EmailLog emails, TicketTokenSigner signer,
-			TicketMailer mailer, BookingRules rules, LockingTransactions transactions, Clock clock) {
+			TicketMailer mailer, BookingRules rules, LockingTransactions transactions, QuotaService quota,
+			OfficeAlerts alerts, Clock clock) {
 		this.orders = orders;
 		this.tickets = tickets;
 		this.emails = emails;
@@ -59,6 +69,8 @@ public class TicketIssuer {
 		this.mailer = mailer;
 		this.rules = rules;
 		this.transactions = transactions;
+		this.quota = quota;
+		this.alerts = alerts;
 		this.clock = clock;
 	}
 
@@ -84,8 +96,20 @@ public class TicketIssuer {
 	 * @return whether this call issued them
 	 */
 	public boolean issue(long orderId) {
+		OrderRepository.OrderRow paid = orders.findById(orderId).orElse(null);
+		if (paid == null) {
+			return false;
+		}
+		boolean[] cancelled = { false };
 		Long emailId = transactions.run("tickets of order " + orderId, () -> {
+			// The departure's lock first, then the order's: the order every transaction takes them in
+			boolean departureCancelled = quota.lockCancelled(paid.runId(), paid.travelDate());
 			if (orders.lock(orderId).status() != OrderStatus.PAID) {
+				return null;
+			}
+			if (departureCancelled) {
+				cancelled[0] = orders.changeStatus(orderId, OrderStatus.PAID, OrderStatus.NEEDS_REVIEW,
+						CANCELLED_BEFORE_ISSUING, null, null);
 				return null;
 			}
 			OrderRepository.OrderRow order = orders.findById(orderId).orElseThrow();
@@ -105,12 +129,22 @@ public class TicketIssuer {
 			log.info("Order {} issued", order.publicId());
 			return emails.queue(orderId, EmailLog.Kind.TICKETS, now);
 		});
+		if (cancelled[0]) {
+			log.warn("Order {} paid for a cancelled departure: no tickets, sent to review", paid.publicId());
+			alerts.orderNeedsReview(paid.publicId(),
+					"%s on %s %s to %s, %d seat(s)".formatted(paid.runId(), paid.travelDate(), paid.departureTime(),
+							paid.toCity(), paid.seats()),
+					paid.amountMkd(), paid.email(), paid.phone(), paid.gatewayOrderId(), paid.gatewayRef(),
+					CANCELLED_BEFORE_ISSUING);
+		}
 		if (emailId == null) {
 			return false;
 		}
 		mailer.sendSoon(emailId);
 		return true;
 	}
+
+	static final String CANCELLED_BEFORE_ISSUING = "Paid, but the departure was cancelled before the tickets were issued";
 
 	private long insertWithFreeNumber(long orderId, TicketRepository.Passenger passenger, LocalDateTime now) {
 		for (int attempt = 1;; attempt++) {

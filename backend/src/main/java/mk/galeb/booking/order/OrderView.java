@@ -17,11 +17,14 @@ import mk.galeb.booking.booking.PassengerType;
  *                    FAILED); null before the tickets are issued
  * @param tickets     only when ISSUED
  * @param pdfUrl      only when ISSUED
+ * @param departureCancelled the office cancelled the departure: a paid order is refunded or
+ *                    rebooked at the ticket office, and its tickets aren't for boarding
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record OrderView(OrderStatus status, String run, String to, LocalDate date, String departureTime,
 		String arrivalTime, Integer arrivalDayOffset, int amountMkd, String emailMasked, Instant heldUntil,
-		List<Passenger> passengers, String emailStatus, List<Ticket> tickets, String pdfUrl) {
+		boolean departureCancelled, List<Passenger> passengers, String emailStatus, List<Ticket> tickets,
+		String pdfUrl) {
 
 	public record Passenger(String name, PassengerType type, FareType fare, int priceMkd) {
 	}

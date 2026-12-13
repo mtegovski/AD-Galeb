@@ -16,7 +16,7 @@
     <button type="submit">Прикажи</button>
   </form>
 
-  <p class="hint">Колку места се продаваат онлајн за секое поаѓање од Охрид. Помалку места од продадените само ја запира продажбата; никој не го губи билетот.</p>
+  <p class="hint">Колку места се продаваат онлајн за секое поаѓање од Охрид. Помалку места од продадените само ја запира продажбата; никој не го губи билетот. Ако поаѓањето нема да тргне, откажете го: патниците потоа избираат враќање пари или друго поаѓање, само на шалтер.</p>
 
   <div class="table-wrap">
     <table>
@@ -29,15 +29,42 @@
       </tr>
       </thead>
       <tbody>
-      <tr th:each="d : ${departures}">
+      <tr th:each="d : ${departures}" th:classappend="${d.seats.cancelled()} ? 'cancelled'">
         <td>
-          <span th:text="${d.run.label}">05:30 Охрид – Скопје (R1-0530)</span><br>
+          <span th:text="${d.run.label}">05:30 Охрид – Скопје (R1-0530)</span>
+          <strong th:if="${d.seats.cancelled()}" class="badge-cancelled">ОТКАЖАНО</strong><br>
           <a th:href="@{/staff/manifest(run=${d.run.id},date=${date})}">патници</a>,
           <a th:href="@{/staff/orders(run=${d.run.id},date=${date})}">нарачки</a>
         </td>
         <td class="num" th:text="${d.seats.taken}">3</td>
-        <td class="num" th:text="${d.seats.salesClosed ? 'затворено' : d.seats.left()}">7</td>
-        <td>
+        <td class="num" th:text="${d.seats.salesClosed or d.seats.cancelled() ? 'затворено' : d.seats.left()}">7</td>
+        <td th:if="${d.seats.cancelled()}" th:with="c=${d.orders}">
+          <p class="cancel-facts">
+            Откажа <span th:text="${d.seats.cancelledBy}">admin</span>,
+            <span th:text="${#temporals.format(d.cancelledLocal(), 'dd.MM. HH:mm')}">13.12. 09:10</span>.
+            Платени нарачки за решавање: <strong th:text="${c.unsettled}">4</strong>
+            (известени <span th:text="${c.notified}">3</span>),
+            решени: <span th:text="${c.settled}">1</span><th:block th:if="${c.unpaidOpen > 0}">,
+            неплатени во тек: <span th:text="${c.unpaidOpen}">1</span></th:block>.
+          </p>
+          <form th:if="${c.toNotify > 0}" method="post" th:action="@{/staff/departures/notify}" class="cancel-step">
+            <input type="hidden" name="run" th:value="${d.run.id}">
+            <input type="hidden" name="date" th:value="${date}">
+            <label class="inline"><input type="checkbox" name="confirmed" value="true" required>
+              Патниците добиваат е-пошта; потоа откажувањето не може да се врати</label>
+            <button type="submit" class="danger"><span th:text="'Извести ги патниците (' + ${c.toNotify} + ')'">Извести ги патниците (4)</span><span class="visually-hidden" th:text="', ' + ${d.run.id}">, R1-0530</span></button>
+          </form>
+          <p class="cancel-step">
+            <a th:href="@{/staff/orders(run=${d.run.id},date=${date})}">Нарачки за враќање пари или пребукирање</a>:
+            се решаваат една по една, кога патникот ќе се јави или дојде на шалтер.
+          </p>
+          <form th:if="${c.canRestore()}" method="post" th:action="@{/staff/departures/restore}" class="cancel-step">
+            <input type="hidden" name="run" th:value="${d.run.id}">
+            <input type="hidden" name="date" th:value="${date}">
+            <button type="submit" class="secondary">Врати го поаѓањето (грешка)<span class="visually-hidden" th:text="', ' + ${d.run.id}">, R1-0530</span></button>
+          </form>
+        </td>
+        <td th:unless="${d.seats.cancelled()}">
           <form class="quota" method="post" th:action="@{/staff/quota}">
             <input type="hidden" name="run" th:value="${d.run.id}">
             <input type="hidden" name="date" th:value="${date}">
@@ -48,6 +75,16 @@
             <button type="submit" class="secondary">Зачувај</button>
             <span th:unless="${d.seats.changed}" class="muted">(стандардно)</span>
           </form>
+          <details th:if="${canCancel}" class="cancel-departure">
+            <summary>Откажи поаѓање…<span class="visually-hidden" th:text="', ' + ${d.run.id}">, R1-0530</span></summary>
+            <form method="post" th:action="@{/staff/departures/cancel}">
+              <input type="hidden" name="run" th:value="${d.run.id}">
+              <input type="hidden" name="date" th:value="${date}">
+              <p class="hint">Онлајн продажбата се затвора, а плаќањата што ќе пристигнат одат на проверка без билети. Патниците сè уште не се известуваат: тоа е посебен чекор.</p>
+              <p><label class="inline"><input type="checkbox" name="confirmed" value="true" required> Поаѓањето нема да тргне</label></p>
+              <button type="submit" class="danger">Откажи го поаѓањето<span class="visually-hidden" th:text="', ' + ${d.run.id}">, R1-0530</span></button>
+            </form>
+          </details>
         </td>
       </tr>
       </tbody>

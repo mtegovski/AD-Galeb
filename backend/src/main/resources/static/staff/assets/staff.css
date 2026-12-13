@@ -122,6 +122,13 @@ tr.void td { color: var(--muted); text-decoration: line-through; }
 .status.issued, .status.valid { color: var(--valid); }
 .status.needs_review, .status.failed, .status.void { color: var(--invalid); }
 .badge-check { color: var(--caution); background: var(--caution-tint); padding: 0 0.35rem; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+.status.rebooked, .status.refunded { color: var(--muted); }
+.badge-cancelled { color: #fff; background: var(--invalid); padding: 0 0.35rem; border-radius: 4px; font-size: 0.85rem; letter-spacing: 0.04em; white-space: nowrap; }
+.cancel-facts { margin: 0 0 0.5rem; }
+.cancel-step { margin: 0 0 0.75rem; }
+.cancel-step label.inline { display: flex; margin-bottom: 0.5rem; }
+.cancel-departure { margin-top: 0.5rem; }
+.cancel-departure form { margin-top: 0.5rem; }
 dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 0 0 1rem; }
 dl.facts dt { color: var(--muted); }
 dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }

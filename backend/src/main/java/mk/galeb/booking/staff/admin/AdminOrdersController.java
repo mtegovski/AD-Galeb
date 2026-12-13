@@ -10,6 +10,7 @@ import mk.galeb.booking.common.BookingException;
 import mk.galeb.booking.common.SiteLocale;
 import mk.galeb.booking.order.OrderAdmin;
 import mk.galeb.booking.order.OrderStatus;
+import mk.galeb.booking.quota.QuotaService;
 import mk.galeb.booking.staff.StaffMessages;
 import mk.galeb.booking.staff.StaffTime;
 import mk.galeb.booking.staff.StaffUser;
@@ -50,12 +51,15 @@ class AdminOrdersController {
 
 	private final Timetable timetable;
 
+	private final QuotaService quota;
+
 	AdminOrdersController(AdminRepository repository, OrderAdmin orderAdmin, TicketAdmin ticketAdmin,
-			Timetable timetable) {
+			Timetable timetable, QuotaService quota) {
 		this.repository = repository;
 		this.orderAdmin = orderAdmin;
 		this.ticketAdmin = ticketAdmin;
 		this.timetable = timetable;
+		this.quota = quota;
 	}
 
 	@GetMapping("/staff/orders")
@@ -103,10 +107,15 @@ class AdminOrdersController {
 		model.addAttribute("emails", repository.emails(order.id()));
 		model.addAttribute("paymentEvents", repository.paymentEvents(order.id()));
 		boolean paid = order.paidAt() != null;
-		model.addAttribute("canResend", order.status() == OrderStatus.ISSUED);
-		model.addAttribute("canRefund", order.status() == OrderStatus.ISSUED || order.status() == OrderStatus.PAID
-				|| (order.status() == OrderStatus.NEEDS_REVIEW && paid));
-		model.addAttribute("canIssue", order.status() == OrderStatus.NEEDS_REVIEW && paid);
+		boolean unsettled = order.status() == OrderStatus.ISSUED || order.status() == OrderStatus.PAID
+				|| (order.status() == OrderStatus.NEEDS_REVIEW && paid);
+		boolean cancelled = quota.cancelled(order.runId(), order.travelDate());
+		model.addAttribute("departureCancelled", cancelled);
+		model.addAttribute("canResend", order.status() == OrderStatus.ISSUED && !cancelled);
+		model.addAttribute("canRefund", unsettled);
+		model.addAttribute("canRebook", unsettled && cancelled);
+		model.addAttribute("maxNote", OrderAdmin.MAX_NOTE);
+		model.addAttribute("canIssue", order.status() == OrderStatus.NEEDS_REVIEW && paid && !cancelled);
 		model.addAttribute("canCancel", order.status() == OrderStatus.NEEDS_REVIEW && !paid);
 		return "staff/order";
 	}
@@ -137,6 +146,13 @@ class AdminOrdersController {
 		}
 		return act(publicId, redirect, "Нарачката е означена како вратена; билетите се поништени.",
 				() -> orderAdmin.refund(publicId, staff.getUsername()));
+	}
+
+	@PostMapping("/staff/orders/{publicId}/rebook")
+	String rebook(@PathVariable String publicId, @RequestParam(required = false) String note,
+			@AuthenticationPrincipal StaffUser staff, RedirectAttributes redirect) {
+		return act(publicId, redirect, "Нарачката е означена како пребукирана на шалтер; онлајн билетите се поништени.",
+				() -> orderAdmin.rebook(publicId, note, staff.getUsername()));
 	}
 
 	@PostMapping("/staff/orders/{publicId}/issue")

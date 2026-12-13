@@ -44,6 +44,13 @@ public class TicketTexts {
 				trip.date().format(DATE), trip.departureTime().format(TIME));
 	}
 
+	/** The subject of the email saying the departure is cancelled */
+	public String cancellationSubject(OrderTickets tickets) {
+		OrderTickets.Trip trip = tickets.trip();
+		return message(tickets.order().locale(), "cancel.subject", trip.fromCity(), trip.toCity(),
+				trip.date().format(DATE), trip.departureTime().format(TIME));
+	}
+
 	public String type(SiteLocale locale, PassengerType type) {
 		return message(locale, "ticket.type." + type.code());
 	}
@@ -146,6 +153,24 @@ public class TicketTexts {
 		model.put("tickets", rows);
 		model.put("anyNeedsId", anyNeedsId);
 		model.put("anyReturn", tickets.tickets().stream().anyMatch(t -> t.fare() == FareType.RETURN));
+		return model;
+	}
+
+	/** What the cancellation email shows: the departure, the amount, the booking number */
+	Map<String, Object> cancellationModel(OrderTickets tickets) {
+		SiteLocale locale = tickets.order().locale();
+		OrderTickets.Trip trip = tickets.trip();
+		Map<String, Object> model = new LinkedHashMap<>();
+		model.put("lang", locale.code());
+		model.put("subject", cancellationSubject(tickets));
+		model.put("reference", tickets.order().gatewayOrderId());
+		model.put("fromCity", trip.fromCity());
+		model.put("toCity", trip.toCity());
+		model.put("date", trip.date().format(DATE));
+		model.put("departureTime", trip.departureTime().format(TIME));
+		model.put("total", money(locale, tickets.order().amountMkd()));
+		model.put("passengers", tickets.order().seats());
+		model.put("refundsUrl", site(locale, "/refunds").toUriString());
 		return model;
 	}
 

@@ -75,7 +75,7 @@ export class BookingResultComponent {
     this.booking.order(this.orderId).subscribe({
       next: order => {
         this.order.set(order);
-        const state = resultStateOf(order.status);
+        const state = resultStateOf(order.status, order.departureCancelled);
         if (state === 'waiting') {
           if (attempt < POLL_DELAYS.length) {
             this.state.set('waiting');

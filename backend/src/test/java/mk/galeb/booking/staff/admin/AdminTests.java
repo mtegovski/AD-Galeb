@@ -288,7 +288,7 @@ class AdminTests {
 				.andExpect(redirectedUrl("/staff/departures?date=" + bookable))
 				.andExpect(flash().attributeExists("notice"));
 
-			assertThat(quota.seats("R1-0530", bookable)).isEqualTo(new QuotaService.DepartureSeats(4, 0, true, true));
+			assertThat(quota.seats("R1-0530", bookable)).isEqualTo(new QuotaService.DepartureSeats(4, 0, true, true, null, null));
 			mvc.perform(get("/booking/options").param("run", "R1-0530").param("to", "SKP").param("date", bookable.toString()))
 				.andExpect(jsonPath("$.closedReason").value("SALES_CLOSED"));
 		}

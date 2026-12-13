@@ -15,7 +15,13 @@ public final class StaffMessages {
 			Map.entry("ALREADY_VOID", "Билетот веќе е поништен."),
 			Map.entry("DATE_NOT_ALLOWED", "Може да се скенира само за денес, или за вчерашните ноќни поаѓања."),
 			Map.entry("INVALID_EMAIL", "Е-поштата не е во ред."),
-			Map.entry("INVALID_CAPACITY", "Бројот на места мора да е од 0 до 99."));
+			Map.entry("INVALID_CAPACITY", "Бројот на места мора да е од 0 до 99."),
+			Map.entry("DEPARTURE_CANCELLED", "Поаѓањето е откажано: нарачката се враќа или пребукира на шалтер, а продажбата останува затворена."),
+			Map.entry("ALREADY_CANCELLED", "Поаѓањето е веќе откажано."),
+			Map.entry("NOT_CANCELLED", "Поаѓањето не е откажано."),
+			Map.entry("PASSENGERS_NOTIFIED", "Патниците се веќе известени за откажувањето, па не може да се врати."),
+			Map.entry("DATE_PASSED", "Поаѓањето е во минатото."),
+			Map.entry("NOTE_REQUIRED", "Впишете што доби патникот на шалтерот (до 500 знаци)."));
 
 	private StaffMessages() {
 	}
