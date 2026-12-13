@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="mk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{staff/fragments :: head('Скенер')}"></head>
+<body class="scanner-page">
+<header th:replace="~{staff/fragments :: bar('scan')}"></header>
+<main class="scanner" id="main" th:data-today="${today}"
+      th:data-scan-url="@{/staff/scan}" th:data-csrf-header="${_csrf.headerName}" th:data-csrf-token="${_csrf.token}">
+  <h1 class="visually-hidden">Скенер на билети</h1>
+
+  <div class="field">
+    <label for="run">Поаѓање</label>
+    <select id="run" name="run">
+      <optgroup th:label="'Денес, ' + ${#temporals.format(today, 'dd.MM.')}">
+        <option th:each="run : ${todayRuns}" th:value="${run.date} + '|' + ${run.id}"
+                th:selected="${run.date + '|' + run.id == suggested}" th:text="${run.label}">05:30 Охрид – Скопје (R1-0530)</option>
+      </optgroup>
+      <optgroup th:if="${!yesterdayRuns.isEmpty()}" th:label="'Вчера, ' + ${#temporals.format(yesterday, 'dd.MM.')} + ', ноќни'">
+        <option th:each="run : ${yesterdayRuns}" th:value="${run.date} + '|' + ${run.id}" th:text="${run.label}">21:30 Белград – Охрид (R4-2130)</option>
+      </optgroup>
+    </select>
+    <p class="hint" id="run-hint">Од Охрид се проверува поаѓањето на билетот, кон Охрид повратниот дел.</p>
+  </div>
+
+  <section class="camera" aria-labelledby="camera-heading">
+    <h2 id="camera-heading" class="visually-hidden">Камера</h2>
+    <div class="viewport" id="viewport" hidden>
+      <video id="video" playsinline muted></video>
+    </div>
+    <div class="actions">
+      <button type="button" id="camera-start">Вклучи ја камерата</button>
+      <button type="button" id="camera-stop" class="secondary" hidden>Исклучи ја камерата</button>
+    </div>
+    <p class="hint" id="camera-status" role="status"></p>
+  </section>
+
+  <form id="manual" class="manual" autocomplete="off">
+    <label for="ticket-no">Број на билетот</label>
+    <div class="manual-row">
+      <input id="ticket-no" name="ticket-no" class="code" translate="no" type="text" autocapitalize="characters"
+             spellcheck="false" enterkeyhint="go" aria-describedby="ticket-no-hint" required>
+      <button type="submit" id="manual-submit">Провери</button>
+    </div>
+    <p class="hint" id="ticket-no-hint">Бројот е под QR-кодот, на пример GL7K3M9QX2.</p>
+  </form>
+
+  <section aria-labelledby="recent-heading">
+    <h2 id="recent-heading">Последни проверки</h2>
+    <p class="muted" id="recent-empty">Сè уште нема.</p>
+    <ol class="recent" id="recent"></ol>
+  </section>
+</main>
+
+<!-- The verdict: fills the screen; a valid ticket clears itself, everything else waits for a tap -->
+<div class="verdict" id="verdict" role="dialog" aria-modal="true" aria-labelledby="verdict-word"
+     aria-describedby="verdict-reason verdict-name verdict-check" hidden>
+  <div class="verdict-body">
+    <p class="verdict-word" id="verdict-word">Важи</p>
+    <p class="verdict-reason" id="verdict-reason"></p>
+    <p class="verdict-name" id="verdict-name"></p>
+    <p class="verdict-ticket" id="verdict-ticket" translate="no"></p>
+    <p class="verdict-check" id="verdict-check" hidden>Побарајте документ: индекс или лична карта на детето.</p>
+  </div>
+  <button type="button" class="verdict-next" id="verdict-next">Следен патник</button>
+</div>
+
+<script type="module" th:src="@{/staff/assets/scan.js}"></script>
+</body>
+</html>

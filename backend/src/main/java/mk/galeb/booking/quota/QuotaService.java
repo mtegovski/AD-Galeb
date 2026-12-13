@@ -5,10 +5,12 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.Map;
+import java.util.Optional;
 
 import mk.galeb.booking.booking.SalesClosedReason;
 import mk.galeb.booking.common.BookingException;
 import mk.galeb.booking.config.BookingProperties;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,6 +21,9 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class QuotaService {
+
+	/** Most online seats for one departure: more than any coach has */
+	public static final int MAX_CAPACITY = 99;
 
 	private final QuotaRepository repository;
 
@@ -38,6 +43,28 @@ public class QuotaService {
 			.orElse(new QuotaRepository.QuotaRow(properties.defaultQuota(), false));
 		int taken = repository.seatsTaken(runId, date, nowUtc());
 		return new Availability(Math.max(0, quota.capacity() - taken), quota.salesClosed());
+	}
+
+	/** The departure's quota as the office sees it: the seats, those taken, and whether it was changed */
+	public DepartureSeats seats(String runId, LocalDate date) {
+		Optional<QuotaRepository.QuotaRow> row = repository.find(runId, date);
+		QuotaRepository.QuotaRow quota = row.orElse(new QuotaRepository.QuotaRow(properties.defaultQuota(), false));
+		return new DepartureSeats(quota.capacity(), repository.seatsTaken(runId, date, nowUtc()), quota.salesClosed(),
+				row.isPresent());
+	}
+
+	/**
+	 * The office changes a departure's online seats or closes its online sales (a cancelled bus,
+	 * a full coach). Fewer seats than are taken only stops further sales; nobody loses a ticket.
+	 *
+	 * @throws BookingException {@code INVALID_CAPACITY} outside 0 to {@value #MAX_CAPACITY}
+	 */
+	public void change(String runId, LocalDate date, int capacity, boolean salesClosed) {
+		if (capacity < 0 || capacity > MAX_CAPACITY) {
+			throw new BookingException(HttpStatus.UNPROCESSABLE_CONTENT, "INVALID_CAPACITY",
+					"Capacity must be 0 to " + MAX_CAPACITY);
+		}
+		repository.save(runId, date, capacity, salesClosed);
 	}
 
 	/**
@@ -86,6 +113,17 @@ public class QuotaService {
 	/** Whether a late-paid order still fits on its departure */
 	public enum Room {
 		FITS, FULL, SALES_CLOSED
+	}
+
+	/**
+	 * @param changed whether the office set this departure's quota (otherwise it's the default)
+	 */
+	public record DepartureSeats(int capacity, int taken, boolean salesClosed, boolean changed) {
+
+		public int left() {
+			return Math.max(0, capacity - taken);
+		}
+
 	}
 
 	/** @param seatsLeft online seats still free; @param salesClosed the office closed online sales */

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="mk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{staff/fragments :: head('Нема пристап')}"></head>
+<body>
+<main class="narrow" id="main">
+  <h1>Нема пристап</h1>
+  <p>Оваа страница не е за вашата сметка, или страницата стоела отворена предолго и сесијата истекла.</p>
+  <p class="actions">
+    <a class="button" th:href="@{/staff}">Кон почетна</a>
+    <a class="button secondary" th:href="@{/staff/login}">Најави се повторно</a>
+  </p>
+</main>
+</body>
+</html>

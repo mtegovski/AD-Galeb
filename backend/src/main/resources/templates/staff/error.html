@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="mk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{staff/fragments :: head('Грешка')}"></head>
+<body>
+<main class="narrow" id="main">
+  <h1 th:text="${heading}">Не успеа</h1>
+  <p th:text="${message}">Нешто не е во ред.</p>
+  <p class="actions">
+    <a class="button" th:href="@{/staff}">Кон почетна</a>
+  </p>
+</main>
+</body>
+</html>

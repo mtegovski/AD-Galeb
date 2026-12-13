@@ -17,6 +17,11 @@ spring:
 
 server:
   address: 127.0.0.1
+  # Plain http://localhost: a Secure cookie wouldn't be sent back by every browser
+  servlet:
+    session:
+      cookie:
+        secure: false
 
 booking:
   public-site-url: http://localhost:3000

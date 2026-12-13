@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="mk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title th:text="${title} + ' · Галеб, персонал'">Персонал</title>
+  <link rel="stylesheet" th:href="@{/staff/assets/staff.css}">
+</head>
+<body>
+
+<!-- The top bar: home, the pages this person may open, and sign-out. `active` names the current page. -->
+<header th:fragment="bar(active)" class="bar">
+  <a class="skip" href="#main">Прескокни до содржината</a>
+  <a class="home" th:href="@{/staff}">Галеб · персонал</a>
+  <nav aria-label="Страници">
+    <a th:href="@{/staff/scan}" th:attr="aria-current=${active == 'scan'} ? 'page' : null">Скенер</a>
+    <a th:href="@{/staff/manifest}" th:attr="aria-current=${active == 'manifest'} ? 'page' : null">Патници</a>
+    <th:block sec:authorize="hasRole('ADMIN')">
+      <a th:href="@{/staff/orders}" th:attr="aria-current=${active == 'orders'} ? 'page' : null">Нарачки</a>
+      <a th:href="@{/staff/departures}" th:attr="aria-current=${active == 'departures'} ? 'page' : null">Поаѓања</a>
+    </th:block>
+  </nav>
+  <div class="who">
+    <span sec:authentication="name">корисник</span>
+    <form th:action="@{/staff/logout}" method="post">
+      <button type="submit" class="link">Одјави се</button>
+    </form>
+  </div>
+</header>
+
+</body>
+</html>

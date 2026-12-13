@@ -317,9 +317,12 @@ backend/
     ticket/        TicketIssuer, TicketRepository, TicketTokenSigner, TicketNumbers,
                    QrCodeRenderer, TicketPdfRenderer, TicketTexts, TicketController,
                    TicketMailer, EmailLog, TicketDeliveryJob, TicketResends
-    mail/          DailyReportJob (phase 6)
-    staff/         StaffUser, StaffUserDetailsService, ScanService, ScanController,
-                   ManifestController, AdminController
+    order/         … OrderAdmin (refund, issue or close an order in review)
+    ticket/        … TicketAdmin (office resend, void one ticket)
+    staff/         StaffUser, StaffAccounts (accounts, sign-in), StaffAccountsCommand
+                   (--create-admin …), LoginThrottle, StaffLoginFlow, StaffExceptionHandler
+      scan/        ScanService, ScanController, ScanPageController, StaffRuns, ManifestController
+      admin/       AdminOrdersController, OrdersCsv, DeparturesController, DailyReport
     common/        ApiError, ApiExceptionHandler, RateLimitFilter, TurnstileVerifier, Masking
   src/main/resources/
     application.yml
@@ -329,8 +332,10 @@ backend/
     fonts/OpenSans-Regular.ttf, OpenSans-Bold.ttf, OFL.txt (the fonts' licence)
     messages.properties (English, also the fallback), messages_mk.properties, messages_sr.properties
     templates/mail/tickets.html, tickets.txt
-    templates/staff/login.html, scan.html, manifest.html, orders.html
-    static/staff/scan.js
+    templates/staff/login.html, home.html, scan.html, manifest.html, orders.html, order.html,
+                    departures.html, denied.html, error.html, fragments.html
+    static/staff/assets/staff.css, scan.js, print.js
+    (qr-scanner WebJar, served at /staff/assets/vendor/)
   src/test/java/mk/galeb/booking/...
 deploy/
   galeb-booking.service                   systemd unit
@@ -765,15 +770,26 @@ resend before the tickets exist), `429 RESEND_LIMIT`.
 | Endpoint | Role | Purpose |
 |---|---|---|
 | `GET /staff/login`, `POST /staff/login`, `POST /staff/logout` | all | Sign in and out (Spring Security form login) |
+| `GET /staff` | DRIVER, ADMIN | Home: what this role can do |
 | `GET /staff/scan` | DRIVER, ADMIN | Scanner page (Thymeleaf plus `scan.js`) |
-| `GET /staff/runs?date=` | all | Departures for the scanner's run picker (including the return runs to Ohrid) |
-| `POST /staff/scan` `{ token, run, date }` | DRIVER, ADMIN | Check a ticket and mark the coupon used |
-| `GET /staff/manifest?run=&date=` | all | Passenger list (printable HTML; `?format=json`) |
-| `GET /staff/orders?date=&status=&q=` | ADMIN | Search orders |
-| `POST /staff/orders/{id}/resend` | ADMIN | Resend the email |
-| `POST /staff/orders/{id}/refund` | ADMIN | Mark refunded (after refunding in the bank portal) |
-| `POST /staff/tickets/{id}/void` | ADMIN | Void one ticket |
-| `POST /staff/quota` `{ run, date, capacity, salesClosed }` | ADMIN | Change a departure's quota |
+| `GET /staff/runs?date=` | DRIVER, ADMIN | Departures for a run picker, JSON (including the return runs to Ohrid) |
+| `POST /staff/scan` `{ token, run, date }` | DRIVER, ADMIN | Check a ticket and mark the coupon used (JSON; `token` is the QR content or a typed ticket number) |
+| `GET /staff/manifest?run=&date=` | DRIVER, ADMIN | Passenger list (printable HTML; `?format=json`) |
+| `GET /staff/orders?date=&status=&run=&paidFrom=&paidTo=&q=` | ADMIN | Search orders; `&format=csv` exports them for the bank statement |
+| `GET /staff/orders/{publicId}` | ADMIN | One order: passengers, tickets, scans, emails, bank messages, actions |
+| `POST /staff/orders/{publicId}/resend` `email?` | ADMIN | Resend the tickets (no hourly limit), optionally to a corrected address |
+| `POST /staff/orders/{publicId}/refund` `confirmed` | ADMIN | Mark refunded (after refunding in the bank portal): tickets void, seats free |
+| `POST /staff/orders/{publicId}/issue` | ADMIN | A paid order in review gets its tickets after all |
+| `POST /staff/orders/{publicId}/cancel` `confirmed` | ADMIN | An order in review the bank never charged: CANCELLED |
+| `POST /staff/tickets/{ticketNo}/void` | ADMIN | Void one ticket (its seat stays counted) |
+| `GET /staff/departures?date=` | ADMIN | Online seats per departure from Ohrid |
+| `POST /staff/quota` `run, date, capacity, salesClosed` | ADMIN | Change a departure's quota or close its online sales |
+
+Unauthenticated page requests go to the sign-in page; the scanner's JSON calls get a bare `401`
+(or `403` for an expired CSRF token), and the page sends the driver to sign in again. Staff pages
+send a strict Content Security Policy (nothing from other sites; camera allowed for the scanner).
+Sign-in failures are counted per username and address (5 in 15 minutes) and per address (20),
+so someone else can't lock a driver out before a shift. Sessions last 12 hours.
 
 The staff pages are served by the backend itself, so they stay off the public Angular site and
 the sitemap, and their cookies never leave `api.galeb.mk`.
@@ -822,6 +838,13 @@ G1.<base64url(ticket id, 16 random bytes)>.<base64url(Ed25519 signature of "G1."
 - The scanner shows a full-screen green or red result with the passenger name, the type
   (student/child: **"check ID"**) and one of these reasons: `VALID`, `ALREADY_USED` (when and on
   which run), `WRONG_RUN`, `WRONG_DATE`, `EXPIRED`, `VOID`, `INVALID`.
+- The scan's date is the run's date (the day it left its first stop), and only today or yesterday
+  can be scanned: the picker offers today's runs and yesterday's overnight ones (Belgrade 21:30 →
+  Ohrid). A refused scan doesn't use the ticket up.
+- Camera reading comes from the `qr-scanner` library (served by the backend, not a CDN), which
+  uses the phone's `BarcodeDetector` where there is one and its own decoder elsewhere (iPhones).
+- Voiding one ticket doesn't free its seat (seats are counted per passenger of a paid order);
+  refunding the whole order does.
 - **Offline (version 1.1):** if there's no network, the page checks the signature with the
   embedded public key and shows "signature OK, not recorded". It queues the scan and sends it
   when the connection comes back.
@@ -1015,8 +1038,8 @@ and ticket. `.htaccess` doesn't change. Never call the API during prerendering (
 - **Abuse:**
   - Bucket4j rate limits per IP: a tight one on `POST /orders`, a looser one on the rest of the
     public API and on `/payments/return` (anyone can post a "result" there, and each is recorded;
-    a forged one keeps only its field names). `resend` and `/staff/login` come with their
-    phases. A bank notification from the bank's servers would not be limited. The client IP
+    a forged one keeps only its field names). `resend` has its own limit (3 an hour per order);
+    `/staff/login` has the sign-in lock-out above. A bank notification from the bank's servers would not be limited. The client IP
     comes from Caddy's `X-Forwarded-For` (`server.forward-headers-strategy=framework`; trust only
     `127.0.0.1`).
   - Cloudflare Turnstile on checkout, so bots can't fill the quota with seat holds.
@@ -1102,8 +1125,12 @@ and ticket. `.htaccess` doesn't change. Never call the API during prerendering (
    - **test a restore** before launch
 9. **Monitoring:** an external uptime check (for example UptimeRobot or Better Stack) on
    `https://api.galeb.mk/actuator/health`, alerting by email.
-10. **First admin user:** start the JAR once with `--create-admin=<username>`. It prompts for the
-    password, saves it, and exits.
+10. **Staff accounts:** with the service's environment loaded, run the JAR with
+    `--create-admin=<username>` (or `--create-driver=<username>`). It starts without the web server,
+    asks for the password twice (at least 12 characters; read from standard input when there's no
+    terminal), saves it and exits. The same command resets a forgotten password;
+    `--disable-staff=<username>` stops an account from signing in. The password is never an
+    argument, so it stays out of the shell history and the process list.
 11. **cPanel mail:** create the `tickets@galeb.mk` mailbox; confirm SPF and DKIM in **Email
     Deliverability**; add DMARC in **Zone Editor**.
 
@@ -1272,7 +1299,7 @@ Settings the company must decide:
 
 ## 18. Operations
 
-- **Daily report email** (`DailyReportJob`, 06:00) to the office: tickets sold per departure for
+- **Daily report email** (`DailyReport`, 06:00) to the office: tickets sold per departure for
   the day, revenue, orders in `NEEDS_REVIEW`.
 - **Passenger lists** printable per departure; drivers scan with phones.
 - **Alerts** by email to `office-alert-email`:
@@ -1428,13 +1455,16 @@ its QR codes decode to valid tokens.
 **Done when:** a complete purchase works in all three languages on desktop and mobile, with no
 accessibility findings left open.
 
-### Phase 6: staff tools (≈ 4 days alone)
+### Phase 6: staff tools (≈ 4 days alone): built 2026-12-13; check on drivers' phones pending
 
-- [ ] Spring Security form login, roles, `--create-admin`
-- [ ] Scanner page (camera and manual entry), `ScanService` rules
-- [ ] Passenger list (printable)
-- [ ] Admin: orders search, resend, refund and void, quota and closed departures
-- [ ] `DailyReportJob` and alerts
+- [x] Spring Security form login, roles, `--create-admin` (also `--create-driver`, `--disable-staff`)
+- [x] Scanner page (camera and manual entry), `ScanService` rules
+- [x] Passenger list (printable)
+- [x] Admin: orders search (and CSV), resend, refund and void, quota and closed departures;
+      also issuing or closing orders in review
+- [x] `DailyReport` (06:00) and alerts (ticket emails failing more than 3 times in a row)
+- [ ] On the drivers' actual phones (Android and iPhone): sign in, pick a run, scan from a screen
+      and from paper, in daylight
 
 **Done when:** a driver can sign in on a phone, pick a run, and scan outbound and return coupons
 with the right results.
@@ -1443,6 +1473,9 @@ with the right results.
 
 - [ ] VPS setup ([§15](#15-vps-setup-and-deployment)): hardening, JDK, MySQL, Caddy, systemd,
       backups (restore tested), uptime monitor
+- [ ] Caddy passes every path through to the app, `/staff/**` included, and sets no
+      `Permissions-Policy`, CSP or framing headers of its own (the app sends them; a
+      `camera=()` there would break the scanner only on the live site)
 - [ ] cPanel: `tickets@galeb.mk`, SPF/DKIM/DMARC
 - [ ] Production environment file with the live bank credentials and a newly generated ticket
       signing key

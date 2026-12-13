@@ -55,6 +55,17 @@ class OfficeAlertsTest {
 	}
 
 	@Test
+	void failingTicketEmailsAlertAtMostHourly() {
+		alerts.ticketEmailsFailing(4, "AuthenticationFailedException: 535");
+		alerts.ticketEmailsFailing(5, "AuthenticationFailedException: 535");
+
+		ArgumentCaptor<SimpleMailMessage> message = ArgumentCaptor.forClass(SimpleMailMessage.class);
+		verify(mailSender, timeout(2000).times(1)).send(message.capture());
+		assertThat(message.getValue().getSubject()).contains("ticket emails are failing");
+		assertThat(message.getValue().getText()).contains("4 different ticket emails", "535");
+	}
+
+	@Test
 	void aMailFailureIsOnlyLogged() {
 		org.mockito.Mockito.doThrow(new MailSendException("down")).when(mailSender)
 			.send(org.mockito.ArgumentMatchers.any(SimpleMailMessage.class));

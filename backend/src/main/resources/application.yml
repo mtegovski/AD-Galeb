@@ -37,6 +37,14 @@ server:
   # Caddy in front sets X-Forwarded-For / -Proto; the app listens on 127.0.0.1 only behind it
   address: ${SERVER_ADDRESS:127.0.0.1}
   forward-headers-strategy: framework
+  servlet:
+    session:
+      # Staff only (the public API has no sessions): long enough for a driver's shift
+      timeout: 12h
+      cookie:
+        http-only: true
+        secure: true
+        same-site: strict
 
 management:
   endpoints:

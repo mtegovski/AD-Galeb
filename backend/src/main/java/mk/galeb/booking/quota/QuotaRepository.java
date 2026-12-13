@@ -44,6 +44,15 @@ class QuotaRepository {
 			.single();
 	}
 
+	/** Sets the departure's online seats and whether its online sales are closed */
+	void save(String runId, LocalDate date, int capacity, boolean salesClosed) {
+		jdbc.sql("""
+				INSERT INTO run_quota (run_id, travel_date, capacity, sales_closed) VALUES (?, ?, ?, ?) AS new
+				ON DUPLICATE KEY UPDATE capacity = new.capacity, sales_closed = new.sales_closed""")
+			.params(runId, date, capacity, salesClosed)
+			.update();
+	}
+
 	/**
 	 * Seats taken on the departure: passengers of paid orders (also those in review with a payment;
 	 * not those in review that were never paid), and of orders still being paid whose hold hasn't

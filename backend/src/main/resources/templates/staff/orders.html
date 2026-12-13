@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="mk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{staff/fragments :: head('Нарачки')}"></head>
+<body>
+<header th:replace="~{staff/fragments :: bar('orders')}"></header>
+<main id="main">
+  <h1>Нарачки</h1>
+  <p th:if="${needsReview > 0}" class="notice error">
+    <a th:href="@{/staff/orders(status=NEEDS_REVIEW)}"
+       th:text="${needsReview == 1 ? '1 нарачка чека проверка' : needsReview + ' нарачки чекаат проверка'}">2 нарачки чекаат проверка</a>:
+    платени, но нешто не се совпаѓа (износ, нема место…).
+  </p>
+
+  <form class="filters" method="get" th:action="@{/staff/orders}">
+    <div class="field">
+      <label for="q">Барај</label>
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" th:value="${q}" aria-describedby="q-hint">
+    </div>
+    <div class="field">
+      <label for="date">Датум на патување</label>
+      <input id="date" name="date" type="date" th:value="${date}">
+    </div>
+    <div class="field">
+      <label for="status">Статус</label>
+      <select id="status" name="status">
+        <option value="">Сите</option>
+        <option th:each="s : ${statuses}" th:value="${s}" th:selected="${s == status}" th:text="${s}">ISSUED</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="run">Поаѓање</label>
+      <select id="run" name="run">
+        <option value="">Сите</option>
+        <option th:each="r : ${runs}" th:value="${r}" th:selected="${r == run}" th:text="${r}">R1-0530</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="paidFrom">Платено од</label>
+      <input id="paidFrom" name="paidFrom" type="date" th:value="${paidFrom}">
+    </div>
+    <div class="field">
+      <label for="paidTo">Платено до</label>
+      <input id="paidTo" name="paidTo" type="date" th:value="${paidTo}">
+    </div>
+    <div class="actions">
+      <button type="submit">Барај</button>
+      <button type="submit" name="format" value="csv" class="secondary">Преземи CSV</button>
+    </div>
+  </form>
+  <p class="hint" id="q-hint">Број на нарачка или билет, дел од е-пошта, телефон или име на патник.</p>
+
+  <p th:if="${orders.isEmpty()}" class="notice">Нема нарачки за ова пребарување.</p>
+  <p th:if="${limitReached}" class="notice">Прикажани се последните <span th:text="${limit}">500</span>; стеснете го пребарувањето.</p>
+
+  <div class="table-wrap" th:unless="${orders.isEmpty()}">
+    <table>
+      <thead>
+      <tr>
+        <th scope="col">Нарачка</th>
+        <th scope="col">Статус</th>
+        <th scope="col">Поаѓање</th>
+        <th scope="col">Датум</th>
+        <th scope="col">До</th>
+        <th scope="col" class="num">Места</th>
+        <th scope="col" class="num">Износ</th>
+        <th scope="col">Купувач</th>
+        <th scope="col">Креирана</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="o : ${orders}">
+        <td><a class="code" translate="no" th:href="@{/staff/orders/{id}(id=${o.publicId})}" th:text="${o.gatewayOrderId}">GLB-…</a></td>
+        <td><span class="status" th:classappend="${#strings.toLowerCase(o.status)}" th:text="${o.status}">ISSUED</span></td>
+        <td th:text="${o.runId}">R1-0530</td>
+        <td th:text="${#temporals.format(o.travelDate, 'dd.MM.yyyy')}">20.12.2026</td>
+        <td th:text="${o.toCity}">SKP</td>
+        <td class="num" th:text="${o.seats}">2</td>
+        <td class="num" th:text="${o.amountMkd}">2300</td>
+        <td><span th:text="${o.email}">ana@example.com</span><br><span class="muted" th:text="${o.phone}">+389…</span></td>
+        <td class="num" th:text="${#temporals.format(o.createdLocal(), 'dd.MM. HH:mm')}">12.12. 09:41</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

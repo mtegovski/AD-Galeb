@@ -1,0 +1,93 @@
+package mk.galeb.booking.staff.scan;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+import mk.galeb.booking.booking.FareType;
+import mk.galeb.booking.booking.PassengerType;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Repository;
+
+/** Tickets as the scanner sees them, with their coupons; and marking a coupon used. */
+@Repository
+class ScanRepository {
+
+	private static final String TICKET = """
+			SELECT t.id, t.ticket_no, t.passenger_name, t.passenger_type, t.fare, t.status, o.to_city
+			  FROM tickets t JOIN orders o ON o.id = t.order_id""";
+
+	private final JdbcClient jdbc;
+
+	ScanRepository(JdbcClient jdbc) {
+		this.jdbc = jdbc;
+	}
+
+	/** @param toCity the destination the ticket was bought to, e.g. "SKP" */
+	record Ticket(long id, String ticketNo, String name, PassengerType type, FareType fare, boolean voided,
+			String toCity) {
+	}
+
+	/**
+	 * @param runId      the outbound coupon's run (null for a return)
+	 * @param travelDate the outbound coupon's date (null for a return)
+	 * @param usedAt     UTC; null while unused
+	 */
+	record Coupon(long id, String leg, String runId, LocalDate travelDate, LocalDate validFrom, LocalDate validUntil,
+			LocalDateTime usedAt, String usedRunId, LocalDate usedTravelDate) {
+
+		boolean used() {
+			return usedAt != null;
+		}
+
+	}
+
+	Optional<Ticket> byToken(String token) {
+		return jdbc.sql(TICKET + " WHERE t.qr_token = ?").param(token).query(ScanRepository::ticket).optional();
+	}
+
+	Optional<Ticket> byTicketNo(String ticketNo) {
+		return jdbc.sql(TICKET + " WHERE t.ticket_no = ?").param(ticketNo).query(ScanRepository::ticket).optional();
+	}
+
+	Optional<Coupon> coupon(long ticketId, String leg) {
+		return jdbc.sql("""
+				SELECT id, leg, run_id, travel_date, valid_from, valid_until, used_at, used_run_id, used_travel_date
+				  FROM ticket_coupons WHERE ticket_id = ? AND leg = ?""")
+			.params(ticketId, leg)
+			.query(ScanRepository::coupon)
+			.optional();
+	}
+
+	/**
+	 * Marks the coupon used, only if nobody has: of two phones scanning the same ticket at once,
+	 * exactly one succeeds.
+	 *
+	 * @return whether this call marked it
+	 */
+	boolean markUsed(long couponId, LocalDateTime nowUtc, String runId, LocalDate travelDate, int staffId) {
+		return jdbc.sql("""
+				UPDATE ticket_coupons
+				   SET used_at = ?, used_run_id = ?, used_travel_date = ?, used_by_staff_id = ?
+				 WHERE id = ? AND used_at IS NULL""")
+			.params(nowUtc, runId, travelDate, staffId, couponId)
+			.update() == 1;
+	}
+
+
+	private static Ticket ticket(ResultSet rs, int row) throws SQLException {
+		return new Ticket(rs.getLong("id"), rs.getString("ticket_no"), rs.getString("passenger_name"),
+				PassengerType.fromCode(rs.getString("passenger_type")), FareType.fromCode(rs.getString("fare")),
+				"VOID".equals(rs.getString("status")), rs.getString("to_city"));
+	}
+
+	private static Coupon coupon(ResultSet rs, int row) throws SQLException {
+		return new Coupon(rs.getLong("id"), rs.getString("leg"), rs.getString("run_id"),
+				rs.getObject("travel_date", LocalDate.class), rs.getObject("valid_from", LocalDate.class),
+				rs.getObject("valid_until", LocalDate.class), rs.getObject("used_at", LocalDateTime.class),
+				rs.getString("used_run_id"), rs.getObject("used_travel_date", LocalDate.class));
+	}
+
+}

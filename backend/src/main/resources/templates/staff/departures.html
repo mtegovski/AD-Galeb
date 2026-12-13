@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="mk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{staff/fragments :: head('Поаѓања и места')}"></head>
+<body>
+<header th:replace="~{staff/fragments :: bar('departures')}"></header>
+<main id="main">
+  <h1>Поаѓања и места</h1>
+  <p th:if="${notice}" class="notice success" role="status" th:text="${notice}">Готово.</p>
+  <p th:if="${error}" class="notice error" role="alert" th:text="${error}">Не успеа.</p>
+
+  <form class="filters" method="get" th:action="@{/staff/departures}">
+    <div class="field">
+      <label for="date">Датум</label>
+      <input id="date" name="date" type="date" th:value="${date}" required>
+    </div>
+    <button type="submit">Прикажи</button>
+  </form>
+
+  <p class="hint">Колку места се продаваат онлајн за секое поаѓање од Охрид. Помалку места од продадените само ја запира продажбата; никој не го губи билетот.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+      <tr>
+        <th scope="col">Поаѓање</th>
+        <th scope="col" class="num">Продадени и задржани</th>
+        <th scope="col" class="num">Слободни</th>
+        <th scope="col">Места онлајн и продажба</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="d : ${departures}">
+        <td>
+          <span th:text="${d.run.label}">05:30 Охрид – Скопје (R1-0530)</span><br>
+          <a th:href="@{/staff/manifest(run=${d.run.id},date=${date})}">патници</a>,
+          <a th:href="@{/staff/orders(run=${d.run.id},date=${date})}">нарачки</a>
+        </td>
+        <td class="num" th:text="${d.seats.taken}">3</td>
+        <td class="num" th:text="${d.seats.salesClosed ? 'затворено' : d.seats.left()}">7</td>
+        <td>
+          <form class="quota" method="post" th:action="@{/staff/quota}">
+            <input type="hidden" name="run" th:value="${d.run.id}">
+            <input type="hidden" name="date" th:value="${date}">
+            <label class="visually-hidden" th:for="'capacity-' + ${d.run.id}" th:text="'Места онлајн, ' + ${d.run.id}">Места</label>
+            <input type="number" name="capacity" min="0" th:max="${maxCapacity}" inputmode="numeric"
+                   th:id="'capacity-' + ${d.run.id}" th:value="${d.seats.capacity}" required>
+            <label class="inline"><input type="checkbox" name="salesClosed" value="true" th:checked="${d.seats.salesClosed}"> Затвори продажба</label>
+            <button type="submit" class="secondary">Зачувај</button>
+            <span th:unless="${d.seats.changed}" class="muted">(стандардно)</span>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

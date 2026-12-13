@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="mk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{staff/fragments :: head('Нарачка')}"></head>
+<body>
+<header th:replace="~{staff/fragments :: bar('orders')}"></header>
+<main id="main" th:with="o=${order}">
+  <p class="no-print"><a th:href="@{/staff/orders}">Сите нарачки</a></p>
+  <h1>Нарачка <span class="code" translate="no" th:text="${o.gatewayOrderId}">GLB-…</span></h1>
+  <p th:if="${notice}" class="notice success" role="status" th:text="${notice}">Готово.</p>
+  <p th:if="${error}" class="notice error" role="alert" th:text="${error}">Не успеа.</p>
+
+  <dl class="facts">
+    <dt>Статус</dt>
+    <dd><span class="status" th:classappend="${#strings.toLowerCase(o.status)}" th:text="${o.status}">ISSUED</span></dd>
+    <th:block th:if="${o.reviewReason}">
+      <dt>Причина</dt><dd th:text="${o.reviewReason}">Нема место</dd>
+    </th:block>
+    <dt>Патување</dt>
+    <dd th:text="${o.runId + ', ' + #temporals.format(o.travelDate, 'dd.MM.yyyy') + ' во ' + o.departureTime + ', Охрид – ' + toName}">R1-0530</dd>
+    <dt>Износ</dt><dd th:text="${o.amountMkd + ' ден., ' + o.seats + (o.seats == 1 ? ' место' : ' места')}">2300 ден.</dd>
+    <dt>Купувач</dt><dd><span th:text="${o.email}">ana@example.com</span>, <span th:text="${o.phone}">+389…</span></dd>
+    <dt>Креирана</dt><dd th:text="${#temporals.format(o.createdLocal(), 'dd.MM.yyyy HH:mm')}">12.12.2026 09:41</dd>
+    <dt>Платена</dt><dd th:text="${o.paidAt == null ? 'не' : #temporals.format(o.paidLocal(), 'dd.MM.yyyy HH:mm')}">12.12.2026 09:43</dd>
+    <dt>Во банката</dt><dd><span class="code" translate="no" th:text="${o.gatewayOrderId}">GLB-…</span><th:block th:if="${o.gatewayRef}">, референца <span class="code" translate="no" th:text="${o.gatewayRef}">123</span></th:block></dd>
+    <dt>Линк за купувачот</dt><dd class="code" translate="no" th:text="${o.publicId}">abc</dd>
+  </dl>
+
+  <h2>Патници и билети</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+      <tr>
+        <th scope="col">Патник</th>
+        <th scope="col">Вид</th>
+        <th scope="col" class="num">Цена</th>
+        <th scope="col">Билет</th>
+        <th scope="col">Поаѓање</th>
+        <th scope="col">Повраток</th>
+        <th scope="col" class="no-print"><span class="visually-hidden">Дејства</span></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="p : ${passengers}" th:classappend="${p.ticketStatus == 'VOID'} ? 'void'">
+        <td th:text="${p.name}">Ана Петровска</td>
+        <td>
+          <span th:text="${p.type.code() == 'adult' ? 'возрасен' : (p.type.code() == 'student' ? 'студент' : 'дете')}">возрасен</span>,
+          <span th:text="${p.fare.code() == 'return' ? 'повратен' : 'еден правец'}">повратен</span>
+        </td>
+        <td class="num" th:text="${p.priceMkd}">1350</td>
+        <td>
+          <span class="code" translate="no" th:text="${p.ticketNo ?: 'нема'}">GL7K3M9QX2</span>
+          <span th:if="${p.ticketStatus == 'VOID'}">(поништен)</span>
+        </td>
+        <td th:text="${p.outboundUsedAt == null ? (p.ticketNo == null ? '' : 'не е скениран') : 'скениран ' + #temporals.format(p.outboundUsedLocal(), 'dd.MM. HH:mm')}">скениран</td>
+        <td th:text="${p.returnValidUntil == null ? '' : (p.returnUsedAt == null ? 'важи до ' + #temporals.format(p.returnValidUntil, 'dd.MM.yyyy') : 'скениран ' + #temporals.format(p.returnUsedLocal(), 'dd.MM. HH:mm') + ' на ' + p.returnUsedRun)}">важи до 19.01.2027</td>
+        <td class="no-print">
+          <details th:if="${p.ticketNo != null and p.ticketStatus == 'VALID'}">
+            <summary>Поништи…</summary>
+            <form method="post" th:action="@{/staff/tickets/{no}/void(no=${p.ticketNo})}">
+              <input type="hidden" name="order" th:value="${o.publicId}">
+              <p class="hint">Скенерот ќе го одбие. Местото останува зафатено; парите се враќаат во банката.</p>
+              <button type="submit" class="danger">Поништи го билетот</button>
+            </form>
+          </details>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Дејства</h2>
+  <div class="actions-stack">
+    <form th:if="${canResend}" method="post" th:action="@{/staff/orders/{id}/resend(id=${o.publicId})}">
+      <div class="field">
+        <label for="email">Испрати ги билетите повторно</label>
+        <input id="email" name="email" type="email" autocomplete="off" spellcheck="false" aria-describedby="email-hint">
+        <p class="hint" id="email-hint">Оставете празно за истата адреса, или впишете поправена адреса.</p>
+      </div>
+      <button type="submit">Испрати</button>
+    </form>
+
+    <form th:if="${canIssue}" method="post" th:action="@{/staff/orders/{id}/issue(id=${o.publicId})}">
+      <p>Платена нарачка на проверка. Ако има место и износот е во ред, издадете ги билетите.</p>
+      <button type="submit">Издај и испрати билети</button>
+    </form>
+
+    <details th:if="${canRefund}">
+      <summary>Означи како вратени пари…</summary>
+      <form method="post" th:action="@{/staff/orders/{id}/refund(id=${o.publicId})}">
+        <p>Прво вратете ги парите во порталот на банката. Потоа сите билети ќе се поништат и местата ќе се ослободат.</p>
+        <p><label><input type="checkbox" name="confirmed" value="true" required> Парите се вратени преку банката</label></p>
+        <button type="submit" class="danger">Означи како вратени</button>
+      </form>
+    </details>
+
+    <details th:if="${canCancel}">
+      <summary>Откажи (не е наплатена)…</summary>
+      <form method="post" th:action="@{/staff/orders/{id}/cancel(id=${o.publicId})}">
+        <p>Само ако во порталот на банката нема наплата за оваа нарачка.</p>
+        <p><label><input type="checkbox" name="confirmed" value="true" required> Банката не ја наплатила</label></p>
+        <button type="submit" class="danger">Откажи ја нарачката</button>
+      </form>
+    </details>
+
+    <p th:unless="${canResend or canIssue or canRefund or canCancel}" class="muted">Нема дејства за нарачка со овој статус.</p>
+  </div>
+
+  <h2>Е-пошта</h2>
+  <p th:if="${emails.isEmpty()}" class="muted">Нема испратени пораки.</p>
+  <div class="table-wrap" th:unless="${emails.isEmpty()}">
+    <table>
+      <thead><tr><th scope="col">Порака</th><th scope="col">Статус</th><th scope="col" class="num">Обиди</th><th scope="col">Последно</th><th scope="col">Грешка</th></tr></thead>
+      <tbody>
+      <tr th:each="e : ${emails}">
+        <td th:text="${e.kind == 'resend' ? 'повторно' : 'билети'}">билети</td>
+        <td th:text="${e.status}">SENT</td>
+        <td class="num" th:text="${e.attempts}">1</td>
+        <td th:text="${#temporals.format(e.updatedLocal(), 'dd.MM. HH:mm')}">12.12. 09:43</td>
+        <td th:text="${e.lastError}"></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Банка</h2>
+  <p th:if="${paymentEvents.isEmpty()}" class="muted">Нема пораки.</p>
+  <div class="table-wrap" th:unless="${paymentEvents.isEmpty()}">
+    <table>
+      <thead><tr><th scope="col">Кога</th><th scope="col">Вид</th><th scope="col">Потпис</th><th scope="col">Содржина</th></tr></thead>
+      <tbody>
+      <tr th:each="ev : ${paymentEvents}">
+        <td th:text="${#temporals.format(ev.createdLocal(), 'dd.MM. HH:mm:ss')}">12.12. 09:43:02</td>
+        <td th:text="${ev.kind}">return</td>
+        <td th:text="${ev.hashValid == null ? '' : (ev.hashValid ? 'во ред' : 'погрешен')}">во ред</td>
+        <td class="code payload" translate="no" th:text="${ev.payload}">{}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

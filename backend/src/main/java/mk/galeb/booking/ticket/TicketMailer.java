@@ -9,6 +9,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ConcurrentHashMap;
 
 import jakarta.annotation.PreDestroy;
 import jakarta.mail.MessagingException;
@@ -39,6 +40,9 @@ public class TicketMailer {
 
 	static final int MAX_ATTEMPTS = 5;
 
+	/** Different emails failing in a row after which the office hears the mail server is failing */
+	static final int FAILING_AFTER = 3;
+
 	/** How long one attempt holds its row; far longer than the mail timeouts (10 s each) */
 	static final Duration LEASE = Duration.ofMinutes(5);
 
@@ -68,6 +72,12 @@ public class TicketMailer {
 	private final SpringTemplateEngine templates;
 
 	private final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
+
+	/**
+	 * Emails whose latest attempt failed since the last one that went out. Emails, not attempts:
+	 * one wrong address retried five times isn't a failing mail server.
+	 */
+	private final Set<Long> failingSinceLastSent = ConcurrentHashMap.newKeySet();
 
 	TicketMailer(JavaMailSender mailSender, EmailLog emails, OrderTicketsLoader loader, TicketTexts texts,
 			QrCodeRenderer qr, TicketPdfRenderer pdf, OfficeAlerts alerts, BookingProperties properties,
@@ -132,6 +142,7 @@ public class TicketMailer {
 			tickets = loader.load(email.orderId());
 			mailSender.send(compose(tickets));
 			emails.sent(emailId, now());
+			failingSinceLastSent.clear();
 			log.info("Tickets of order {} emailed (attempt {})", tickets.order().publicId(), email.attempts());
 			return true;
 		}
@@ -139,6 +150,11 @@ public class TicketMailer {
 			String error = (e.getClass().getSimpleName() + ": " + e.getMessage());
 			error = error.length() > 1000 ? error.substring(0, 1000) : error;
 			String order = tickets == null ? "#" + email.orderId() : tickets.order().publicId();
+			failingSinceLastSent.add(emailId);
+			int failing = failingSinceLastSent.size();
+			if (failing > FAILING_AFTER) {
+				alerts.ticketEmailsFailing(failing, error);
+			}
 			if (email.attempts() >= MAX_ATTEMPTS) {
 				emails.failed(emailId, error, now());
 				log.error("Tickets of order {} could not be emailed after {} attempts", order, email.attempts(), e);

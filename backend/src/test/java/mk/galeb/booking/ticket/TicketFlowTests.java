@@ -374,8 +374,10 @@ class TicketFlowTests {
 			assertThat(emailRow(order)).containsEntry("status", "FAILED").containsEntry("attempts", 5);
 			makeEmailsDue();
 			assertThat(deliveryJob.run().emailed()).isZero();
+			// One address failing five times is the order's problem, not a failing mail server: one alert
 			MimeMessage alert = outbox.awaitTo("info@galeb.mk", 1).getFirst();
 			assertThat(alert.getSubject()).contains(order.orderId(), "not emailed");
+			assertThat(outbox.to("info@galeb.mk")).hasSize(1);
 			mvc.perform(get("/orders/" + order.orderId())).andExpect(jsonPath("$.emailStatus").value("FAILED"));
 		}
 

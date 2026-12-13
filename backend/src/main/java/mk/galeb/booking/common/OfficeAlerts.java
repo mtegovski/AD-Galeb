@@ -86,6 +86,25 @@ public class OfficeAlerts {
 				""".formatted(attempts, publicId, email, error));
 	}
 
+	/**
+	 * Ticket emails keep failing, whichever order they're for: the mail server or its account is
+	 * likely the problem. Sent at most hourly while it lasts (and may itself fail to go out: the
+	 * server log has it either way).
+	 */
+	public void ticketEmailsFailing(int inARow, String lastError) {
+		sendAtMostHourly("ticket-emails", "Online booking: ticket emails are failing", """
+				%d different ticket emails failed in a row. They are tried again, but check the mail
+				server and the tickets@ mailbox (password, quota).
+
+				Last error: %s
+				""".formatted(inARow, lastError));
+	}
+
+	/** The morning report (see DailyReport) */
+	public void dailyReport(String subject, String text) {
+		send(subject, text);
+	}
+
 	/** Status checks with the bank failed; sent at most hourly while it lasts */
 	public void reconciliationFailed(int failed, int checked) {
 		sendAtMostHourly("reconciliation", "Online booking: payment status checks are failing", """

@@ -70,8 +70,13 @@ class BookingApplicationTests {
 	}
 
 	@Test
-	void staffPagesAreRefusedUntilTheirLoginExists() throws Exception {
-		mvc.perform(get("/staff/scan")).andExpect(status().isForbidden());
+	void staffPagesNeedASignIn() throws Exception {
+		mvc.perform(get("/staff/scan")).andExpect(status().isFound());
+	}
+
+	@Test
+	void otherAddressesAreRefused() throws Exception {
+		mvc.perform(get("/webjars/qr-scanner/1.4.2/qr-scanner.min.js")).andExpect(status().isForbidden());
 	}
 
 	@Test

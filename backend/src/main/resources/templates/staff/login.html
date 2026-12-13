@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="mk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{staff/fragments :: head('Најава')}"></head>
+<body>
+<main class="narrow" id="main">
+  <h1>Најава за персонал</h1>
+  <p th:if="${param.error}" class="notice error" role="alert">Погрешно корисничко име или лозинка. Проверете ги и обидете се повторно.</p>
+  <p th:if="${param.locked}" class="notice error" role="alert">
+    Премногу неуспешни обиди. Обидете се повторно за 15 минути, или побарајте нова лозинка од канцеларијата.
+  </p>
+  <p th:if="${param.logout}" class="notice success" role="status">Се одјавивте.</p>
+  <form th:action="@{/staff/login}" method="post">
+    <div class="field">
+      <label for="username">Корисничко име</label>
+      <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none"
+             spellcheck="false" required>
+    </div>
+    <div class="field">
+      <label for="password">Лозинка</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button type="submit">Најави се</button>
+  </form>
+</main>
+</body>
+</html>

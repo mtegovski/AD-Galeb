@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="mk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{staff/fragments :: head('Список на патници')}"></head>
+<body>
+<header th:replace="~{staff/fragments :: bar('manifest')}"></header>
+<main id="main">
+  <h1 class="no-print">Список на патници</h1>
+
+  <form class="filters" method="get" th:action="@{/staff/manifest}">
+    <div class="field">
+      <label for="date">Датум</label>
+      <input id="date" name="date" type="date" th:value="${date}" required>
+    </div>
+    <div class="field">
+      <label for="run">Поаѓање</label>
+      <select id="run" name="run" required>
+        <option value="">Изберете…</option>
+        <option th:each="choice : ${runs}" th:value="${choice.id}" th:selected="${choice.id == selectedRun}"
+                th:text="${choice.label}">05:30 Охрид – Скопје (R1-0530)</option>
+      </select>
+    </div>
+    <button type="submit">Прикажи</button>
+  </form>
+
+  <th:block th:if="${manifest}" th:with="m=${manifest}">
+    <h2 th:text="${m.run.label} + ', ' + ${#temporals.format(m.run.date, 'dd.MM.yyyy')}">05:30 Охрид – Скопје (R1-0530), 12.12.2026</h2>
+    <p th:if="${m.run.fromOhrid}">
+      <span th:text="${m.valid()}">8</span> со билет, <span th:text="${m.scanned()}">3</span> скенирани.
+      <th:block th:if="${m.paidWithoutTickets > 0}">
+        Уште <strong th:text="${m.paidWithoutTickets}">1</strong> платени места без билет (нарачката ја проверува канцеларијата).
+      </th:block>
+    </p>
+    <p th:unless="${m.run.fromOhrid}">
+      Кон Охрид: повратните билети не се знаат однапред. Ова се тие скенирани на ова поаѓање
+      (<span th:text="${m.valid()}">2</span>).
+    </p>
+    <p class="actions no-print"><button type="button" class="secondary" data-print hidden>Печати</button></p>
+
+    <p th:if="${m.passengers.isEmpty()}" class="notice">Нема онлајн билети за ова поаѓање.</p>
+    <div class="table-wrap" th:unless="${m.passengers.isEmpty()}">
+      <table>
+        <thead>
+        <tr>
+          <th scope="col">Билет</th>
+          <th scope="col">Патник</th>
+          <th scope="col">Вид</th>
+          <th scope="col">До</th>
+          <th scope="col">Скениран</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${m.passengers}" th:classappend="${p.voided} ? 'void'">
+          <td class="code" translate="no" th:text="${p.ticketNo}">GL7K3M9QX2</td>
+          <td th:text="${p.name}">Ана Петровска</td>
+          <td>
+            <span th:text="${p.type.code() == 'adult' ? 'возрасен' : (p.type.code() == 'student' ? 'студент' : 'дете')}">возрасен</span>,
+            <span th:text="${p.fare.code() == 'return' ? 'повратен' : 'еден правец'}">повратен</span>
+            <span th:if="${p.checkId() and !p.voided}" class="badge-check">документ</span>
+            <span th:if="${p.voided}">(поништен)</span>
+          </td>
+          <td th:text="${p.toName}">Скопје</td>
+          <td class="num" th:text="${p.scannedAt == null ? '' : #temporals.format(p.scannedAt, 'HH:mm')}">05:24</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </th:block>
+</main>
+<script type="module" th:src="@{/staff/assets/print.js}"></script>
+</body>
+</html>

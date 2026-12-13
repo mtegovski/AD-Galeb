@@ -98,6 +98,25 @@ public class TicketRepository {
 			.optional();
 	}
 
+	/** Voids every valid ticket of the order (refund); returns how many */
+	public int voidAllOf(long orderId) {
+		return jdbc.sql("UPDATE tickets SET status = 'VOID' WHERE order_id = ? AND status = 'VALID'").param(orderId).update();
+	}
+
+	/** @return whether the ticket was valid and is now void */
+	boolean voidByNumber(String ticketNo) {
+		return jdbc.sql("UPDATE tickets SET status = 'VOID' WHERE ticket_no = ? AND status = 'VALID'")
+			.param(ticketNo)
+			.update() == 1;
+	}
+
+	Optional<TicketRow> byNumber(String ticketNo) {
+		return jdbc.sql("SELECT " + TICKET_COLUMNS + " " + FROM_TICKETS + " WHERE t.ticket_no = ?")
+			.param(ticketNo)
+			.query(TicketRepository::ticketRow)
+			.optional();
+	}
+
 	private static TicketRow ticketRow(ResultSet rs, int row) throws SQLException {
 		return new TicketRow(rs.getLong("id"), rs.getLong("order_id"), rs.getString("ticket_no"),
 				rs.getString("passenger_name"), PassengerType.fromCode(rs.getString("passenger_type")),

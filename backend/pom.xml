@@ -32,6 +32,8 @@
 		<shedlock.version>7.12.0</shedlock.version>
 		<zxing.version>3.5.4</zxing.version>
 		<openpdf.version>4.0.0</openpdf.version>
+		<!-- Also in static/staff/assets/scan.js, which imports it by version -->
+		<qr-scanner.version>1.4.2</qr-scanner.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -106,6 +108,20 @@
 			<groupId>com.github.librepdf</groupId>
 			<artifactId>openpdf</artifactId>
 			<version>${openpdf.version}</version>
+		</dependency>
+		<!-- The scanner page's camera reader (BarcodeDetector where the phone has it, its own decoder
+		     elsewhere, e.g. iPhones); served by the app itself from /staff/assets/vendor/ -->
+		<dependency>
+			<groupId>org.webjars.npm</groupId>
+			<artifactId>qr-scanner</artifactId>
+			<version>${qr-scanner.version}</version>
+			<exclusions>
+				<!-- TypeScript types only -->
+				<exclusion>
+					<groupId>org.webjars.npm</groupId>
+					<artifactId>types__offscreencanvas</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 
 		<dependency>

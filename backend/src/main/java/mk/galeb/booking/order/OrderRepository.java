@@ -175,6 +175,11 @@ public class OrderRepository {
 			.update() == 1;
 	}
 
+	/** A corrected address for the order's emails (the office fixes a typo before resending) */
+	public void changeEmail(long orderId, String email) {
+		jdbc.sql("UPDATE orders SET email = ? WHERE id = ?").params(email, orderId).update();
+	}
+
 	/** Records a message to or from the bank; never contains card data */
 	void insertPaymentEvent(Long orderId, String kind, Boolean hashValid, Map<String, ?> payload,
 			LocalDateTime createdAt) {
