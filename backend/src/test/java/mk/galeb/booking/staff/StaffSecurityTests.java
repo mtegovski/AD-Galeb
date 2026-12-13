@@ -31,6 +31,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.web.firewall.RequestRejectedException;
 import org.springframework.test.context.ActiveProfiles;
@@ -149,6 +150,61 @@ class StaffSecurityTests {
 	void disabledAccountsCantSignIn() throws Exception {
 		accounts.deactivate("driver");
 		mvc.perform(signIn("driver", StaffTestSupport.PASSWORD)).andExpect(redirectedUrl("/staff/login?error"));
+	}
+
+	/** Signs in through the form, as a phone would, and returns the session it got */
+	MockHttpSession signedIn(String username) throws Exception {
+		return (MockHttpSession) mvc.perform(signIn(username, StaffTestSupport.PASSWORD))
+			.andExpect(redirectedUrl("/staff"))
+			.andReturn()
+			.getRequest()
+			.getSession(false);
+	}
+
+	@Test
+	void disablingAnAccountEndsItsOpenSessions() throws Exception {
+		MockHttpSession session = signedIn("driver");
+		mvc.perform(get("/staff/scan").session(session)).andExpect(status().isOk());
+
+		accounts.deactivate("driver");
+
+		mvc.perform(get("/staff/scan").session(session)).andExpect(redirectedUrl("/staff/login"));
+		assertThat(session.isInvalid()).isTrue();
+	}
+
+	@Test
+	void aNewPasswordOrRoleEndsOpenSessions() throws Exception {
+		MockHttpSession session = signedIn("admin");
+		mvc.perform(get("/staff/orders").session(session)).andExpect(status().isOk());
+
+		accounts.save("admin", StaffTestSupport.PASSWORD, StaffRole.DRIVER);
+
+		// The scanner's calls get a bare 401, so the page sends the driver to sign in again
+		mvc.perform(post("/staff/scan").session(session).with(csrf())
+			.accept(MediaType.APPLICATION_JSON)
+			.contentType(MediaType.APPLICATION_JSON)
+			.content("{\"token\":\"GL22222222\",\"run\":\"R1-0530\",\"date\":\"2026-12-12\"}"))
+			.andExpect(status().isUnauthorized());
+		// Signing in again gets the new role
+		MockHttpSession again = signedIn("admin");
+		mvc.perform(get("/staff/orders").session(again)).andExpect(status().isForbidden());
+	}
+
+	@Test
+	void signingInOftenFromOneAddressDoesntLockIt() throws Exception {
+		// A depot's shared Wi-Fi: every driver signs in from the same address
+		for (int i = 0; i < LoginThrottle.MAX_PER_ADDRESS + 5; i++) {
+			mvc.perform(signIn("driver", StaffTestSupport.PASSWORD)).andExpect(redirectedUrl("/staff"));
+		}
+	}
+
+	@Test
+	void oddUsernamesAreNeitherLoggedNorKeptAsTyped() throws Exception {
+		assertThat(StaffAccounts.typed(" Driver ")).isEqualTo("driver");
+		assertThat(StaffAccounts.typed("driver\nINFO forged line")).isEqualTo("(not a username)");
+		assertThat(StaffAccounts.typed("x".repeat(100_000))).isEqualTo("(not a username)");
+		assertThat(StaffAccounts.typed(null)).isEqualTo("(not a username)");
+		mvc.perform(signIn("driver\r\nforged", "wrong password!")).andExpect(redirectedUrl("/staff/login?error"));
 	}
 
 	@Test

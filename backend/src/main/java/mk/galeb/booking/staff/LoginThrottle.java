@@ -29,19 +29,30 @@ public class LoginThrottle {
 		.expireAfterWrite(Duration.ofMinutes(WINDOW_MINUTES))
 		.build();
 
-	/** Whether sign-in attempts for this username from this address are refused for now */
-	public boolean blocked(String username, String address) {
-		return count(accountKey(username, address)) >= MAX_PER_ACCOUNT || count(addressKey(address)) >= MAX_PER_ADDRESS;
+	/**
+	 * Counts a sign-in attempt as a failure before its password is checked, so attempts sent all at
+	 * once can't get past the limit; {@link #succeeded} takes it back.
+	 *
+	 * @return false if attempts for this username from this address are refused for now (nothing counted)
+	 */
+	public synchronized boolean tryAttempt(String username, String address) {
+		String account = accountKey(username, address);
+		String from = addressKey(address);
+		if (count(account) >= MAX_PER_ACCOUNT || count(from) >= MAX_PER_ADDRESS) {
+			return false;
+		}
+		increment(account);
+		increment(from);
+		return true;
 	}
 
-	public void failed(String username, String address) {
-		increment(accountKey(username, address));
-		increment(addressKey(address));
-	}
-
-	/** A correct password clears the account's count from this address */
-	public void succeeded(String username, String address) {
+	/** A correct password: clears the account's count from this address, and takes the attempt back from the address's */
+	public synchronized void succeeded(String username, String address) {
 		failures.invalidate(accountKey(username, address));
+		AtomicInteger count = failures.getIfPresent(addressKey(address));
+		if (count != null && count.decrementAndGet() <= 0) {
+			failures.invalidate(addressKey(address));
+		}
 	}
 
 	private int count(String key) {
@@ -50,14 +61,14 @@ public class LoginThrottle {
 	}
 
 	private void increment(String key) {
-		// Re-put so the window restarts from the latest failure
+		// Re-put so the window restarts from the latest attempt
 		AtomicInteger count = failures.get(key, ignored -> new AtomicInteger());
 		count.incrementAndGet();
 		failures.put(key, count);
 	}
 
 	private static String accountKey(String username, String address) {
-		return "account:" + StaffAccounts.normalize(username) + "@" + address;
+		return "account:" + StaffAccounts.typed(username) + "@" + address;
 	}
 
 	private static String addressKey(String address) {

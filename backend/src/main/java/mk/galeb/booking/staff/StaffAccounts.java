@@ -35,6 +35,15 @@ public class StaffAccounts implements UserDetailsService {
 		return username == null ? "" : username.strip().toLowerCase(Locale.ROOT);
 	}
 
+	/**
+	 * A typed username, safe to log and to use as a key: the normalized name if it could be an
+	 * account, otherwise one placeholder (no line breaks in the log, no megabyte-long keys)
+	 */
+	public static String typed(String username) {
+		String name = normalize(username);
+		return USERNAME.matcher(name).matches() ? name : "(not a username)";
+	}
+
 	@Override
 	public UserDetails loadUserByUsername(String username) {
 		return repository.findByUsername(normalize(username))
@@ -60,8 +69,16 @@ public class StaffAccounts implements UserDetailsService {
 	}
 
 	/**
-	 * Turns the account off; it can't sign in until saved again. Sessions already open last until
-	 * they end (sign out, or the server restarts).
+	 * Whether a signed-in session may go on: the account is still on, and its password and role
+	 * haven't been set again since the session began
+	 */
+	public boolean stillValid(StaffUser user) {
+		return repository.current(user.id(), user.credentialsVersion());
+	}
+
+	/**
+	 * Turns the account off; it can't sign in until saved again, and its open sessions end at
+	 * their next request.
 	 *
 	 * @return whether the account exists
 	 */

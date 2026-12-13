@@ -20,9 +20,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * The staff sign-in around Spring Security's form login: refuses attempts while
- * {@link LoginThrottle} says so, and counts failures and successes. Every refusal looks the same
- * whether or not the username exists.
+ * The staff sign-in around Spring Security's form login: each attempt is counted by
+ * {@link LoginThrottle} before the password check (and taken back when it succeeds), and refused
+ * while too many have failed. Every refusal looks the same whether or not the username exists.
  */
 @Component
 public class StaffLoginFlow implements AuthenticationSuccessHandler, AuthenticationFailureHandler {
@@ -57,13 +57,13 @@ public class StaffLoginFlow implements AuthenticationSuccessHandler, Authenticat
 	@Override
 	public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response,
 			AuthenticationException exception) throws IOException {
-		String username = request.getParameter("username");
-		throttle.failed(username, request.getRemoteAddr());
-		log.info("Failed staff sign-in for '{}' from {}", StaffAccounts.normalize(username), request.getRemoteAddr());
+		// Already counted by the throttle filter, before the password check
+		log.info("Failed staff sign-in for '{}' from {}", StaffAccounts.typed(request.getParameter("username")),
+				request.getRemoteAddr());
 		response.sendRedirect(request.getContextPath() + LOGIN_PAGE + "?error");
 	}
 
-	/** Goes before the form login filter: a blocked attempt never reaches the password check */
+	/** Goes before the form login filter: a refused attempt never reaches the password check */
 	public OncePerRequestFilter throttleFilter() {
 		return new OncePerRequestFilter() {
 
@@ -76,9 +76,9 @@ public class StaffLoginFlow implements AuthenticationSuccessHandler, Authenticat
 			protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
 					FilterChain chain) throws ServletException, IOException {
 				String username = request.getParameter("username");
-				if (throttle.blocked(username, request.getRemoteAddr())) {
+				if (!throttle.tryAttempt(username, request.getRemoteAddr())) {
 					log.warn("Staff sign-in for '{}' from {} refused: too many failures",
-							StaffAccounts.normalize(username), request.getRemoteAddr());
+							StaffAccounts.typed(username), request.getRemoteAddr());
 					response.sendRedirect(request.getContextPath() + LOGIN_PAGE + "?locked");
 					return;
 				}

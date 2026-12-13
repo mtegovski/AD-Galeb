@@ -22,14 +22,19 @@ public final class StaffUser implements UserDetails, CredentialsContainer {
 
 	private final boolean active;
 
+	/** The account's {@code credentials_version} when this was loaded: a session is only good while it matches */
+	private final int credentialsVersion;
+
 	private String passwordHash;
 
-	public StaffUser(int id, String username, String passwordHash, StaffRole role, boolean active) {
+	public StaffUser(int id, String username, String passwordHash, StaffRole role, boolean active,
+			int credentialsVersion) {
 		this.id = id;
 		this.username = username;
 		this.passwordHash = passwordHash;
 		this.role = role;
 		this.active = active;
+		this.credentialsVersion = credentialsVersion;
 	}
 
 	public int id() {
@@ -38,6 +43,10 @@ public final class StaffUser implements UserDetails, CredentialsContainer {
 
 	public StaffRole role() {
 		return role;
+	}
+
+	int credentialsVersion() {
+		return credentialsVersion;
 	}
 
 	public boolean isAdmin() {

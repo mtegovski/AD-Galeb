@@ -5,7 +5,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
+import mk.galeb.booking.staff.StaffAccounts;
 import mk.galeb.booking.staff.StaffLoginFlow;
+import mk.galeb.booking.staff.StaffSessionCheck;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.http.HttpStatus;
@@ -20,6 +22,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.access.AccessDeniedHandlerImpl;
 import org.springframework.security.web.access.RequestMatcherDelegatingAccessDeniedHandler;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -100,7 +103,7 @@ class SecurityConfig {
 	 */
 	@Bean
 	@Order(2)
-	SecurityFilterChain staff(HttpSecurity http, StaffLoginFlow login) throws Exception {
+	SecurityFilterChain staff(HttpSecurity http, StaffLoginFlow login, StaffAccounts accounts) throws Exception {
 		RequestMatcher json = SecurityConfig::wantsJson;
 		AccessDeniedHandlerImpl deniedPage = new AccessDeniedHandlerImpl();
 		deniedPage.setErrorPage("/staff/denied");
@@ -116,6 +119,8 @@ class SecurityConfig {
 				.successHandler(login)
 				.failureHandler(login))
 			.addFilterBefore(login.throttleFilter(), UsernamePasswordAuthenticationFilter.class)
+			// A session whose account was turned off or changed since sign-in ends here
+			.addFilterBefore(new StaffSessionCheck(accounts), AuthorizationFilter.class)
 			.logout(logout -> logout.logoutUrl("/staff/logout").logoutSuccessUrl(StaffLoginFlow.LOGIN_PAGE + "?logout"))
 			.exceptionHandling(exceptions -> exceptions
 				.defaultAuthenticationEntryPointFor(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED), json)

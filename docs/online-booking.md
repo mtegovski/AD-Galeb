@@ -320,14 +320,15 @@ backend/
     order/         … OrderAdmin (refund, issue or close an order in review)
     ticket/        … TicketAdmin (office resend, void one ticket)
     staff/         StaffUser, StaffAccounts (accounts, sign-in), StaffAccountsCommand
-                   (--create-admin …), LoginThrottle, StaffLoginFlow, StaffExceptionHandler
+                   (--create-admin …), LoginThrottle, StaffLoginFlow, StaffSessionCheck,
+                   StaffExceptionHandler
       scan/        ScanService, ScanController, ScanPageController, StaffRuns, ManifestController
       admin/       AdminOrdersController, OrdersCsv, DeparturesController, DailyReport
     common/        ApiError, ApiExceptionHandler, RateLimitFilter, TurnstileVerifier, Masking
   src/main/resources/
     application.yml
     application-dev.yml
-    db/migration/V1__init.sql, V2__…, V3__ticket_delivery.sql
+    db/migration/V1__init.sql, V2__…, V3__ticket_delivery.sql, V4__staff_credentials_version.sql
     timetable.json
     fonts/OpenSans-Regular.ttf, OpenSans-Bold.ttf, OFL.txt (the fonts' licence)
     messages.properties (English, also the fallback), messages_mk.properties, messages_sr.properties
@@ -789,7 +790,10 @@ Unauthenticated page requests go to the sign-in page; the scanner's JSON calls g
 (or `403` for an expired CSRF token), and the page sends the driver to sign in again. Staff pages
 send a strict Content Security Policy (nothing from other sites; camera allowed for the scanner).
 Sign-in failures are counted per username and address (5 in 15 minutes) and per address (20),
-so someone else can't lock a driver out before a shift. Sessions last 12 hours.
+so someone else can't lock a driver out before a shift. Each attempt is counted before its password
+is checked (and taken back when it's right), so guesses sent all at once get no more tries. Sessions
+last 12 hours. Every staff request checks the account in the database: turning it off, or setting a
+new password or role, ends its open sessions at their next request (`staff_users.credentials_version`).
 
 The staff pages are served by the backend itself, so they stay off the public Angular site and
 the sitemap, and their cookies never leave `api.galeb.mk`.
@@ -1129,7 +1133,7 @@ and ticket. `.htaccess` doesn't change. Never call the API during prerendering (
     `--create-admin=<username>` (or `--create-driver=<username>`). It starts without the web server,
     asks for the password twice (at least 12 characters; read from standard input when there's no
     terminal), saves it and exits. The same command resets a forgotten password;
-    `--disable-staff=<username>` stops an account from signing in. The password is never an
+    `--disable-staff=<username>` stops an account from signing in. Both end the account's open sessions. The password is never an
     argument, so it stays out of the shell history and the process list.
 11. **cPanel mail:** create the `tickets@galeb.mk` mailbox; confirm SPF and DKIM in **Email
     Deliverability**; add DMARC in **Zone Editor**.
