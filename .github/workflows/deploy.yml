@@ -37,6 +37,9 @@ jobs:
 
       - run: npm ci
 
+      # A broken test stops the deploy before anything reaches cPanel
+      - run: npx ng test --watch=false
+
       - run: npx ng build --configuration=production
 
       - name: Zip each language folder
