@@ -1,6 +1,6 @@
 <div class="min-h-[70vh] bg-gradient-to-br from-[var(--page-color)] to-[var(--light-background-color)] py-10 sm:py-14">
   <div class="container mx-auto max-w-3xl px-4">
-    <section class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-6 sm:p-8" aria-live="polite" aria-atomic="true">
+    <section #statusSection tabindex="-1" class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-6 outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-text-color)] sm:p-8" aria-live="polite" aria-atomic="true">
       @switch (state()) {
         @case ('loading') {
           <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultLoadingHeading">Ја проверуваме нарачката</h1>
@@ -82,6 +82,16 @@
           <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultRefundedHeading">Парите се вратени</h1>
           <p class="mt-4 text-lg text-[var(--dark-text-color)]" i18n="@@resultRefunded">
             Износот е вратен на вашата картичка, а билетите од оваа нарачка повеќе не важат. Банката може да го прикаже враќањето по неколку дена.
+          </p>
+        }
+        @case ('refundDue') {
+          <h1 class="text-3xl font-bold text-[var(--dark-text-color)]" i18n="@@resultRefundDueHeading">Резервацијата е откажана</h1>
+          <p class="mt-4 text-lg text-[var(--dark-text-color)]" i18n="@@resultRefundDue">
+            Билетите од оваа нарачка повеќе не важат. Ќе ви вратиме {{ money(order()?.refundMkd ?? 0) }} на картичката со која плативте. Банката може да го прикаже враќањето по неколку дена.
+          </p>
+          <p class="mt-3 text-[var(--gray-text-color)]">
+            <span i18n="@@resultRefundDueCall">Ако парите не стигнат за 14 дена, јавете ни се:</span>
+            <a [href]="phone.href" class="whitespace-nowrap font-semibold text-[var(--primary-text-color)] underline underline-offset-4">{{ phone.text }}</a>
           </p>
         }
         @case ('departureCancelled') {
@@ -194,6 +204,46 @@
               }
             </p>
           </div>
+
+          @if (order.cancellation; as offer) {
+            <div class="mt-6 rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-5">
+              <h3 class="text-lg font-bold text-[var(--dark-text-color)]" i18n="@@resultCancelHeading">Откажување</h3>
+              @if (offer.open) {
+                <p class="mt-2 text-[var(--dark-text-color)]" i18n="@@resultCancelOffer">Можете да ја откажете целата резервација до {{ deadline(offer.until) }}. Ќе ви вратиме {{ money(offer.refundMkd) }} на картичката, а {{ money(offer.feeMkd) }} се задржуваат за откажувањето.</p>
+                @if (cancelStep() === 'idle') {
+                  <button #cancelButton type="button" (click)="askCancel()"
+                          class="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--error-text-color)] px-5 font-semibold text-[var(--error-text-color)] hover:bg-[var(--error-background-color)]">
+                    <i class="fas fa-ban" aria-hidden="true"></i>
+                    <span i18n="@@resultCancelAsk">Откажи ја резервацијата</span>
+                  </button>
+                } @else {
+                  <div #cancelConfirm tabindex="-1" role="group" aria-labelledby="cancel-confirm-text"
+                       class="mt-4 rounded-xl border-2 border-[var(--error-text-color)] bg-[var(--error-background-color)] p-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-text-color)]">
+                    <p id="cancel-confirm-text" class="font-semibold text-[var(--dark-text-color)]" i18n="@@resultCancelConfirm">Да се откажат сите билети од оваа резервација? Тие веднаш престануваат да важат, и ова не може да се врати.</p>
+                    <div class="mt-3 flex flex-wrap gap-3">
+                      <button type="button" (click)="confirmCancel()" [disabled]="cancelStep() === 'sending'"
+                              class="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-[var(--error-text-color)] bg-[var(--surface-color)] px-5 font-bold text-[var(--error-text-color)] hover:bg-[var(--light-background-color)] disabled:cursor-not-allowed disabled:opacity-60"
+                              i18n="@@resultCancelConfirmButton">Да, откажи ги билетите</button>
+                      <button type="button" (click)="keepBooking()" [disabled]="cancelStep() === 'sending'"
+                              class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--light-border-color)] px-5 font-semibold text-[var(--primary-text-color)] hover:bg-[var(--light-background-color)] disabled:cursor-not-allowed disabled:opacity-60"
+                              i18n="@@resultCancelKeep">Не, задржи ги</button>
+                    </div>
+                    <p class="mt-2 text-sm" role="status">
+                      @switch (cancelStep()) {
+                        @case ('sending') { <span class="text-[var(--gray-text-color)]" i18n="@@resultCancelSending">Се откажува…</span> }
+                        @case ('failed') { <span class="font-semibold text-[var(--error-text-color)]" i18n="@@resultCancelFailed">Не успеавме да ја откажеме. Проверете ја врската и обидете се повторно.</span> }
+                      }
+                    </p>
+                  </div>
+                }
+              } @else {
+                <p class="mt-2 text-[var(--dark-text-color)]">
+                  <span i18n="@@resultCancelClosed">Онлајн откажувањето заврши на {{ deadline(offer.until) }}. За прашања јавете ни се:</span>
+                  <a [href]="phone.href" class="whitespace-nowrap font-semibold text-[var(--primary-text-color)] underline underline-offset-4">{{ phone.text }}</a>
+                </p>
+              }
+            </div>
+          }
         </section>
       }
 

@@ -88,6 +88,17 @@ class BookingApplicationTests {
 	}
 
 	@Test
+	void websiteMayCancelABookingFromTheBrowser() throws Exception {
+		// The cancel button posts JSON from the website: the browser asks first
+		mvc.perform(options("/orders/{id}/cancel", "abc").header("Origin", "https://galeb.mk")
+			.header("Access-Control-Request-Method", "POST")
+			.header("Access-Control-Request-Headers", "content-type"))
+			.andExpect(status().isOk())
+			.andExpect(header().string("Access-Control-Allow-Origin", "https://galeb.mk"))
+			.andExpect(header().string("Access-Control-Allow-Methods", org.hamcrest.Matchers.containsString("POST")));
+	}
+
+	@Test
 	void otherSitesMayNotCallThePublicApi() throws Exception {
 		mvc.perform(options("/booking/options").header("Origin", "https://evil.example")
 			.header("Access-Control-Request-Method", "GET"))

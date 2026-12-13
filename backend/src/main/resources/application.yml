@@ -100,6 +100,12 @@ booking:
     # Must be well past the bank page's session timeout (open question: ask the bank)
     give-up-after: 60m
     batch-size: 50
+  # Passengers cancel online (open question 8: the company's deadline and fee). Off until it decides;
+  # the refunds page (src/app/components/legal-page) must then say the same.
+  self-cancel:
+    enabled: ${SELF_CANCEL_ENABLED:false}
+    deadline: ${SELF_CANCEL_DEADLINE:24h}
+    fee-percent: ${SELF_CANCEL_FEE_PERCENT:10}
   tickets:
     # Generate with: openssl genpkey -algorithm ed25519 -out key.pem; then the base64 of
     #   openssl pkey -in key.pem -outform DER        (signing key, PKCS#8) and

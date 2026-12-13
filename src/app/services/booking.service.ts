@@ -45,6 +45,11 @@ export class BookingService {
     return this.http.post<void>(`${this.api}/orders/${encodeURIComponent(orderId)}/resend`, null);
   }
 
+  /** Cancels the whole booking; the office then refunds it (the price less the fee) */
+  cancel(orderId: string): Observable<void> {
+    return this.http.post<void>(`${this.api}/orders/${encodeURIComponent(orderId)}/cancel`, { confirmed: true });
+  }
+
   ticket(token: string): Observable<TicketView> {
     return this.http.get<TicketView>(`${this.api}/tickets/${encodeURIComponent(token)}`);
   }

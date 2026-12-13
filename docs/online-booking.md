@@ -329,7 +329,7 @@ backend/
     application.yml
     application-dev.yml
     db/migration/V1__init.sql, V2__…, V3__ticket_delivery.sql, V4__staff_credentials_version.sql,
-    V5__departure_cancellation.sql, V6__offline_scans.sql
+    V5__departure_cancellation.sql, V6__offline_scans.sql, V7__self_cancellation.sql
     timetable.json
     fonts/OpenSans-Regular.ttf, OpenSans-Bold.ttf, OFL.txt (the fonts' licence)
     messages.properties (English, also the fallback), messages_mk.properties, messages_sr.properties
@@ -425,6 +425,17 @@ The implementation is chosen with `booking.gateway.type` (`cpay`, `nestpay`, `fa
   card data (the gateway doesn't send it anyway).
 - Refunds go through the bank's merchant portal in version 1. The admin page marks the order
   `REFUNDED` and its tickets `VOID`.
+- **The passenger cancels online** (`SelfCancellation`, `booking.self-cancel`, off until the company
+  sets its policy): from the booking's page (`/book/result?order=…`, keyed by the order's public id,
+  which only the buyer has; a ticket's QR code can't cancel anything), for the whole booking, until
+  `deadline` before the departure from Ohrid (Skopje time) and only while no ticket is used and the
+  office hasn't cancelled the departure. The tickets void and the seats free at once; the order
+  becomes `REFUND_DUE` with `refund_due_mkd` = the price less `fee-percent` (rounded to whole
+  denars), the passenger gets a confirmation email, and the office refunds that amount in the bank
+  portal and marks it `REFUNDED` (orders page notice, morning report). It takes the seat lock, then
+  the order, then the coupons (`FOR UPDATE OF c`, as a scan locks them first); a scan waiting on
+  them finds the ticket void (`markUsed` requires a `VALID` ticket), so a scan and a cancellation at
+  once have one winner. Asking again answers the same.
 
 ---
 
@@ -461,7 +472,8 @@ The implementation is chosen with `booking.gateway.type` (`cpay`, `nestpay`, `fa
             ┌──────── bank declines ───────► FAILED
             │
  PENDING ───┼──────── bank approves ───────► PAID ──► ISSUED ──► REFUNDED / CANCELLED
-            │                                                   └──► REBOOKED (cancelled departure)
+            │                                                   ├──► REBOOKED (cancelled departure)
+            │                                                   └──► REFUND_DUE (passenger cancelled) ──► REFUNDED
             └──────── hold expires, bank never approved ──► EXPIRED
 ```
 
@@ -773,6 +785,7 @@ resend before the tickets exist), `429 RESEND_LIMIT`.
 |---|---|
 | `GET /orders/{publicId}/tickets.pdf` | PDF with one page per ticket |
 | `POST /orders/{publicId}/resend` | `202`; at most 3 per hour per order |
+| `POST /orders/{publicId}/cancel` `{ confirmed: true }` | `204` (also when already cancelled); `403 CANCEL_NOT_OFFERED`, `409 CANCEL_DEADLINE_PASSED` / `TICKET_USED` / `DEPARTURE_CANCELLED` / `WRONG_STATUS`. `GET /orders/{publicId}` carries `cancellation { open, until, refundMkd, feeMkd }` while offered, and `refundMkd` once `REFUND_DUE` |
 | `GET /tickets/{token}` | Data for one ticket (the `/ticket` page) |
 | `GET /tickets/{token}/qr.png` | QR image (PNG, `Cache-Control: private, max-age=86400`) |
 | `GET /actuator/health` | `{"status":"UP"}` for uptime monitoring |
@@ -1273,6 +1286,10 @@ booking:
   service-until: 2027-10-04                       # end of the published timetable (GTFS)
   mail-from: "АД Галеб <tickets@galeb.mk>"
   office-alert-email: info@galeb.mk
+  self-cancel:                                    # passengers cancelling online (§5)
+    enabled: ${SELF_CANCEL_ENABLED:false}         # off until the refund policy is set
+    deadline: ${SELF_CANCEL_DEADLINE:24h}         # before the departure from Ohrid; placeholder
+    fee-percent: ${SELF_CANCEL_FEE_PERCENT:10}    # kept from the price; placeholder
   gateway:
     type: ${GATEWAY_TYPE}                         # cpay | nestpay | fake (dev only)
     mode: ${GATEWAY_MODE:test}                    # test | live
@@ -1325,6 +1342,7 @@ Settings the company must decide:
 | `return-validity-days` | ? |
 | `child-rounding` | round up to 10 MKD? |
 | `closed-dates` | ? |
+| `self-cancel.enabled`, `.deadline`, `.fee-percent` | off; 24 hours and 10% are placeholders until the company sets its refund policy (open question 8). The refunds page must then say the same |
 
 `hold-time` is 15 minutes, no shorter than the bank's payment-page session timeout.
 
@@ -1411,6 +1429,9 @@ tests skip themselves without Docker. CI deploys nothing; `deploy.yml` deploys `
   3. **Settle each order at the ticket office**, as the passenger chooses: refund in the bank
      portal and mark `REFUNDED`, or issue a ticket at the counter and mark `REBOOKED` with a note
      of what was given. Issuing a cancelled departure's order in review is refused.
+- **Booking cancelled by the passenger online** (`REFUND_DUE`): the orders page and the morning
+  report list it with the amount to refund (the price less the fee). Refund it in the bank portal,
+  then mark it refunded on the order's page; its tickets are already void and its seats free.
 
   Each step takes the departure's seat lock first, like payments, so a payment lands either before
   the cancellation (and is notified) or after it (and goes to review).
@@ -1423,7 +1444,9 @@ Before the bank switches on live payments, usually required on the site:
 
 - [ ] Terms of sale (who sells, what the ticket includes, baggage, boarding rules, student and
       child proof, returns, what happens if a bus is cancelled)
-- [ ] Refund and cancellation policy (deadlines, fees, how to ask)
+- [ ] Refund and cancellation policy (deadlines, fees, how to ask). Online cancelling is built but
+      off; its deadline and fee are placeholders (24 hours, 10%) until this is decided, and the
+      refunds page must describe it when it is switched on
 - [ ] Privacy policy under North Macedonia's 2020 data protection law, which follows GDPR: what is
       collected (name, email, phone), why, how long it's kept, who receives it (bank, VPS
       provider, email provider), the customer's rights. (Drivers' phones keep no personal data:
@@ -1567,6 +1590,9 @@ accessibility findings left open.
 - [x] Cancelled departures (2026-12-13): cancel, email the passengers (mk/en/sr), settle each
       order at the ticket office as a refund or a rebooking (`REBOOKED`); late payments go to
       review
+- [x] Online cancelling by the passenger (2026-12-13): the whole booking, from its page, before
+      the deadline; `REFUND_DUE` until the office refunds it in the bank portal. Built and
+      tested, **off** until the company sets the deadline and fee
 - [ ] On the drivers' actual phones (Android and iPhone): sign in, pick a run, scan from a screen
       and from paper, in daylight
 
@@ -1609,7 +1635,7 @@ built against `FakeGateway` before the bank's guide arrives.
 ### Later
 
 - Choosing the return date (with a seat) for returns on international lines
-- Customer self-service cancellation within the refund policy
+- Cancelling one passenger of a booking online (today it's the whole booking)
 - Apple Wallet / Google Wallet passes
 - Opening own booking for departures from other cities (needs per-segment seat counting)
 

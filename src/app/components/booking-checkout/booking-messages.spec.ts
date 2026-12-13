@@ -1,4 +1,4 @@
-import {errorMessage, formatMoney, resultStateOf} from './booking-messages';
+import {errorMessage, formatDeadline, formatMoney, resultStateOf} from './booking-messages';
 
 describe('booking messages', () => {
   it('never offers "try again" for an order the customer has paid', () => {
@@ -14,6 +14,17 @@ describe('booking messages', () => {
     expect(resultStateOf('ISSUED', false)).toBe('issued');
     expect(resultStateOf('REFUNDED', true)).toBe('refunded');
     expect(resultStateOf('REBOOKED', true)).toBe('rebooked');
+  });
+
+  it('shows a booking the passenger cancelled as waiting for its refund', () => {
+    expect(resultStateOf('REFUND_DUE')).toBe('refundDue');
+    expect(resultStateOf('REFUND_DUE', true)).toBe('refundDue');
+  });
+
+  it('gives the cancellation deadline in Ohrid time, wherever the phone is', () => {
+    // 04:30 UTC in December is 05:30 in Skopje
+    expect(formatDeadline('en', '2026-12-18T04:30:00Z')).toBe('December 18 at 05:30');
+    expect(formatDeadline('mk', '2026-12-18T04:30:00Z')).toContain('05:30');
   });
 
   it('writes amounts the local way', () => {

@@ -1,0 +1,18 @@
+[(#{selfcancel.title})] · [(#{company.name})]
+
+[(#{selfcancel.intro})]
+
+[(#{mail.reference})]: [(${reference})]
+[(#{mail.route})]: [(${fromCity})] → [(${toCity})]
+[(#{mail.date})]: [(${date})]
+[(#{mail.departure(${fromCity})})]: [(${departureTime})]
+[(#{cancel.passengers})]: [(${passengers})]
+[(#{mail.total})]: [(${total})]
+[(#{selfcancel.refund})]: [(${refund})]
+
+[(#{selfcancel.when(${refund})})]
+
+[(#{mail.refunds})]: [(${refundsUrl})]
+
+[(#{company.name})] · galeb.mk
+[(#{mail.automatic})]

@@ -71,7 +71,17 @@ export interface CreatedOrder {
 }
 
 export type OrderStatus =
-  | 'PENDING' | 'PAID' | 'ISSUED' | 'FAILED' | 'EXPIRED' | 'CANCELLED' | 'REFUNDED' | 'NEEDS_REVIEW' | 'REBOOKED';
+  | 'PENDING' | 'PAID' | 'ISSUED' | 'FAILED' | 'EXPIRED' | 'CANCELLED' | 'REFUNDED' | 'NEEDS_REVIEW' | 'REBOOKED'
+  | 'REFUND_DUE';
+
+/** Cancelling the booking online: open until the deadline; the office refunds the price less the fee */
+export interface CancellationOffer {
+  open: boolean;
+  /** ISO instant */
+  until: string;
+  refundMkd: number;
+  feeMkd: number;
+}
 
 export interface OrderTicket {
   ticketNo: string;
@@ -97,6 +107,10 @@ export interface OrderView {
   heldUntil?: string;
   /** The office cancelled the departure: the passenger settles a refund or another departure at the ticket office */
   departureCancelled: boolean;
+  /** Absent when the booking can't be cancelled online */
+  cancellation?: CancellationOffer;
+  /** REFUND_DUE: what the office refunds */
+  refundMkd?: number;
   passengers: { name: string; type: PassengerType; fare: FareType; priceMkd: number }[];
   emailStatus?: 'QUEUED' | 'SENT' | 'FAILED';
   tickets?: OrderTicket[];

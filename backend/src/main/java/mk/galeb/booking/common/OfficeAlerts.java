@@ -87,6 +87,22 @@ public class OfficeAlerts {
 	}
 
 	/**
+	 * The confirmation of a passenger's own cancellation could not be emailed. The booking is
+	 * cancelled and the refund still due either way.
+	 */
+	public void cancelConfirmEmailFailed(String publicId, String email, int attempts, String error) {
+		send("Online booking: cancellation of order " + publicId + " not confirmed by email", """
+				A passenger cancelled their booking online, but the email confirming it could not be sent
+				after %d attempts. The booking is cancelled and its tickets void; the refund is still to
+				be made in the bank portal. Tell the passenger if they ask.
+
+				Order:    %s
+				Customer: %s
+				Error:    %s
+				""".formatted(attempts, publicId, email, error));
+	}
+
+	/**
 	 * A passenger could not be told by email that their departure is cancelled: someone must call
 	 * them before they go to the bus station.
 	 */

@@ -8,6 +8,7 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 
 import mk.galeb.booking.booking.FareType;
 import mk.galeb.booking.booking.PassengerType;
@@ -159,6 +160,26 @@ public class OrderRepository {
 	 *
 	 * @return whether the order changed (false: someone else moved it first)
 	 */
+	/**
+	 * An issued order the passenger cancelled: REFUND_DUE, with the amount the office refunds.
+	 *
+	 * @return false when the order isn't ISSUED
+	 */
+	boolean markRefundDue(long orderId, int refundMkd) {
+		return jdbc.sql("UPDATE orders SET status = 'REFUND_DUE', refund_due_mkd = ? WHERE id = ? AND status = 'ISSUED'")
+			.params(refundMkd, orderId)
+			.update() == 1;
+	}
+
+	/** The amount to refund for an order the passenger cancelled, if they did */
+	public OptionalInt refundDue(long orderId) {
+		Integer amount = jdbc.sql("SELECT refund_due_mkd FROM orders WHERE id = ?")
+			.param(orderId)
+			.query((rs, row) -> (Integer) rs.getObject("refund_due_mkd", Integer.class))
+			.single();
+		return amount == null ? OptionalInt.empty() : OptionalInt.of(amount);
+	}
+
 	public boolean changeStatus(long orderId, OrderStatus from, OrderStatus to, String reviewReason, String gatewayRef,
 			LocalDateTime paidAt) {
 		return jdbc.sql("""

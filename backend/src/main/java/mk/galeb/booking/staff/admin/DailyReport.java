@@ -3,6 +3,7 @@ package mk.galeb.booking.staff.admin;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import mk.galeb.booking.common.OfficeAlerts;
@@ -91,7 +92,7 @@ public class DailyReport {
 			.query((rs, row) -> new Totals(rs.getInt("orders"), rs.getLong("amount")))
 			.single();
 		Totals refunded = jdbc.sql("""
-				SELECT COUNT(DISTINCT o.id) AS orders, COALESCE(SUM(o.amount_mkd), 0) AS amount
+				SELECT COUNT(DISTINCT o.id) AS orders, COALESCE(SUM(COALESCE(o.refund_due_mkd, o.amount_mkd)), 0) AS amount
 				  FROM orders o
 				 WHERE o.status = 'REFUNDED' AND EXISTS (
 				       SELECT 1 FROM payment_events e
@@ -141,6 +142,26 @@ public class DailyReport {
 			.list();
 		report.append("\nOrders waiting for review: ").append(review.size()).append('\n');
 		review.forEach(line -> report.append("  ").append(line).append('\n'));
+
+		// Cancelled online by the passenger: the refund is the office's to make in the bank's portal
+		List<String> refundsDue = jdbc.sql("""
+				SELECT o.gateway_order_id, o.run_id, o.travel_date, o.refund_due_mkd, MIN(e.created_at) AS cancelled_at
+				  FROM orders o JOIN payment_events e ON e.order_id = o.id AND e.kind = 'passenger_cancelled'
+				 WHERE o.status = 'REFUND_DUE'
+				 GROUP BY o.id, o.gateway_order_id, o.run_id, o.travel_date, o.refund_due_mkd
+				 ORDER BY cancelled_at""")
+			.query((rs, row) -> rs.getString("gateway_order_id") + " (" + rs.getString("run_id") + " "
+					+ rs.getObject("travel_date", LocalDate.class) + "): " + rs.getInt("refund_due_mkd")
+					+ " MKD, cancelled " + rs.getObject("cancelled_at", LocalDateTime.class)
+						.atOffset(ZoneOffset.UTC)
+						.atZoneSameInstant(SkopjeTime.ZONE)
+						.toLocalDate())
+			.list();
+		if (!refundsDue.isEmpty()) {
+			report.append("\nCancelled by the passenger online, refund still to make in the bank portal: ")
+				.append(refundsDue.size()).append("\n");
+			refundsDue.forEach(line -> report.append("  ").append(line).append('\n'));
+		}
 
 		// Every late-arriving scan, by who made it: an account with many more than the others is worth a look
 		List<String> offlineByUser = jdbc.sql("""

@@ -21,6 +21,12 @@ public enum OrderStatus {
 	 * Paid, its departure was cancelled, and the passenger took a ticket for another departure at
 	 * the ticket office instead of a refund: the money stays, the online tickets are void
 	 */
-	REBOOKED
+	REBOOKED,
+	/**
+	 * The passenger cancelled online before the deadline: the tickets are void and the seats free,
+	 * and the office still has to refund the amount due (the price less the fee) in the bank's
+	 * portal, then mark it REFUNDED
+	 */
+	REFUND_DUE
 
 }

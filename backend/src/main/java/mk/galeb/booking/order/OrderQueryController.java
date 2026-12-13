@@ -34,8 +34,11 @@ class OrderQueryController {
 
 	private final QuotaService quota;
 
+	private final SelfCancellation cancellations;
+
 	OrderQueryController(OrderRepository orders, BookingRules rules, TicketRepository tickets, EmailLog emails,
-			TicketTexts texts, QuotaService quota) {
+			TicketTexts texts, QuotaService quota, SelfCancellation cancellations) {
+		this.cancellations = cancellations;
 		this.orders = orders;
 		this.rules = rules;
 		this.tickets = tickets;
@@ -62,10 +65,12 @@ class OrderQueryController {
 		}
 
 		boolean issued = order.status() == OrderStatus.ISSUED;
+		boolean departureCancelled = quota.cancelled(order.runId(), order.travelDate());
 		return new OrderView(order.status(), order.runId(), order.toCity(), order.travelDate(),
 				order.departureTime(), arrivalTime, arrivalDayOffset, order.amountMkd(), maskEmail(order.email()),
 				order.status() == OrderStatus.PENDING ? order.heldUntil().toInstant(ZoneOffset.UTC) : null,
-				quota.cancelled(order.runId(), order.travelDate()),
+				departureCancelled, cancellations.offer(order, departureCancelled),
+				order.status() == OrderStatus.REFUND_DUE ? orders.refundDue(order.id()).orElse(0) : null,
 				orders.passengers(order.id())
 					.stream()
 					.map(p -> new OrderView.Passenger(p.name(), p.type(), p.fare(), p.priceMkd()))

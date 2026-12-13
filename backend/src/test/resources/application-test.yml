@@ -16,6 +16,9 @@ spring:
 booking:
   # CORS stays as in production (https://galeb.mk), which the security tests check
   public-api-url: http://localhost:8080
+  # On here, so its tests reach it through the API; off in production until the company decides
+  self-cancel:
+    enabled: true
   return-validity-days: 30
   gateway:
     type: fake

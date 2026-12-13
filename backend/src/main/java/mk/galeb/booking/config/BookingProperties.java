@@ -10,6 +10,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -65,7 +67,8 @@ public record BookingProperties(
 		@Valid @NotNull Turnstile turnstile,
 		@Valid @NotNull RateLimit rateLimit,
 		@Valid @NotNull Reconciliation reconciliation,
-		@Valid @NotNull Tickets tickets) {
+		@Valid @NotNull Tickets tickets,
+		@Valid @NotNull SelfCancel selfCancel) {
 
 	public BookingProperties {
 		closedDates = closedDates == null ? List.of() : List.copyOf(closedDates);
@@ -145,6 +148,17 @@ public record BookingProperties(
 	 * @param publicKeys base64 X.509 public keys whose tickets are accepted: the signing key's, and
 	 *                   while replacing it the old one, so issued tickets stay valid
 	 */
+	/**
+	 * Passengers cancelling online from the booking's page (docs/online-booking.md §8). The refund is
+	 * then made by the office in the bank's portal.
+	 *
+	 * @param enabled    off until the company sets its refund policy (open question 8)
+	 * @param deadline   how long before the departure from Ohrid cancelling closes
+	 * @param feePercent kept from the price, rounded to whole denars
+	 */
+	public record SelfCancel(boolean enabled, @NotNull Duration deadline, @Min(0) @Max(100) int feePercent) {
+	}
+
 	public record Tickets(@NotBlank String signingKey, @NotEmpty List<@NotBlank String> publicKeys) {
 
 		public Tickets {

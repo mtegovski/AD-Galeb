@@ -10,6 +10,11 @@
        th:text="${needsReview == 1 ? '1 нарачка чека проверка' : needsReview + ' нарачки чекаат проверка'}">2 нарачки чекаат проверка</a>:
     платени, но нешто не се совпаѓа (износ, нема место…).
   </p>
+  <p th:if="${refundsDue > 0}" class="notice error">
+    <a th:href="@{/staff/orders(status=REFUND_DUE)}"
+       th:text="${refundsDue == 1 ? '1 откажана резервација чека враќање на пари' : refundsDue + ' откажани резервации чекаат враќање на пари'}">2 откажани резервации чекаат враќање на пари</a>:
+    патникот откажал онлајн; вратете ги парите во порталот на банката.
+  </p>
 
   <form class="filters" method="get" th:action="@{/staff/orders}">
     <div class="field">

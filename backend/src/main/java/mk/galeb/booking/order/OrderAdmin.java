@@ -63,6 +63,7 @@ public class OrderAdmin {
 		int voided = transactions.run("refund of order " + publicId, () -> {
 			OrderRepository.LockedOrder locked = orders.lock(order.id());
 			boolean paid = locked.status() == OrderStatus.ISSUED || locked.status() == OrderStatus.PAID
+					|| locked.status() == OrderStatus.REFUND_DUE
 					|| (locked.status() == OrderStatus.NEEDS_REVIEW && locked.paid());
 			if (!paid || !orders.changeStatus(order.id(), locked.status(), OrderStatus.REFUNDED, order.reviewReason(),
 					null, null)) {

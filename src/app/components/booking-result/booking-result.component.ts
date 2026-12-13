@@ -1,4 +1,16 @@
-import { Component, computed, DestroyRef, inject, LOCALE_ID, PLATFORM_ID, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  Injector,
+  LOCALE_ID,
+  PLATFORM_ID,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { apiErrorOf, BookingService } from '../../services/booking.service';
@@ -8,6 +20,7 @@ import { Locale } from '../../utils/languages.util';
 import { translateCity } from '../../utils/trip-selector.util';
 import {
   fareLabel,
+  formatDeadline,
   formatMoney,
   formatTravelDate,
   OFFICE_PHONE,
@@ -46,6 +59,13 @@ export class BookingResultComponent {
   /** 'loading' until the first answer; 'notFound' for an unknown order; 'error' when the API can't be reached */
   readonly state = signal<ResultState | 'loading' | 'notFound' | 'error' | 'paymentError'>('loading');
   readonly resend = signal<'idle' | 'sending' | 'sent' | 'limit' | 'failed'>('idle');
+  /** Cancelling the booking: asked, then confirmed in a second step */
+  readonly cancelStep = signal<'idle' | 'confirm' | 'sending' | 'failed'>('idle');
+
+  private readonly injector = inject(Injector);
+  private readonly statusSection = viewChild<ElementRef<HTMLElement>>('statusSection');
+  private readonly cancelConfirm = viewChild<ElementRef<HTMLElement>>('cancelConfirm');
+  private readonly cancelButton = viewChild<ElementRef<HTMLElement>>('cancelButton');
 
   readonly toName = computed(() => {
     const order = this.order();
@@ -115,6 +135,53 @@ export class BookingResultComponent {
       next: () => this.resend.set('sent'),
       error: error => this.resend.set(apiErrorOf(error).error === 'RESEND_LIMIT' ? 'limit' : 'failed'),
     });
+  }
+
+  /** First step: show what cancelling means, and move to it */
+  askCancel(): void {
+    this.cancelStep.set('confirm');
+    afterNextRender(() => this.cancelConfirm()?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  keepBooking(): void {
+    this.cancelStep.set('idle');
+    afterNextRender(() => this.cancelButton()?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  confirmCancel(): void {
+    if (this.cancelStep() === 'sending') return;
+    this.cancelStep.set('sending');
+    this.booking.cancel(this.orderId).subscribe({
+      next: () => this.reloadAfterCancel(),
+      error: error => {
+        const code = apiErrorOf(error).error;
+        // Too late, a ticket used, the departure cancelled or cancelling switched off meanwhile: the page shows what's true now
+        if (['CANCEL_DEADLINE_PASSED', 'TICKET_USED', 'DEPARTURE_CANCELLED', 'WRONG_STATUS', 'CANCEL_NOT_OFFERED']
+          .includes(code ?? '')) {
+          this.reloadAfterCancel();
+        } else {
+          this.cancelStep.set('failed');
+        }
+      },
+    });
+  }
+
+  /** The order as it is now; the status at the top says what happened, so focus goes there */
+  private reloadAfterCancel(): void {
+    clearTimeout(this.timer);
+    this.booking.order(this.orderId).subscribe({
+      next: order => {
+        this.order.set(order);
+        this.state.set(resultStateOf(order.status, order.departureCancelled));
+        this.cancelStep.set('idle');
+        afterNextRender(() => this.statusSection()?.nativeElement.focus(), { injector: this.injector });
+      },
+      error: () => this.cancelStep.set('failed'),
+    });
+  }
+
+  deadline(instant: string): string {
+    return formatDeadline(this.locale, instant);
   }
 
   typeLabel(type: PassengerType): string {

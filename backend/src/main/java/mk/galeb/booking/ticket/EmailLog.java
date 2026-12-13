@@ -21,7 +21,9 @@ import org.springframework.stereotype.Repository;
 public class EmailLog {
 
 	public enum Kind {
-		TICKETS, RESEND, CANCELLATION;
+		TICKETS, RESEND, CANCELLATION,
+		/** Confirms a passenger's own cancellation and the refund to come */
+		CANCEL_CONFIRM;
 
 		static Kind of(String column) {
 			return valueOf(column.toUpperCase(Locale.ROOT));

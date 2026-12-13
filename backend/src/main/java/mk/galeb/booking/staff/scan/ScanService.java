@@ -228,8 +228,12 @@ public class ScanService {
 		if (repository.markUsed(coupon.id(), usedAt, run.id(), date, staffId, origin.scanId(), origin.offline())) {
 			return result(ticket, Outcome.VALID, coupon);
 		}
-		// Another phone marked it a moment ago, or this same scan arrived twice at once
+		// Another phone marked it a moment ago, or this same scan arrived twice at once; or the
+		// ticket was voided (refunded, cancelled by the passenger) while this scan waited
 		ScanRepository.Coupon now = repository.coupon(ticket.id(), coupon.leg()).orElseThrow();
+		if (!now.used()) {
+			return result(ticket, Outcome.VOID, null);
+		}
 		return result(ticket, replayOf(now, origin) ? Outcome.VALID : Outcome.ALREADY_USED, now);
 	}
 

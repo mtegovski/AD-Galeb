@@ -117,7 +117,7 @@ public final class TestProperties {
 				"АД Галеб <tickets@galeb.mk>", "info@galeb.mk",
 				new Gateway(GatewayType.FAKE, GatewayMode.TEST, null, null, null, null, null, null, null),
 				turnstile, rateLimit, new Reconciliation(Duration.ofMinutes(10), Duration.ofMinutes(60), 50),
-				tickets);
+				tickets, new BookingProperties.SelfCancel(false, Duration.ofHours(24), 10));
 	}
 
 }

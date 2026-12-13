@@ -157,6 +157,31 @@ public class TicketTexts {
 	}
 
 	/** What the cancellation email shows: the departure, the amount, the booking number */
+	public String cancelConfirmSubject(OrderTickets tickets) {
+		OrderTickets.Trip trip = tickets.trip();
+		return message(tickets.order().locale(), "selfcancel.subject", trip.fromCity(), trip.toCity(),
+				trip.date().format(DATE), trip.departureTime().format(TIME));
+	}
+
+	/** @param refundMkd what the office refunds: the price less the cancellation fee */
+	Map<String, Object> cancelConfirmModel(OrderTickets tickets, int refundMkd) {
+		SiteLocale locale = tickets.order().locale();
+		OrderTickets.Trip trip = tickets.trip();
+		Map<String, Object> model = new LinkedHashMap<>();
+		model.put("lang", locale.code());
+		model.put("subject", cancelConfirmSubject(tickets));
+		model.put("reference", tickets.order().gatewayOrderId());
+		model.put("fromCity", trip.fromCity());
+		model.put("toCity", trip.toCity());
+		model.put("date", trip.date().format(DATE));
+		model.put("departureTime", trip.departureTime().format(TIME));
+		model.put("passengers", tickets.order().seats());
+		model.put("total", money(locale, tickets.order().amountMkd()));
+		model.put("refund", money(locale, refundMkd));
+		model.put("refundsUrl", site(locale, "/refunds").toUriString());
+		return model;
+	}
+
 	Map<String, Object> cancellationModel(OrderTickets tickets) {
 		SiteLocale locale = tickets.order().locale();
 		OrderTickets.Trip trip = tickets.trip();

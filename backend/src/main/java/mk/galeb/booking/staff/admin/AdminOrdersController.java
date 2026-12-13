@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 import mk.galeb.booking.common.BookingException;
 import mk.galeb.booking.common.SiteLocale;
 import mk.galeb.booking.order.OrderAdmin;
+import mk.galeb.booking.order.OrderRepository;
 import mk.galeb.booking.order.OrderStatus;
 import mk.galeb.booking.quota.QuotaService;
 import mk.galeb.booking.staff.StaffMessages;
@@ -53,8 +54,11 @@ class AdminOrdersController {
 
 	private final QuotaService quota;
 
+	private final OrderRepository orders;
+
 	AdminOrdersController(AdminRepository repository, OrderAdmin orderAdmin, TicketAdmin ticketAdmin,
-			Timetable timetable, QuotaService quota) {
+			Timetable timetable, QuotaService quota, OrderRepository orders) {
+		this.orders = orders;
 		this.repository = repository;
 		this.orderAdmin = orderAdmin;
 		this.ticketAdmin = ticketAdmin;
@@ -75,6 +79,7 @@ class AdminOrdersController {
 		model.addAttribute("statuses", OrderStatus.values());
 		model.addAttribute("runs", timetable.runs().stream().map(Run::id).toList());
 		model.addAttribute("needsReview", repository.countWithStatus(OrderStatus.NEEDS_REVIEW));
+		model.addAttribute("refundsDue", repository.countWithStatus(OrderStatus.REFUND_DUE));
 		model.addAttribute("date", date);
 		model.addAttribute("status", status);
 		model.addAttribute("run", run);
@@ -109,10 +114,13 @@ class AdminOrdersController {
 		boolean paid = order.paidAt() != null;
 		boolean unsettled = order.status() == OrderStatus.ISSUED || order.status() == OrderStatus.PAID
 				|| (order.status() == OrderStatus.NEEDS_REVIEW && paid);
+		// Cancelled by the passenger: only the refund itself is left
+		boolean refundDue = order.status() == OrderStatus.REFUND_DUE;
+		model.addAttribute("refundDue", refundDue ? orders.refundDue(order.id()).orElse(0) : null);
 		boolean cancelled = quota.cancelled(order.runId(), order.travelDate());
 		model.addAttribute("departureCancelled", cancelled);
 		model.addAttribute("canResend", order.status() == OrderStatus.ISSUED && !cancelled);
-		model.addAttribute("canRefund", unsettled);
+		model.addAttribute("canRefund", unsettled || refundDue);
 		model.addAttribute("canRebook", unsettled && cancelled);
 		model.addAttribute("maxNote", OrderAdmin.MAX_NOTE);
 		model.addAttribute("canIssue", order.status() == OrderStatus.NEEDS_REVIEW && paid && !cancelled);

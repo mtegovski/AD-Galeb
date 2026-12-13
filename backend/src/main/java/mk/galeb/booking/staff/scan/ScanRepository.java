@@ -91,7 +91,8 @@ class ScanRepository {
 				UPDATE ticket_coupons
 				   SET used_at = ?, used_run_id = ?, used_travel_date = ?, used_by_staff_id = ?,
 				       used_scan_id = ?, used_offline = ?
-				 WHERE id = ? AND used_at IS NULL""")
+				 WHERE id = ? AND used_at IS NULL
+				   AND EXISTS (SELECT 1 FROM tickets t WHERE t.id = ticket_coupons.ticket_id AND t.status = 'VALID')""")
 			.params(usedAtUtc, runId, travelDate, staffId, scanId, offline, couponId)
 			.update() == 1;
 	}

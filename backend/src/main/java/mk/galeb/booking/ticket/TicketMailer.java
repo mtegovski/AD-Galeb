@@ -65,6 +65,8 @@ public class TicketMailer {
 
 	private final OfficeAlerts alerts;
 
+	private final OrderRepository orders;
+
 	private final BookingProperties properties;
 
 	private final Clock clock;
@@ -81,8 +83,9 @@ public class TicketMailer {
 	private final Set<Long> failingSinceLastSent = ConcurrentHashMap.newKeySet();
 
 	TicketMailer(JavaMailSender mailSender, EmailLog emails, OrderTicketsLoader loader, TicketTexts texts,
-			QrCodeRenderer qr, TicketPdfRenderer pdf, OfficeAlerts alerts, BookingProperties properties,
-			MessageSource messages, Clock clock) {
+			QrCodeRenderer qr, TicketPdfRenderer pdf, OfficeAlerts alerts, OrderRepository orders,
+			BookingProperties properties, MessageSource messages, Clock clock) {
+		this.orders = orders;
 		this.mailSender = mailSender;
 		this.emails = emails;
 		this.loader = loader;
@@ -141,12 +144,18 @@ public class TicketMailer {
 		OrderTickets tickets = null;
 		try {
 			tickets = loader.load(email.orderId());
-			mailSender.send(email.kind() == EmailLog.Kind.CANCELLATION ? composeCancellation(tickets) : compose(tickets));
+			mailSender.send(switch (email.kind()) {
+				case CANCELLATION -> composeCancellation(tickets);
+				case CANCEL_CONFIRM -> composeCancelConfirm(tickets);
+				case TICKETS, RESEND -> compose(tickets);
+			});
 			emails.sent(emailId, now());
 			failingSinceLastSent.clear();
-			log.info("{} of order {} emailed (attempt {})",
-					email.kind() == EmailLog.Kind.CANCELLATION ? "Cancellation notice" : "Tickets",
-					tickets.order().publicId(), email.attempts());
+			log.info("{} of order {} emailed (attempt {})", switch (email.kind()) {
+				case CANCELLATION -> "Cancellation notice";
+				case CANCEL_CONFIRM -> "Cancellation confirmation";
+				case TICKETS, RESEND -> "Tickets";
+			}, tickets.order().publicId(), email.attempts());
 			return true;
 		}
 		catch (MessagingException | RuntimeException e) {
@@ -162,22 +171,22 @@ public class TicketMailer {
 				emails.failed(emailId, error, now());
 				log.error("Email {} ({}) of order {} could not be sent after {} attempts", emailId, email.kind(), order,
 						email.attempts(), e);
-				if (email.kind() == EmailLog.Kind.CANCELLATION) {
-					OrderRepository.OrderRow row = tickets == null ? null : tickets.order();
-					alerts.cancellationEmailFailed(order,
+				OrderRepository.OrderRow row = tickets == null ? null : tickets.order();
+				switch (email.kind()) {
+					case CANCELLATION -> alerts.cancellationEmailFailed(order,
 							row == null ? "-" : row.runId() + " " + row.travelDate() + " " + row.departureTime(),
 							row == null ? "-" : row.email(), row == null ? "-" : row.phone(), email.attempts(), error);
-				}
-				else {
-					alerts.ticketEmailFailed(order, tickets == null ? "-" : tickets.order().email(), email.attempts(),
-							error);
+					case CANCEL_CONFIRM -> alerts.cancelConfirmEmailFailed(order, row == null ? "-" : row.email(),
+							email.attempts(), error);
+					case TICKETS, RESEND -> alerts.ticketEmailFailed(order, row == null ? "-" : row.email(),
+							email.attempts(), error);
 				}
 			}
 			else {
 				Duration wait = BACKOFF.get(email.attempts() - 1);
 				emails.retryAt(emailId, now().plus(wait), error, now());
-				log.warn("Tickets of order {} not emailed (attempt {}), trying again in {}: {}", order,
-						email.attempts(), wait, error);
+				log.warn("Email {} ({}) of order {} not sent (attempt {}), trying again in {}: {}", emailId,
+						email.kind(), order, email.attempts(), wait, error);
 			}
 			return false;
 		}
@@ -214,6 +223,22 @@ public class TicketMailer {
 		helper.setSubject(texts.cancellationSubject(tickets));
 		Context context = new Context(tickets.order().locale().toLocale(), texts.cancellationModel(tickets));
 		helper.setText(templates.process("cancellation.txt", context), templates.process("cancellation.html", context));
+		return message;
+	}
+
+	/** The passenger's own cancellation, confirmed with the amount to be refunded: text only */
+	MimeMessage composeCancelConfirm(OrderTickets tickets) throws MessagingException {
+		MimeMessage message = mailSender.createMimeMessage();
+		MimeMessageHelper helper = new MimeMessageHelper(message, MimeMessageHelper.MULTIPART_MODE_MIXED_RELATED,
+				"UTF-8");
+		helper.setFrom(properties.mailFrom());
+		helper.setTo(tickets.order().email());
+		helper.setSubject(texts.cancelConfirmSubject(tickets));
+		int refund = orders.refundDue(tickets.order().id())
+			.orElseThrow(() -> new IllegalStateException("Order " + tickets.order().publicId() + " has no refund due"));
+		Context context = new Context(tickets.order().locale().toLocale(), texts.cancelConfirmModel(tickets, refund));
+		helper.setText(templates.process("cancel-confirm.txt", context),
+				templates.process("cancel-confirm.html", context));
 		return message;
 	}
 

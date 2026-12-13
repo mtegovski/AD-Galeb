@@ -1229,6 +1229,54 @@
         <source>Наместо ова поаѓање, на нашиот шалтер добивте билет за друго. Онлајн билетите од оваа нарачка повеќе не важат.</source>
         <target>Уместо овог поласка, на нашем шалтеру сте добили карту за други. Онлајн карте из ове поруџбине више не важе.</target>
       </trans-unit>
+      <trans-unit id="resultRefundDueHeading">
+        <source>Резервацијата е откажана</source>
+        <target>Резервација је отказана</target>
+      </trans-unit>
+      <trans-unit id="resultRefundDue">
+        <source> Билетите од оваа нарачка повеќе не важат. Ќе ви вратиме <x id="INTERPOLATION" equiv-text="{{ money(order()?.refundMkd ?? 0) }}"/> на картичката со која плативте. Банката може да го прикаже враќањето по неколку дена. </source>
+        <target> Карте из ове поруџбине више не важе. Вратићемо вам <x id="INTERPOLATION"/> на картицу којом сте платили. Банци може требати неколико дана да прикаже повраћај. </target>
+      </trans-unit>
+      <trans-unit id="resultRefundDueCall">
+        <source>Ако парите не стигнат за 14 дена, јавете ни се:</source>
+        <target>Ако новац не стигне за 14 дана, позовите нас:</target>
+      </trans-unit>
+      <trans-unit id="resultCancelHeading">
+        <source>Откажување</source>
+        <target>Отказивање</target>
+      </trans-unit>
+      <trans-unit id="resultCancelOffer">
+        <source>Можете да ја откажете целата резервација до <x id="INTERPOLATION" equiv-text="{{ deadline(offer.until) }}"/>. Ќе ви вратиме <x id="INTERPOLATION_1" equiv-text="{{ money(offer.refundMkd) }}"/> на картичката, а <x id="INTERPOLATION_2" equiv-text="{{ money(offer.feeMkd) }}"/> се задржуваат за откажувањето.</source>
+        <target>Можете да откажете целу резервацију до <x id="INTERPOLATION"/>. Вратићемо вам <x id="INTERPOLATION_1"/> на картицу, а <x id="INTERPOLATION_2"/> задржавамо за отказивање.</target>
+      </trans-unit>
+      <trans-unit id="resultCancelAsk">
+        <source>Откажи ја резервацијата</source>
+        <target>Откажи резервацију</target>
+      </trans-unit>
+      <trans-unit id="resultCancelConfirm">
+        <source>Да се откажат сите билети од оваа резервација? Тие веднаш престануваат да важат, и ова не може да се врати.</source>
+        <target>Да ли да откажемо све карте из ове резервације? Одмах престају да важе, и ово не може да се поништи.</target>
+      </trans-unit>
+      <trans-unit id="resultCancelConfirmButton">
+        <source>Да, откажи ги билетите</source>
+        <target>Да, откажи карте</target>
+      </trans-unit>
+      <trans-unit id="resultCancelKeep">
+        <source>Не, задржи ги</source>
+        <target>Не, задржи их</target>
+      </trans-unit>
+      <trans-unit id="resultCancelSending">
+        <source>Се откажува…</source>
+        <target>Отказује се…</target>
+      </trans-unit>
+      <trans-unit id="resultCancelFailed">
+        <source>Не успеавме да ја откажеме. Проверете ја врската и обидете се повторно.</source>
+        <target>Нисмо успели да откажемо. Проверите везу и покушајте поново.</target>
+      </trans-unit>
+      <trans-unit id="resultCancelClosed">
+        <source>Онлајн откажувањето заврши на <x id="INTERPOLATION" equiv-text="{{ deadline(offer.until) }}"/>. За прашања јавете ни се:</source>
+        <target>Онлајн отказивање је завршено <x id="INTERPOLATION"/>. За питања позовите нас:</target>
+      </trans-unit>
       <trans-unit id="resultNotFoundHeading">
         <source>Не ја најдовме нарачката</source>
         <target>Нисмо пронашли поруџбину</target>

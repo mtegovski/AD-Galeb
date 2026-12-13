@@ -13,6 +13,12 @@
     <th:block th:if="${canRefund}">Патникот избира: враќање на парите или билет за друго поаѓање. И двете се договараат само на шалтер.</th:block>
   </p>
 
+  <p th:if="${refundDue != null}" class="notice error">
+    <strong>Патникот ја откажа резервацијата.</strong>
+    Вратете <span th:text="${refundDue + ' ден.'}">2070 ден.</span> во порталот на банката (цената минус надоместокот за откажување),
+    па означете ја како вратени пари подолу. Билетите се веќе поништени.
+  </p>
+
   <dl class="facts">
     <dt>Статус</dt>
     <dd><span class="status" th:classappend="${#strings.toLowerCase(o.status)}" th:text="${o.status}">ISSUED</span></dd>

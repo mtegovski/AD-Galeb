@@ -89,7 +89,7 @@ export function errorMessage(error: ApiErrorBody): string {
 /** The result page's state for an order's status */
 export type ResultState =
   | 'waiting' | 'issued' | 'review' | 'failed' | 'expired' | 'cancelled' | 'refunded' | 'rebooked'
-  | 'departureCancelled' | 'unclear';
+  | 'refundDue' | 'departureCancelled' | 'unclear';
 
 /** A paid order on a cancelled departure shows the cancellation, not its tickets or the review */
 export function resultStateOf(status: OrderStatus, departureCancelled = false): ResultState {
@@ -107,6 +107,7 @@ export function resultStateOf(status: OrderStatus, departureCancelled = false): 
     case 'CANCELLED': return 'cancelled';
     case 'REFUNDED': return 'refunded';
     case 'REBOOKED': return 'rebooked';
+    case 'REFUND_DUE': return 'refundDue';
   }
 }
 
@@ -117,6 +118,13 @@ export function formatMoney(locale: string, amount: number): string {
 }
 
 /** A travel date (yyyy-MM-dd) as "сб, 20 декември 2026" in the page's language */
+/** A moment such as a cancellation deadline, as it is in Ohrid: "18 декември, 05:30" */
+export function formatDeadline(locale: string, instant: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Skopje',
+  }).format(new Date(instant));
+}
+
 export function formatTravelDate(locale: string, date: string): string {
   return new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
     .format(new Date(`${date}T00:00:00Z`));

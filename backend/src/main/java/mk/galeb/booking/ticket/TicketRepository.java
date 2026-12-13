@@ -99,6 +99,30 @@ public class TicketRepository {
 	}
 
 	/** Voids every valid ticket of the order (refund); returns how many */
+	/**
+	 * Locks the order's coupons, the rows a scan locks first, and says whether any part of a ticket
+	 * was used. A scan waiting on them then finds the tickets void (ScanRepository.markUsed).
+	 */
+	public boolean lockCouponsAnyUsed(long orderId) {
+		return jdbc.sql("""
+				SELECT c.used_at FROM ticket_coupons c JOIN tickets t ON t.id = c.ticket_id
+				 WHERE t.order_id = ? FOR UPDATE OF c""")
+			.param(orderId)
+			.query((rs, row) -> rs.getObject("used_at") != null)
+			.list()
+			.contains(true);
+	}
+
+	/** Whether any part of the order's tickets was used, without locking */
+	public boolean anyCouponUsed(long orderId) {
+		return jdbc.sql("""
+				SELECT COUNT(*) FROM ticket_coupons c JOIN tickets t ON t.id = c.ticket_id
+				 WHERE t.order_id = ? AND c.used_at IS NOT NULL""")
+			.param(orderId)
+			.query(Integer.class)
+			.single() > 0;
+	}
+
 	public int voidAllOf(long orderId) {
 		return jdbc.sql("UPDATE tickets SET status = 'VOID' WHERE order_id = ? AND status = 'VALID'").param(orderId).update();
 	}
