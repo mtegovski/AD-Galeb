@@ -1,0 +1,90 @@
+# Tests every push and pull request: the site (Angular unit tests and the production build) and,
+# on branches that have it, the booking backend (./mvnw verify against MySQL in Docker).
+# Deploys nothing; deploy.yml deploys master to cPanel.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch makes the older run pointless
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # src/icons.css is generated from the icons the templates use: a new icon without
+      # `npm run icons` builds fine and shows nothing
+      - name: Icons up to date
+        run: |
+          npm run -s icons
+          git diff --exit-code -- src/icons.css
+
+      - run: npx ng test --watch=false
+
+      - run: npx ng build --configuration=production
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+
+      # The backend lives on the booking branch until it's merged: elsewhere this job does nothing
+      - name: Backend present
+        id: present
+        working-directory: .
+        run: |
+          if [ -f backend/pom.xml ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; else echo "No backend/ on this branch"; fi
+
+      - uses: actions/setup-java@v5
+        if: steps.present.outputs.yes == 'true'
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      # Testcontainers needs Docker; without it the database tests skip themselves silently
+      - name: Docker available
+        if: steps.present.outputs.yes == 'true'
+        run: docker info --format 'Docker {{.ServerVersion}}'
+
+      - name: Verify
+        if: steps.present.outputs.yes == 'true'
+        run: ./mvnw -B -ntp verify
+
+      - name: No tests skipped
+        if: steps.present.outputs.yes == 'true'
+        run: |
+          skipped=$(grep -ho 'skipped="[0-9]*"' target/surefire-reports/TEST-*.xml | grep -o '[0-9]*' | awk '{ s += $1 } END { print s + 0 }')
+          echo "Skipped tests: $skipped"
+          test "$skipped" -eq 0
+
+      - name: Test reports
+        if: failure() && steps.present.outputs.yes == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: backend/target/surefire-reports/
+          retention-days: 7
