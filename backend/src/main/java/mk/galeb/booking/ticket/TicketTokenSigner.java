@@ -48,6 +48,8 @@ public class TicketTokenSigner {
 
 	private final List<PublicKey> publicKeys;
 
+	private final List<String> publicKeysSpki;
+
 	public TicketTokenSigner(BookingProperties properties) {
 		try {
 			KeyFactory keys = KeyFactory.getInstance("Ed25519");
@@ -65,6 +67,9 @@ public class TicketTokenSigner {
 					}
 				})
 				.toList();
+			this.publicKeysSpki = publicKeys.stream()
+				.map(key -> Base64.getEncoder().encodeToString(key.getEncoded()))
+				.toList();
 		}
 		catch (GeneralSecurityException | IllegalArgumentException e) {
 			throw new IllegalStateException("booking.tickets.signing-key is not a base64 PKCS#8 Ed25519 key", e);
@@ -74,6 +79,14 @@ public class TicketTokenSigner {
 			throw new IllegalStateException(
 					"booking.tickets.public-keys doesn't include the public key of booking.tickets.signing-key");
 		}
+	}
+
+	/**
+	 * The accepted public keys, base64 X.509 SubjectPublicKeyInfo: what the scanner page needs to
+	 * check tickets without a connection. They can't make tickets.
+	 */
+	public List<String> publicKeysSpki() {
+		return publicKeysSpki;
 	}
 
 	/** A new token for a ticket, about 112 characters */

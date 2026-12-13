@@ -9,7 +9,7 @@ public final class TestDatabase {
 	}
 
 	public static void clean(JdbcClient jdbc) {
-		for (String table : new String[] { "ticket_coupons", "tickets", "email_log", "payment_events",
+		for (String table : new String[] { "offline_scans", "ticket_coupons", "tickets", "email_log", "payment_events",
 				"order_passengers", "orders", "run_quota", "staff_users" }) {
 			jdbc.sql("DELETE FROM " + table).update();
 		}

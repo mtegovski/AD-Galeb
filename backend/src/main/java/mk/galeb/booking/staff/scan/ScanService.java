@@ -1,6 +1,8 @@
 package mk.galeb.booking.staff.scan;
 
 import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -75,8 +77,11 @@ public class ScanService {
 	 * A scanner page left open from yesterday can't check today's tickets against yesterday's date.
 	 */
 	public boolean scannable(Run run, LocalDate date) {
-		LocalDate today = SkopjeTime.today(clock);
-		return date.equals(today) || (date.equals(today.minusDays(1)) && overnight(run));
+		return scannable(run, date, SkopjeTime.today(clock));
+	}
+
+	private boolean scannable(Run run, LocalDate date, LocalDate day) {
+		return date.equals(day) || (date.equals(day.minusDays(1)) && overnight(run));
 	}
 
 	/** Whether the run reaches its last stop the next day (e.g. Belgrade 21:30 → Ohrid) */
@@ -85,29 +90,74 @@ public class ScanService {
 		return arrival >= 24 * 60;
 	}
 
+	/** How old a scan made offline may be when it reaches the server */
+	static final Duration OFFLINE_MAX_AGE = Duration.ofHours(36);
+
+	/** A phone's clock may run this far ahead of the server's */
+	static final Duration CLOCK_SKEW = Duration.ofMinutes(5);
+
 	/**
-	 * Checks the ticket and, when valid, marks it used on this run and date.
+	 * How a scan reached the server.
+	 *
+	 * @param scanId    the phone's id for the scan, so the same scan sent twice uses the coupon once;
+	 *                  null from callers that have none
+	 * @param scannedAt when the phone scanned, for a scan queued offline; null for a live scan
+	 */
+	public record Origin(String scanId, Instant scannedAt) {
+
+		public static final Origin LIVE = new Origin(null, null);
+
+		boolean offline() {
+			return scannedAt != null;
+		}
+
+	}
+
+	/** {@link #scan(String, String, LocalDate, int, Origin)} for a live scan without an id */
+	public ScanResult scan(String code, String runId, LocalDate date, int staffId) {
+		return scan(code, runId, date, staffId, Origin.LIVE);
+	}
+
+	/**
+	 * Checks the ticket and, when valid, marks it used on this run and date. A scan made offline is
+	 * judged as of when it was made (the coupon's use is dated then), and recorded with its result:
+	 * the passenger has usually ridden by the time it arrives.
 	 *
 	 * @param code    the QR code's content, or a ticket number typed by hand
 	 * @param staffId who scanned, recorded with the coupon
 	 * @throws BookingException {@code UNKNOWN_RUN}, or {@code DATE_NOT_ALLOWED} for a date other
-	 *                          than today or yesterday
+	 *                          than the scan's day or the day before it, or an offline scan older
+	 *                          than {@link #OFFLINE_MAX_AGE} or dated in the future
 	 */
-	public ScanResult scan(String code, String runId, LocalDate date, int staffId) {
+	public ScanResult scan(String code, String runId, LocalDate date, int staffId, Origin origin) {
 		Run run = timetable.run(runId)
 			.orElseThrow(() -> new BookingException(HttpStatus.UNPROCESSABLE_CONTENT, "UNKNOWN_RUN", "No such run"));
-		if (!scannable(run, date)) {
+		Instant now = clock.instant();
+		Instant scannedAt = origin.offline() ? origin.scannedAt() : now;
+		// A phone clock a little ahead never dates a use in the future
+		LocalDateTime usedAt = LocalDateTime.ofInstant(scannedAt.isAfter(now) ? now : scannedAt, ZoneOffset.UTC);
+		if (scannedAt.isAfter(now.plus(CLOCK_SKEW)) || scannedAt.isBefore(now.minus(OFFLINE_MAX_AGE))
+				|| !scannable(run, date, LocalDate.ofInstant(scannedAt, SkopjeTime.ZONE))) {
+			if (origin.offline()) {
+				// The passenger has likely ridden on it: the office hears of it all the same
+				repository.recordOffline(origin.scanId(), staffId, runId, date, usedAt,
+						LocalDateTime.ofInstant(now, ZoneOffset.UTC), "DATE_NOT_ALLOWED",
+						find(code).map(ScanRepository.Ticket::ticketNo).orElse(null));
+			}
 			throw new BookingException(HttpStatus.UNPROCESSABLE_CONTENT, "DATE_NOT_ALLOWED",
-					"Tickets are checked for today's runs, and yesterday's overnight runs");
+					"Tickets are checked for the scan's day, and the day before's overnight runs");
 		}
+
 		Optional<ScanRepository.Ticket> found = find(code);
-		if (found.isEmpty()) {
-			log.info("Scan on {} {}: INVALID", runId, date);
-			return ScanResult.invalid();
+		ScanResult result = found.map(ticket -> check(ticket, run, date, staffId, origin, usedAt))
+			.orElseGet(ScanResult::invalid);
+		log.info("{}can of {} on {} {}: {}", origin.offline() ? "Offline s" : "S",
+				found.map(ScanRepository.Ticket::ticketNo).orElse("an unknown code"), runId, date, result.result());
+		if (origin.offline()) {
+			repository.recordOffline(origin.scanId(), staffId, runId, date, usedAt,
+					LocalDateTime.ofInstant(now, ZoneOffset.UTC), result.result().name(),
+					found.map(ScanRepository.Ticket::ticketNo).orElse(null));
 		}
-		ScanRepository.Ticket ticket = found.get();
-		ScanResult result = check(ticket, run, date, staffId);
-		log.info("Scan of {} on {} {}: {}", ticket.ticketNo(), runId, date, result.result());
 		return result;
 	}
 
@@ -127,7 +177,8 @@ public class ScanService {
 		return repository.byTicketNo(typed.startsWith("GL") && typed.length() == 10 ? typed : "GL" + typed);
 	}
 
-	private ScanResult check(ScanRepository.Ticket ticket, Run run, LocalDate date, int staffId) {
+	private ScanResult check(ScanRepository.Ticket ticket, Run run, LocalDate date, int staffId, Origin origin,
+			LocalDateTime usedAt) {
 		if (ticket.voided()) {
 			return result(ticket, Outcome.VOID, null);
 		}
@@ -139,7 +190,7 @@ public class ScanService {
 			if (!date.equals(outbound.travelDate())) {
 				return result(ticket, Outcome.WRONG_DATE, outbound);
 			}
-			return use(ticket, outbound, run, date, staffId);
+			return use(ticket, outbound, run, date, staffId, origin, usedAt);
 		}
 		if (toOhrid(run)) {
 			Optional<ScanRepository.Coupon> back = repository.coupon(ticket.id(), "return");
@@ -156,22 +207,28 @@ public class ScanService {
 			if (date.isAfter(coupon.validUntil())) {
 				return result(ticket, Outcome.EXPIRED, coupon);
 			}
-			return use(ticket, coupon, run, date, staffId);
+			return use(ticket, coupon, run, date, staffId, origin, usedAt);
 		}
 		return result(ticket, Outcome.WRONG_RUN, null);
 	}
 
 	private ScanResult use(ScanRepository.Ticket ticket, ScanRepository.Coupon coupon, Run run, LocalDate date,
-			int staffId) {
+			int staffId, Origin origin, LocalDateTime usedAt) {
 		if (coupon.used()) {
-			return result(ticket, Outcome.ALREADY_USED, coupon);
+			return replayOf(coupon, origin) ? result(ticket, Outcome.VALID, coupon)
+					: result(ticket, Outcome.ALREADY_USED, coupon);
 		}
-		LocalDateTime now = LocalDateTime.ofInstant(clock.instant(), ZoneOffset.UTC);
-		if (repository.markUsed(coupon.id(), now, run.id(), date, staffId)) {
+		if (repository.markUsed(coupon.id(), usedAt, run.id(), date, staffId, origin.scanId(), origin.offline())) {
 			return result(ticket, Outcome.VALID, coupon);
 		}
-		// Another phone marked it a moment ago
-		return result(ticket, Outcome.ALREADY_USED, repository.coupon(ticket.id(), coupon.leg()).orElseThrow());
+		// Another phone marked it a moment ago, or this same scan arrived twice at once
+		ScanRepository.Coupon now = repository.coupon(ticket.id(), coupon.leg()).orElseThrow();
+		return result(ticket, replayOf(now, origin) ? Outcome.VALID : Outcome.ALREADY_USED, now);
+	}
+
+	/** The coupon was used by this very scan, sent again because its answer never reached the phone */
+	private static boolean replayOf(ScanRepository.Coupon coupon, Origin origin) {
+		return origin.scanId() != null && origin.scanId().equals(coupon.usedScanId());
 	}
 
 	private ScanResult result(ScanRepository.Ticket ticket, Outcome outcome, ScanRepository.Coupon coupon) {

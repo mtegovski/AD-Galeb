@@ -34,9 +34,10 @@ class ScanRepository {
 	 * @param runId      the outbound coupon's run (null for a return)
 	 * @param travelDate the outbound coupon's date (null for a return)
 	 * @param usedAt     UTC; null while unused
+	 * @param usedScanId the phone's id for the scan that used it; null for scans that had none
 	 */
 	record Coupon(long id, String leg, String runId, LocalDate travelDate, LocalDate validFrom, LocalDate validUntil,
-			LocalDateTime usedAt, String usedRunId, LocalDate usedTravelDate) {
+			LocalDateTime usedAt, String usedRunId, LocalDate usedTravelDate, String usedScanId) {
 
 		boolean used() {
 			return usedAt != null;
@@ -54,7 +55,8 @@ class ScanRepository {
 
 	Optional<Coupon> coupon(long ticketId, String leg) {
 		return jdbc.sql("""
-				SELECT id, leg, run_id, travel_date, valid_from, valid_until, used_at, used_run_id, used_travel_date
+				SELECT id, leg, run_id, travel_date, valid_from, valid_until, used_at, used_run_id, used_travel_date,
+				       used_scan_id
 				  FROM ticket_coupons WHERE ticket_id = ? AND leg = ?""")
 			.params(ticketId, leg)
 			.query(ScanRepository::coupon)
@@ -67,13 +69,26 @@ class ScanRepository {
 	 *
 	 * @return whether this call marked it
 	 */
-	boolean markUsed(long couponId, LocalDateTime nowUtc, String runId, LocalDate travelDate, int staffId) {
+	boolean markUsed(long couponId, LocalDateTime usedAtUtc, String runId, LocalDate travelDate, int staffId,
+			String scanId, boolean offline) {
 		return jdbc.sql("""
 				UPDATE ticket_coupons
-				   SET used_at = ?, used_run_id = ?, used_travel_date = ?, used_by_staff_id = ?
+				   SET used_at = ?, used_run_id = ?, used_travel_date = ?, used_by_staff_id = ?,
+				       used_scan_id = ?, used_offline = ?
 				 WHERE id = ? AND used_at IS NULL""")
-			.params(nowUtc, runId, travelDate, staffId, couponId)
+			.params(usedAtUtc, runId, travelDate, staffId, scanId, offline, couponId)
 			.update() == 1;
+	}
+
+	/** Records a scan made offline and sent later; the first record of a scan id stays */
+	void recordOffline(String scanId, int staffId, String runId, LocalDate travelDate, LocalDateTime scannedAtUtc,
+			LocalDateTime receivedAtUtc, String result, String ticketNo) {
+		jdbc.sql("""
+				INSERT IGNORE INTO offline_scans
+				  (scan_id, staff_user_id, run_id, travel_date, scanned_at, received_at, result, ticket_no)
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?)""")
+			.params(scanId, staffId, runId, travelDate, scannedAtUtc, receivedAtUtc, result, ticketNo)
+			.update();
 	}
 
 
@@ -87,7 +102,8 @@ class ScanRepository {
 		return new Coupon(rs.getLong("id"), rs.getString("leg"), rs.getString("run_id"),
 				rs.getObject("travel_date", LocalDate.class), rs.getObject("valid_from", LocalDate.class),
 				rs.getObject("valid_until", LocalDate.class), rs.getObject("used_at", LocalDateTime.class),
-				rs.getString("used_run_id"), rs.getObject("used_travel_date", LocalDate.class));
+				rs.getString("used_run_id"), rs.getObject("used_travel_date", LocalDate.class),
+				rs.getString("used_scan_id"));
 	}
 
 }

@@ -142,6 +142,21 @@ public class DailyReport {
 		report.append("\nOrders waiting for review: ").append(review.size()).append('\n');
 		review.forEach(line -> report.append("  ").append(line).append('\n'));
 
+		List<String> refusedOffline = jdbc.sql("""
+				SELECT CONCAT(COALESCE(s.ticket_no, 'unknown code'), ' on ', s.run_id, ' ', s.travel_date, ': ', s.result,
+				              ' (', u.username, ')')
+				  FROM offline_scans s JOIN staff_users u ON u.id = s.staff_user_id
+				 WHERE s.result <> 'VALID' AND s.received_at >= ? AND s.received_at < ?
+				 ORDER BY s.scanned_at""")
+			.params(from, to)
+			.query(String.class)
+			.list();
+		if (!refusedOffline.isEmpty()) {
+			report.append("\nScanned without a connection, refused when it reached the server: ")
+				.append(refusedOffline.size()).append(" (the passenger may have ridden)\n");
+			refusedOffline.forEach(line -> report.append("  ").append(line).append('\n'));
+		}
+
 		int failedEmails = jdbc.sql("SELECT COUNT(*) FROM email_log WHERE status = 'FAILED' AND updated_at >= ?")
 			.param(from)
 			.query(Integer.class)

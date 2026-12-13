@@ -168,6 +168,14 @@ dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .recent .what { font-weight: 700; }
 .recent .what.ok { color: var(--valid); }
 .recent .what.no { color: var(--invalid); }
+.recent .what.wait { color: var(--caution); }
+.queue {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
+  margin: 0 0 1rem; padding: 0.75rem 1rem; border-radius: var(--radius); border-left: 4px solid var(--caution);
+  background: var(--caution-tint); color: var(--caution); font-weight: 600;
+}
+.queue[hidden] { display: none; }
+.queue-text { margin: 0; }
 .recent time { color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .verdict {
@@ -179,6 +187,11 @@ dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .verdict[hidden] { display: none; }
 .verdict.valid { background: var(--valid); }
 .verdict.offline { background: var(--ink); }
+/* Without a connection: a genuine ticket whose run, date and use couldn't be checked. Not green. */
+.verdict.unchecked { background: var(--focus); color: var(--ink); }
+.verdict.unchecked .verdict-next { background: var(--ink); color: #fff; border-color: var(--ink); }
+.verdict.unchecked .verdict-next:hover { background: #1d3a63; border-color: #1d3a63; color: #fff; }
+.verdict.unchecked :focus-visible { outline-color: var(--ink); }
 .verdict-body { overflow-y: auto; }
 .verdict-word { font-size: clamp(3rem, 16vw, 6rem); font-weight: 800; line-height: 1; margin: 0 0 1rem; letter-spacing: -0.01em; }
 .verdict-reason { font-size: 1.35rem; font-weight: 600; margin: 0 0 1.25rem; }

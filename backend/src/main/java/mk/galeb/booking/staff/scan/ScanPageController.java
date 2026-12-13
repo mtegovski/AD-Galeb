@@ -6,6 +6,7 @@ import java.time.LocalTime;
 import java.util.List;
 
 import mk.galeb.booking.common.SkopjeTime;
+import mk.galeb.booking.ticket.TicketTokenSigner;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,10 +20,13 @@ class ScanPageController {
 
 	private final StaffRuns runs;
 
+	private final TicketTokenSigner signer;
+
 	private final Clock clock;
 
-	ScanPageController(StaffRuns runs, Clock clock) {
+	ScanPageController(StaffRuns runs, TicketTokenSigner signer, Clock clock) {
 		this.runs = runs;
+		this.signer = signer;
 		this.clock = clock;
 	}
 
@@ -42,6 +46,7 @@ class ScanPageController {
 		model.addAttribute("yesterday", today.minusDays(1));
 		model.addAttribute("yesterdayRuns", runs.overnightFrom(today.minusDays(1)));
 		model.addAttribute("suggested", suggested);
+		model.addAttribute("ticketKeys", String.join(" ", signer.publicKeysSpki()));
 		return "staff/scan";
 	}
 

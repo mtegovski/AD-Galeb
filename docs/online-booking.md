@@ -329,7 +329,7 @@ backend/
     application.yml
     application-dev.yml
     db/migration/V1__init.sql, V2__…, V3__ticket_delivery.sql, V4__staff_credentials_version.sql,
-    V5__departure_cancellation.sql
+    V5__departure_cancellation.sql, V6__offline_scans.sql
     timetable.json
     fonts/OpenSans-Regular.ttf, OpenSans-Bold.ttf, OFL.txt (the fonts' licence)
     messages.properties (English, also the fallback), messages_mk.properties, messages_sr.properties
@@ -785,7 +785,7 @@ resend before the tickets exist), `429 RESEND_LIMIT`.
 | `GET /staff` | DRIVER, ADMIN | Home: what this role can do |
 | `GET /staff/scan` | DRIVER, ADMIN | Scanner page (Thymeleaf plus `scan.js`) |
 | `GET /staff/runs?date=` | DRIVER, ADMIN | Departures for a run picker, JSON (including the return runs to Ohrid) |
-| `POST /staff/scan` `{ token, run, date }` | DRIVER, ADMIN | Check a ticket and mark the coupon used (JSON; `token` is the QR content or a typed ticket number) |
+| `POST /staff/scan` `{ token, run, date, scanId?, scannedAt? }` | DRIVER, ADMIN | Check a ticket and mark the coupon used (JSON; `token` is the QR content or a typed ticket number; `scanId` a UUID per scan, `scannedAt` only for a scan queued offline) |
 | `GET /staff/manifest?run=&date=` | DRIVER, ADMIN | Passenger list (printable HTML; `?format=json`) |
 | `GET /staff/orders?date=&status=&run=&paidFrom=&paidTo=&q=` | ADMIN | Search orders; `&format=csv` exports them for the bank statement |
 | `GET /staff/orders/{publicId}` | ADMIN | One order: passengers, tickets, scans, emails, bank messages, actions |
@@ -864,9 +864,27 @@ G1.<base64url(ticket id, 16 random bytes)>.<base64url(Ed25519 signature of "G1."
   uses the phone's `BarcodeDetector` where there is one and its own decoder elsewhere (iPhones).
 - Voiding one ticket doesn't free its seat (seats are counted per passenger of a paid order);
   refunding the whole order does.
-- **Offline (version 1.1):** if there's no network, the page checks the signature with the
-  embedded public key and shows "signature OK, not recorded". It queues the scan and sends it
-  when the connection comes back.
+- **Every scan has an id** (`scanId`, a UUID made by the phone), stored on the coupon it uses
+  (`used_scan_id`). The same scan sent again, because its answer was lost on a weak signal, gets
+  `VALID` again instead of `ALREADY_USED`; another scan of the ticket is a second use.
+- **Offline** (`offline.js`): a request that fails, takes over 6 seconds, or gets `502`/`503`/`504`
+  counts as no connection. Then:
+  - A QR code's signature is checked on the phone (WebCrypto Ed25519, the page's public keys,
+    the same canonical-spelling rule as the server). Forged: the usual red "not our ticket".
+    Genuine: an **amber** screen, never green, saying the ticket is genuine but its departure,
+    date and use (or a refund) weren't checked. Whether to board on it is the company's rule.
+  - The genuine scan is queued in the phone's `localStorage` (per signed-in user) and sent, oldest
+    first, when the page loads, when the phone comes back online, every 30 seconds, and after each
+    live scan. A banner shows how many wait; the recent list shows each one's result once sent.
+    Sent scans are removed (a token opens the ticket's page). Scanning a waiting ticket again for
+    the same departure sends that scan, not a second one that would later look like a second use.
+  - A typed ticket number can't be checked offline (it has no signature): the page says so and
+    queues nothing. Neither does a phone whose browser can't check Ed25519 signatures.
+  - The server judges a queued scan as of `scannedAt`: its day (or the day before, for overnight
+    runs), no more than 36 hours old and not in the future (5 minutes' clock skew allowed); the
+    coupon's `used_at` is the scan's time. Every queued scan is recorded in `offline_scans` with
+    its result; the morning report lists those refused, since the passenger may have ridden.
+  - The page doesn't reload itself for a new day while it has no connection.
 
 ### Passenger list (manifest)
 
@@ -1512,6 +1530,9 @@ accessibility findings left open.
 - [x] Admin: orders search (and CSV), resend, refund and void, quota and closed departures;
       also issuing or closing orders in review
 - [x] `DailyReport` (06:00) and alerts (ticket emails failing more than 3 times in a row)
+- [x] Offline scanning (2026-12-13): signature checked on the phone, scans queued and recorded
+      later; the same scan sent twice uses a ticket once. Checked against server-made tokens in
+      Node; not yet on the drivers' phones
 - [x] Cancelled departures (2026-12-13): cancel, email the passengers (mk/en/sr), settle each
       order at the ticket office as a refund or a rebooking (`REBOOKED`); late payments go to
       review
@@ -1556,7 +1577,6 @@ built against `FakeGateway` before the bank's guide arrives.
 
 ### Later
 
-- Offline scanning queue in the scanner
 - Choosing the return date (with a seat) for returns on international lines
 - Customer self-service cancellation within the refund policy
 - Apple Wallet / Google Wallet passes

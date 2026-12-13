@@ -1,5 +1,13 @@
 package mk.galeb.booking.staff.scan;
 
+import static org.hamcrest.Matchers.containsString;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static mk.galeb.booking.StaffTestSupport.adult;
 import static mk.galeb.booking.StaffTestSupport.student;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -7,6 +15,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.UUID;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable;
@@ -28,6 +41,8 @@ import mk.galeb.booking.order.OrderService;
 import mk.galeb.booking.payment.FakeGateway;
 import mk.galeb.booking.staff.StaffAccounts;
 import mk.galeb.booking.staff.StaffRole;
+import mk.galeb.booking.staff.StaffUser;
+import mk.galeb.booking.staff.admin.DailyReport;
 import mk.galeb.booking.staff.scan.ScanResult.Outcome;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
@@ -36,6 +51,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -310,6 +326,151 @@ class ScanServiceTests {
 			String token = token(skopjeToday());
 			assertThat(scans.scan(token, "R2-0800", today, driver).result()).isEqualTo(Outcome.VALID);
 			assertThat(scans.scan(token, "R1-0530", today, driver).result()).isEqualTo(Outcome.VALID);
+		}
+
+	}
+
+	@Nested
+	class Offline {
+
+		@Autowired
+		DailyReport dailyReport;
+
+		String id() {
+			return UUID.randomUUID().toString();
+		}
+
+		Map<String, Object> outboundCoupon() {
+			return jdbc.sql("SELECT * FROM ticket_coupons WHERE leg = 'outbound'").query().singleRow();
+		}
+
+		@Test
+		void theSameScanSentTwiceUsesTheTicketOnce() throws Exception {
+			String token = token(skopjeToday());
+			String scanId = id();
+
+			ScanService.Origin live = new ScanService.Origin(scanId, null);
+			assertThat(scans.scan(token, "R1-0530", today, driver, live).result()).isEqualTo(Outcome.VALID);
+			// Its answer was lost on a weak signal, so the phone sends it again
+			assertThat(scans.scan(token, "R1-0530", today, driver, live).result()).isEqualTo(Outcome.VALID);
+			// Another scan of the same ticket is a second use
+			assertThat(scans.scan(token, "R1-0530", today, driver, new ScanService.Origin(id(), null)).result())
+				.isEqualTo(Outcome.ALREADY_USED);
+			assertThat(scans.scan(token, "R1-0530", today, driver).result()).isEqualTo(Outcome.ALREADY_USED);
+			assertThat(outboundCoupon()).containsEntry("used_scan_id", scanId).containsEntry("used_offline", false);
+		}
+
+		@Test
+		void aQueuedScanIsJudgedAsOfWhenItWasMade() throws Exception {
+			LocalDate yesterday = today.minusDays(1);
+			String token = token(support.issued("R1-0530", "SKP", bookable, yesterday,
+					adult("Ана Петровска", FareType.RETURN)));
+			Instant lateLastNight = today.atStartOfDay(SkopjeTime.ZONE).minusMinutes(10).toInstant();
+			// Live, yesterday's morning bus can't be scanned any more
+			assertThatThrownBy(() -> scans.scan(token, "R1-0530", yesterday, driver))
+				.hasFieldOrPropertyWithValue("code", "DATE_NOT_ALLOWED");
+
+			String scanId = id();
+			ScanResult result = scans.scan(token, "R1-0530", yesterday, driver,
+					new ScanService.Origin(scanId, lateLastNight));
+
+			assertThat(result.result()).isEqualTo(Outcome.VALID);
+			assertThat(outboundCoupon()).containsEntry("used_at", LocalDateTime.ofInstant(lateLastNight, ZoneOffset.UTC))
+				.containsEntry("used_offline", true);
+			assertThat(jdbc.sql("SELECT result FROM offline_scans WHERE scan_id = ?").param(scanId)
+				.query(String.class).single()).isEqualTo("VALID");
+		}
+
+		@Test
+		void aQueuedScanFromTheFutureOrTooLongAgoIsRefused() throws Exception {
+			String token = token(skopjeToday());
+			Instant now = clock.instant();
+			assertThatThrownBy(() -> scans.scan(token, "R1-0530", today, driver,
+					new ScanService.Origin(id(), now.plus(Duration.ofHours(1)))))
+				.hasFieldOrPropertyWithValue("code", "DATE_NOT_ALLOWED");
+			assertThatThrownBy(() -> scans.scan(token, "R1-0530", today, driver,
+					new ScanService.Origin(id(), now.minus(Duration.ofHours(40)))))
+				.hasFieldOrPropertyWithValue("code", "DATE_NOT_ALLOWED");
+			// A phone clock a minute ahead is fine, and the use is dated now, not in the future
+			assertThat(scans.scan(token, "R1-0530", today, driver,
+					new ScanService.Origin(id(), now.plus(Duration.ofMinutes(1)))).result()).isEqualTo(Outcome.VALID);
+			// (DATETIME keeps whole seconds, rounded: allow for that, not for the minute)
+			assertThat((LocalDateTime) outboundCoupon().get("used_at"))
+				.isBefore(LocalDateTime.ofInstant(clock.instant().plusSeconds(2), ZoneOffset.UTC));
+		}
+
+		@Test
+		void aQueuedScanSentAgainOrRescannedIsOneUse() throws Exception {
+			String token = token(skopjeToday());
+			String scanId = id();
+			ScanService.Origin queued = new ScanService.Origin(scanId, clock.instant().minus(Duration.ofMinutes(5)));
+
+			// The driver scans again once the signal is back (the page sends the queued scan), and
+			// the background sender sends it too
+			assertThat(scans.scan(token, "R1-0530", today, driver, queued).result()).isEqualTo(Outcome.VALID);
+			assertThat(scans.scan(token, "R1-0530", today, driver, queued).result()).isEqualTo(Outcome.VALID);
+
+			assertThat(jdbc.sql("SELECT result FROM offline_scans").query(String.class).list()).containsExactly("VALID");
+			assertThat(dailyReport.send(today.plusDays(1))).doesNotContain("refused when it reached the server");
+		}
+
+		@Test
+		void aQueuedScanTooOldToRecordStillReachesTheOffice() throws Exception {
+			CreatedOrder order = skopjeToday();
+			String scanId = id();
+			assertThatThrownBy(() -> scans.scan(token(order), "R1-0530", today, driver,
+					new ScanService.Origin(scanId, clock.instant().minus(Duration.ofHours(40)))))
+				.hasFieldOrPropertyWithValue("code", "DATE_NOT_ALLOWED");
+
+			assertThat(outboundCoupon()).containsEntry("used_at", null);
+			assertThat(jdbc.sql("SELECT result FROM offline_scans WHERE scan_id = ?").param(scanId)
+				.query(String.class).single()).isEqualTo("DATE_NOT_ALLOWED");
+			assertThat(dailyReport.send(today.plusDays(1)))
+				.contains(support.ticketNumbers(order).getFirst() + " on R1-0530 " + today + ": DATE_NOT_ALLOWED (driver)");
+		}
+
+		@Test
+		void aQueuedScanRefusedLaterIsRecordedForTheOffice() throws Exception {
+			CreatedOrder order = skopjeToday();
+			String token = token(order);
+			assertThat(scans.scan(token, "R1-0530", today, driver).result()).isEqualTo(Outcome.VALID);
+			Map<String, Object> used = outboundCoupon();
+
+			ScanResult late = scans.scan(token, "R1-0530", today, driver,
+					new ScanService.Origin(id(), clock.instant().minus(Duration.ofMinutes(20))));
+
+			assertThat(late.result()).isEqualTo(Outcome.ALREADY_USED);
+			assertThat(outboundCoupon()).as("the first use stays").isEqualTo(used);
+			assertThat(dailyReport.send(today.plusDays(1)))
+				.contains("Scanned without a connection, refused when it reached the server: 1",
+						support.ticketNumbers(order).getFirst() + " on R1-0530 " + today + ": ALREADY_USED (driver)");
+		}
+
+		@Test
+		void theScannerTakesQueuedScansAndKnowsTheKeys() throws Exception {
+			String token = token(skopjeToday());
+			StaffUser user = (StaffUser) accounts.loadUserByUsername("driver");
+			String scanId = id();
+			String body = """
+					{"token":"%s","run":"R1-0530","date":"%s","scanId":"%s","scannedAt":"%s"}"""
+				.formatted(token, today, scanId, clock.instant().minus(Duration.ofMinutes(3)));
+			mvc.perform(post("/staff/scan").contentType(MediaType.APPLICATION_JSON).content(body)
+				.with(user(user)).with(csrf()))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.result").value("VALID"));
+			mvc.perform(post("/staff/scan").contentType(MediaType.APPLICATION_JSON)
+				.content(body.replace(",\"scanId\":\"" + scanId + "\"", "")).with(user(user)).with(csrf()))
+				.andExpect(status().isUnprocessableContent());
+			mvc.perform(post("/staff/scan").contentType(MediaType.APPLICATION_JSON)
+				.content(body.replace(scanId, "not-a-uuid")).with(user(user)).with(csrf()))
+				.andExpect(status().is4xxClientError());
+			mvc.perform(post("/staff/scan").contentType(MediaType.APPLICATION_JSON).content(body).with(user(user)))
+				.andExpect(status().isForbidden());
+
+			mvc.perform(get("/staff/scan").with(user(user)))
+				.andExpect(content().string(containsString(
+						"data-ticket-keys=\"MCowBQYDK2VwAyEAhpkj6frru+yOY63V2urEwtWyii7Byt59iPcLw1rs4I0=\"")))
+				.andExpect(content().string(containsString("data-user=\"driver\"")));
 		}
 
 	}

@@ -4,8 +4,17 @@
 <body class="scanner-page">
 <header th:replace="~{staff/fragments :: bar('scan')}"></header>
 <main class="scanner" id="main" th:data-today="${today}"
-      th:data-scan-url="@{/staff/scan}" th:data-csrf-header="${_csrf.headerName}" th:data-csrf-token="${_csrf.token}">
+      th:data-scan-url="@{/staff/scan}" th:data-csrf-header="${_csrf.headerName}" th:data-csrf-token="${_csrf.token}"
+      th:data-ticket-keys="${ticketKeys}" th:data-user="${#authentication.name}">
   <h1 class="visually-hidden">Скенер на билети</h1>
+
+  <p class="queue" id="stale" role="status" hidden>Поаѓањата се од претходен ден. Кога ќе има интернет, отворете го скенерот повторно.</p>
+
+  <!-- Scans made without a connection, waiting to be recorded (scan.js) -->
+  <div class="queue" id="queue" hidden>
+    <p class="queue-text" id="queue-text" role="status"></p>
+    <button type="button" class="secondary" id="queue-send">Испрати сега</button>
+  </div>
 
   <div class="field">
     <label for="run">Поаѓање</label>
