@@ -1,0 +1,44 @@
+# The booking API: /etc/systemd/system/galeb-booking.service (docs/online-booking.md §15).
+# After copying: systemctl daemon-reload && systemctl enable --now galeb-booking
+# Logs: journalctl -u galeb-booking
+
+[Unit]
+Description=Galeb booking API
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+User=galeb
+Group=galeb
+WorkingDirectory=/opt/galeb-booking
+EnvironmentFile=/etc/galeb-booking/env
+ExecStart=/usr/bin/java -Xms256m -Xmx768m -XX:+ExitOnOutOfMemoryError -jar /opt/galeb-booking/booking.jar
+# The JVM's exit code after SIGTERM: a normal stop, not a failure
+SuccessExitStatus=143
+TimeoutStopSec=45
+Restart=on-failure
+RestartSec=5
+
+# The app needs nothing but its JAR, a private /tmp and the network: everything else read-only or hidden
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

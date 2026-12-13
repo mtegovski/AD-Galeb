@@ -187,6 +187,8 @@
 	</dependencies>
 
 	<build>
+		<!-- target/booking.jar, the name the release steps and the systemd unit use -->
+		<finalName>booking</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>

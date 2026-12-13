@@ -1,0 +1,4 @@
+# Files that run or are read on the Linux server keep Unix line endings in every checkout:
+# a carriage return breaks a script's first line and ends up inside systemd environment values.
+deploy/** text eol=lf
+*.sh text eol=lf

@@ -289,6 +289,16 @@ class StaffSecurityTests {
 			.andExpect(header().string("X-Frame-Options", "DENY"));
 	}
 
+	/** deploy/Caddyfile adds no headers: behind it (X-Forwarded-Proto https) the app sends HSTS itself */
+	@Test
+	void httpsThroughTheProxyGetsHsts() throws Exception {
+		for (String path : List.of("/staff/login", "/actuator/health")) {
+			mvc.perform(get(path).header("X-Forwarded-Proto", "https"))
+				.andExpect(header().string("Strict-Transport-Security", org.hamcrest.Matchers.startsWith("max-age=31536000")));
+		}
+		mvc.perform(get("/staff/login")).andExpect(header().doesNotExist("Strict-Transport-Security"));
+	}
+
 	@Test
 	void theScannerLibraryIsServed() throws Exception {
 		mvc.perform(get("/staff/assets/vendor/qr-scanner/1.4.2/qr-scanner.min.js")).andExpect(status().isOk());

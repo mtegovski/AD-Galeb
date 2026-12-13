@@ -1,0 +1,16 @@
+# /etc/caddy/Caddyfile on the VPS (docs/online-booking.md §15). Caddy gets and renews the
+# certificate for api.galeb.mk by itself once the DNS record points here.
+#
+# Every path goes to the app, /staff/** included. Caddy adds no security headers of its own: the
+# app sends HSTS, the staff pages' Content-Security-Policy and a Permissions-Policy that allows
+# the camera; a second copy here (camera=() in particular) would break the scanner only on the
+# live site. No access log either: addresses carry ticket tokens and order ids.
+
+api.galeb.mk {
+	encode zstd gzip
+
+	# Caddy replaces any X-Forwarded-For / -Proto a client sends with what it saw itself
+	reverse_proxy 127.0.0.1:8080
+
+	header -Server
+}

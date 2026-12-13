@@ -339,10 +339,12 @@ backend/
     (qr-scanner WebJar, served at /staff/assets/vendor/)
   src/test/java/mk/galeb/booking/...
 deploy/
-  galeb-booking.service                   systemd unit
+  galeb-booking.service                   systemd unit of the app
   Caddyfile
-  backup-db.sh
+  backup-db.sh                            nightly backup (installed as /usr/local/sbin/galeb-backup)
+  galeb-backup.service, galeb-backup.timer
   env.example                             list of environment variables (no secrets)
+  backup.env.example                      the backup's settings (no secrets)
 ```
 
 ---
@@ -1094,48 +1096,63 @@ and ticket. `.htaccess` doesn't change. Never call the API during prerendering (
    - system user `galeb` without a login shell
    - `/opt/galeb-booking/` for the JAR
    - `/etc/galeb-booking/env` for secrets (owner root, group galeb, mode 640)
-6. **systemd** (`deploy/galeb-booking.service` → `/etc/systemd/system/`):
-   ```ini
-   [Unit]
-   Description=Galeb booking API
-   After=network-online.target mysql.service
-   Wants=network-online.target
-
-   [Service]
-   User=galeb
-   WorkingDirectory=/opt/galeb-booking
-   EnvironmentFile=/etc/galeb-booking/env
-   ExecStart=/usr/bin/java -Xms256m -Xmx768m -XX:+ExitOnOutOfMemoryError -jar /opt/galeb-booking/booking.jar
-   SuccessExitStatus=143
-   Restart=on-failure
-   RestartSec=5
-
-   [Install]
-   WantedBy=multi-user.target
+6. **Copying the deploy files** (from a checkout of the repo; they keep Unix line endings,
+   `.gitattributes`):
    ```
-   Then `systemctl enable --now galeb-booking`.
-7. **Caddy** (`deploy/Caddyfile` → `/etc/caddy/Caddyfile`):
+   sudo install -m 644 deploy/galeb-booking.service deploy/galeb-backup.service      deploy/galeb-backup.timer /etc/systemd/system/
+   sudo install -m 644 deploy/Caddyfile /etc/caddy/Caddyfile
+   sudo install -m 700 deploy/backup-db.sh /usr/local/sbin/galeb-backup
+   sudo install -o root -g galeb -m 640 deploy/env.example /etc/galeb-booking/env   # then fill in
+   sudo systemctl daemon-reload
    ```
-   api.galeb.mk {
-       encode gzip
-       header Strict-Transport-Security "max-age=31536000"
-       reverse_proxy 127.0.0.1:8080
-   }
-   ```
-8. **Backups** (`deploy/backup-db.sh`, nightly via a systemd timer or cron):
-   - `mysqldump --single-transaction` → gzip
-   - copy off the server (for example `restic` to a Hetzner Storage Box or S3-compatible storage)
-   - keep 30 days
-   - **test a restore** before launch
-9. **Monitoring:** an external uptime check (for example UptimeRobot or Better Stack) on
-   `https://api.galeb.mk/actuator/health`, alerting by email.
-10. **Staff accounts:** with the service's environment loaded, run the JAR with
-    `--create-admin=<username>` (or `--create-driver=<username>`). It starts without the web server,
-    asks for the password twice (at least 12 characters; read from standard input when there's no
-    terminal), saves it and exits. The same command resets a forgotten password;
-    `--disable-staff=<username>` stops an account from signing in. Both end the account's open sessions. The password is never an
-    argument, so it stays out of the shell history and the process list.
-11. **cPanel mail:** create the `tickets@galeb.mk` mailbox; confirm SPF and DKIM in **Email
+7. **The app** (`deploy/galeb-booking.service`): runs the JAR as `galeb` with the environment
+   file, restarts on failure, and sees a read-only system and a private `/tmp`. Start it with
+   `systemctl enable --now galeb-booking`; logs with `journalctl -u galeb-booking`.
+8. **Caddy** (`deploy/Caddyfile`): HTTPS for `api.galeb.mk` (certificate automatic), compression,
+   and every path to `127.0.0.1:8080`. It adds no headers of its own: the app sends HSTS (behind
+   Caddy too, tested), the staff pages' CSP and the Permissions-Policy that allows the camera. It
+   keeps no access log, because addresses carry ticket tokens and order ids. After changes:
+   `caddy validate --config /etc/caddy/Caddyfile`, then `systemctl reload caddy`.
+9. **Backups** (`deploy/backup-db.sh`, `galeb-backup.service`, `galeb-backup.timer`; settings in
+   `deploy/backup.env.example`):
+   - nightly at 01:30 UTC: `mysqldump --single-transaction` → gzip, kept on the server 7 days
+   - `restic` copies the dump **and `/etc/galeb-booking`** off the server, encrypted (for example
+     to a Hetzner Storage Box or S3-compatible storage); 30 days kept
+   - a heartbeat monitor alerts when a night's backup doesn't arrive
+   - a read-only MySQL user `galeb_backup`; its password in `/etc/galeb-booking/backup.cnf`
+   - enable: `systemctl enable --now galeb-backup.timer`; one run now: `systemctl start galeb-backup`
+10. **Keys and secrets outside the server.** `/etc/galeb-booking/env` holds the ticket signing key
+    and the bank secret. A restored database with a new signing key would make every ticket already
+    sold scan as invalid, so the key must survive losing the server: it's in the encrypted restic
+    backup, and the company keeps the restic repository password (and, to be safe, the ticket
+    key pair) in its password manager.
+11. **Restore test** (before launch, then twice a year): into a scratch database, never over the
+    live one:
+    ```
+    set -a; . /etc/galeb-booking/restic.env; set +a
+    restic snapshots --tag galeb-booking
+    restic restore latest --tag galeb-booking --target /root/restore
+    sudo mysql -e 'CREATE DATABASE galeb_restore CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'
+    gunzip -c /root/restore/var/backups/galeb-booking/galeb_booking-<newest>.sql.gz | sudo mysql galeb_restore
+    sudo mysql -e 'SELECT COUNT(*) FROM galeb_restore.orders; SELECT COUNT(*) FROM galeb_booking.orders'
+    sudo mysql -e 'DROP DATABASE galeb_restore'; rm -rf /root/restore
+    ```
+    Losing the whole server: a new VPS set up as above, the env file from the backup, the dump
+    restored into `galeb_booking`, then the app started (Flyway sees the schema is current).
+12. **Monitoring:** an external uptime check (for example UptimeRobot or Better Stack) on
+    `https://api.galeb.mk/actuator/health`, alerting by email; and the backup heartbeat above.
+13. **Staff accounts:** run the JAR with `--create-admin=<username>` (or `--create-driver=<username>`)
+    as the service's user, with the service's environment, exactly as systemd reads it (not with
+    `source`, which treats quotes, spaces and `$` differently):
+    ```
+    sudo systemd-run --pty --wait --collect --uid=galeb -p EnvironmentFile=/etc/galeb-booking/env       /usr/bin/java -jar /opt/galeb-booking/booking.jar --create-admin=<username>
+    ```
+    (to confirm on the VPS). It starts without the web server, asks for the password twice (at
+    least 12 characters; read from standard input when there's no terminal), saves it and exits.
+    The same command resets a forgotten password; `--disable-staff=<username>` stops an account
+    from signing in. Both end the account's open sessions. The password is never an argument, so
+    it stays out of the shell history and the process list.
+14. **cPanel mail:** create the `tickets@galeb.mk` mailbox; confirm SPF and DKIM in **Email
     Deliverability**; add DMARC in **Zone Editor**.
 
 ### Releasing
@@ -1149,7 +1166,7 @@ npm run build                 # → dist/ad-galeb/browser, upload to public_html
 **Backend:**
 ```
 cd backend && ./mvnw verify   # tests incl. Testcontainers (needs Docker locally)
-scp target/booking.jar deploy@api.galeb.mk:/tmp/
+scp target/booking.jar deploy@api.galeb.mk:/tmp/    # the pom names it booking.jar
 ssh deploy@api.galeb.mk 'sudo install -o galeb -m 640 /tmp/booking.jar /opt/galeb-booking/booking.jar \
   && sudo systemctl restart galeb-booking'
 ```
@@ -1475,11 +1492,19 @@ with the right results.
 
 ### Phase 7: launch (≈ 3 days alone, plus bank review)
 
+The app can't start in production before the bank's gateway adapter exists (phase 3): `prod`
+refuses the fake gateway, and there is no other yet. The server can be prepared before that.
+
+- [x] Deploy files in the repo (2026-12-13): systemd unit, Caddyfile, nightly backup with a
+      timer, settings examples; checked with `systemd-analyze verify`, `caddy validate` and
+      ShellCheck. The JAR is built as `target/booking.jar`
 - [ ] VPS setup ([§15](#15-vps-setup-and-deployment)): hardening, JDK, MySQL, Caddy, systemd,
-      backups (restore tested), uptime monitor
-- [ ] Caddy passes every path through to the app, `/staff/**` included, and sets no
+      backups (restore tested), uptime monitor and backup heartbeat
+- [x] Caddy passes every path through to the app, `/staff/**` included, and sets no
       `Permissions-Policy`, CSP or framing headers of its own (the app sends them; a
-      `camera=()` there would break the scanner only on the live site)
+      `camera=()` there would break the scanner only on the live site). On the VPS, check with
+      `curl -sI https://api.galeb.mk/staff/login` that each header appears once
+- [ ] The ticket key pair and the restic password in the company's password manager
 - [ ] cPanel: `tickets@galeb.mk`, SPF/DKIM/DMARC
 - [ ] Production environment file with the live bank credentials and a newly generated ticket
       signing key
