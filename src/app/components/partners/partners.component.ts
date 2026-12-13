@@ -37,7 +37,7 @@ export class PartnersComponent {
       .join('');
   }
 
-  /** The address a partner link leads to (e.g. "galeb.obilet.mk"), used as the link text */
+  /** The address a partner link leads to (e.g. "kostal.com"), used as the link text */
   hostname(url: string): string {
     return new URL(url).hostname.replace(/^www\./, '');
   }

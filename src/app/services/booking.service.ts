@@ -19,7 +19,7 @@ export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL', {
   factory: () => environment.apiBaseUrl,
 });
 
-/** Online booking of departures from Ohrid: the site's own checkout instead of Obilet */
+/** Online booking of intercity departures from Ohrid: the site's own checkout */
 @Injectable({ providedIn: 'root' })
 export class BookingService {
   private readonly http = inject(HttpClient);

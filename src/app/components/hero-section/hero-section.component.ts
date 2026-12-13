@@ -1,7 +1,6 @@
 ﻿import {Component, ElementRef, inject, LOCALE_ID, signal, viewChild} from '@angular/core';
-import {Router} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {Locale} from '../../utils/languages.util';
-import {TicketService} from '../../services/ticket.service';
 import {AnalyticsService} from '../../services/analytics.service';
 import {CITIES} from '../../data/trip-selector.data';
 import {translateCity} from '../../utils/trip-selector.util';
@@ -10,13 +9,15 @@ import {CityId} from '../trip-selector/trip-selector.models';
 
 @Component({
   selector: 'app-hero-section',
+  imports: [RouterLink],
   templateUrl: './hero-section.component.html'
 })
 export class HeroSectionComponent {
   private analytics = inject(AnalyticsService);
   private router = inject(Router);
   locale = inject(LOCALE_ID) as Locale;
-  readonly bookingUrl = inject(TicketService).homeUrl(this.locale);
+  /** "Book a ticket": the timetable from Ohrid, where the departures sold online are */
+  readonly bookingSearch = {from: 'OHR'};
 
   readonly cities = CITIES;
 

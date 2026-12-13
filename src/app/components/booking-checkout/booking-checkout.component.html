@@ -17,14 +17,6 @@
           <a routerLink="/trips"
              class="inline-flex min-h-11 items-center rounded-xl bg-[var(--button-color)] px-5 font-semibold text-white hover:bg-[var(--primary-button-hover-bg-color)]"
              i18n="@@bookChooseDeparture">Изберете поаѓање</a>
-          @if (code === 'NETWORK' || code === 'SERVER' || code === 'INTERNAL_ERROR' || code === 'RATE_LIMITED') {
-            <a [href]="obiletUrl()" target="_blank" rel="noopener"
-               class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--light-border-color)] px-5 font-semibold text-[var(--primary-text-color)] hover:bg-[var(--light-background-color)]">
-              <span i18n="@@bookOnObilet">Купете преку Obilet</span>
-              <i class="fas fa-external-link-alt text-sm" aria-hidden="true"></i>
-              <span class="sr-only" i18n="@@opensInNewWindow">(се отвора во нов прозорец)</span>
-            </a>
-          }
         </div>
       </section>
     } @else if (options(); as trip) {
@@ -109,12 +101,6 @@
             } @else if (!trip.salesOpen) {
               <div class="mt-4 rounded-xl bg-[var(--light-background-color)] p-4 text-[var(--dark-text-color)]" role="status">
                 <p>{{ closedReasonMessage(trip.closedReason) }}</p>
-                <a [href]="obiletUrl()" target="_blank" rel="noopener"
-                   class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--primary-text-on-tint-color)] underline underline-offset-4">
-                  <span i18n="@@bookOnObilet">Купете преку Obilet</span>
-                  <i class="fas fa-external-link-alt text-sm" aria-hidden="true"></i>
-                  <span class="sr-only" i18n="@@opensInNewWindow">(се отвора во нов прозорец)</span>
-                </a>
               </div>
             } @else if (trip.seatsLeft < 10) {
               <p class="mt-3 font-semibold text-[var(--dark-text-color)]" i18n="@@bookSeatsLeft">
@@ -294,12 +280,6 @@
             <div #statusMessage tabindex="-1" role="alert"
                  class="mt-4 rounded-xl bg-[var(--error-background-color)] p-4 text-[var(--error-text-color)]">
               <p>{{ errorMessage(error) }}</p>
-              @if (error.error === 'NOT_BOOKABLE' || error.error === 'SALES_CLOSED' || error.error === 'SOLD_OUT') {
-                <a [href]="obiletUrl()" target="_blank" rel="noopener" class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
-                  <span i18n="@@bookOnObilet">Купете преку Obilet</span>
-                  <span class="sr-only" i18n="@@opensInNewWindow">(се отвора во нов прозорец)</span>
-                </a>
-              }
             </div>
           }
 

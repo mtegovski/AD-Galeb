@@ -28,7 +28,6 @@ import { apiErrorOf, BookingService } from '../../services/booking.service';
 import { ApiErrorBody, BookingOptions, FareType, PassengerType } from '../../services/booking.models';
 import { TurnstileService } from '../../services/turnstile.service';
 import { AnalyticsService } from '../../services/analytics.service';
-import { TicketService } from '../../services/ticket.service';
 import { Locale } from '../../utils/languages.util';
 import { translateCity } from '../../utils/trip-selector.util';
 import { BOOKING_RULES, bookableDates, isIsoDate } from '../../utils/booking-eligibility.util';
@@ -86,7 +85,6 @@ export class BookingCheckoutComponent {
   private readonly booking = inject(BookingService);
   private readonly turnstile = inject(TurnstileService);
   private readonly analytics = inject(AnalyticsService);
-  private readonly tickets = inject(TicketService);
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -167,12 +165,6 @@ export class BookingCheckoutComponent {
   readonly total = computed(() => this.lines().reduce((sum, line) => sum + line.price, 0));
 
   readonly salesOpen = computed(() => this.options()?.salesOpen === true);
-
-  /** Obilet's page for this trip, offered when the site can't sell it */
-  readonly obiletUrl = computed(() => {
-    const options = this.options();
-    return this.tickets.departureUrl(this.locale, 'OHR', options?.to ?? this.askedTo, options?.departureTime ?? '00:00');
-  });
 
   private optionsRequest?: Subscription;
 

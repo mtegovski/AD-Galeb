@@ -34,14 +34,7 @@ export interface Partner {
 }
 
 /** Companies Galeb works with to run its service */
-export const PARTNERS: Partner[] = [
-  {
-    name: 'Obilet',
-    logo: { src: 'assets/partners/obilet.png', width: 192, height: 128, fillsSpace: true },
-    url: 'https://galeb.obilet.mk/',
-    description: $localize`:@@partnerObiletDescription:Официјален партнер за онлајн продажба на билети.`,
-  },
-];
+export const PARTNERS: Partner[] = [];
 
 /** Companies and organizations that travel with Galeb, in the order the company listed them */
 export const CLIENTS: Partner[] = [

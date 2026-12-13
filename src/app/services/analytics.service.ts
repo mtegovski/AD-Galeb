@@ -4,7 +4,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
 /** Where on the site a booking link was used */
-export type BookingSource = 'header' | 'mobile_menu' | 'hero' | 'timetable' | 'timetable_online' | 'checkout_fallback';
+export type BookingSource = 'header' | 'mobile_menu' | 'hero' | 'timetable_online';
 
 /**
  * The address without the ticket token (?t=) and the order id (?order=), which are keys to a
@@ -65,7 +65,7 @@ export class AnalyticsService {
     });
   }
 
-  /** A visitor followed a booking link: to Obilet, or to the site's own checkout (timetable_online) */
+  /** A visitor followed a booking link: to the timetable (header, hero) or to the checkout (timetable_online) */
   trackBooking(source: BookingSource, trip?: { from: string; to: string; departure: string }): void {
     this.gtag('event', 'book_ticket_click', {
       source,

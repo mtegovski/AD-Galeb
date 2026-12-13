@@ -15,7 +15,7 @@ export const BOOKING_RULES = {
 
 /**
  * Whether the trip is sold by the site's own checkout: intercity departures whose route starts
- * in Ohrid, boarding at that first stop. Everything else keeps the Obilet link.
+ * in Ohrid, boarding at that first stop. Everything else is sold at the counter or on the bus.
  */
 export function canBookOnline(trip: TripOption, routes: Route[], mode: 'intercity' | 'local'): boolean {
   if (mode !== 'intercity' || trip.segmentStopIndices.fromIndex !== 0) return false;

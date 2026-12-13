@@ -12,7 +12,7 @@ describe('canBookOnline', () => {
     expect(fromOhrid.every(trip => canBookOnline(trip, ROUTES, 'intercity'))).toBe(true);
   });
 
-  it('leaves trips that start elsewhere, or board after the first stop, to Obilet', () => {
+  it('does not sell trips that start elsewhere, or board after the first stop', () => {
     expect(trips('BEG', 'OHR').some(trip => canBookOnline(trip, ROUTES, 'intercity'))).toBe(false);
     expect(trips('KIC', 'SKP').some(trip => canBookOnline(trip, ROUTES, 'intercity'))).toBe(false);
   });

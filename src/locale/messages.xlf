@@ -9,46 +9,165 @@
           <context context-type="linenumber">7,8</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="pageTitleNotFound" datatype="html">
+        <source>Страницата не постои | АД Галеб</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="pageTitleHome" datatype="html">
         <source>АД Галеб - Охрид</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
-          <context context-type="linenumber">5</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageDescriptionHome" datatype="html">
+        <source>АД Галеб од Охрид: автобуски линии низ Македонија и до Србија од 1947 година. Возен ред, цени и онлајн резервација на билети.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pageTitleTrips" datatype="html">
         <source>Релации и цени | АД Галеб</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageDescriptionTrips" datatype="html">
+        <source>Возен ред и цени на автобуските линии на АД Галеб: Охрид, Скопје, Битола, Кичево, Белград, Ниш и други градови. Пребарајте поаѓања и резервирајте билет.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pageTitleLocalTrips" datatype="html">
         <source>Локални релации | АД Галеб</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageDescriptionLocalTrips" datatype="html">
+        <source>Локални автобуски линии околу Охрид: Пештани, Лагадин, Елешец, Велгошти, Косел и други места. Возен ред и цени на билети.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pageTitleAbout" datatype="html">
         <source>За нас | АД Галеб</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageDescriptionAbout" datatype="html">
+        <source>Историјата на АД Галеб, автобуски превозник од Охрид од 1947 година, и песната „Галеб Охридски“.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageTitlePartners" datatype="html">
+        <source>Партнери | АД Галеб</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pageTitleContact" datatype="html">
         <source>Контакт | АД Галеб</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageDescriptionContact" datatype="html">
+        <source>Контакт со АД Галеб во Охрид: Питу Гули 4, телефони +389 46 260 339 и +389 71 231 240, е-пошта info@galeb.mk и работно време.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">69</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pageTitleFaq" datatype="html">
         <source>Најчесто поставувани прашања | АД Галеб</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageDescriptionFaq" datatype="html">
+        <source>Одговори на најчестите прашања за патување со АД Галеб: купување билети онлајн, багаж, студентски билети, попусти за деца и постојки.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageTitleTerms" datatype="html">
+        <source>Услови за продажба | АД Галеб</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageDescriptionTerms" datatype="html">
+        <source>Услови за купување автобуски билети онлајн на galeb.mk: плаќање, билет со QR-код, студентски и детски билети.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageTitleRefunds" datatype="html">
+        <source>Враќање на пари | АД Галеб</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageDescriptionRefunds" datatype="html">
+        <source>Како се враќаат парите за автобуски билети купени онлајн на galeb.mk.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageTitlePrivacy" datatype="html">
+        <source>Приватност | АД Галеб</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageDescriptionPrivacy" datatype="html">
+        <source>Кои лични податоци ги собира АД Галеб при купување билети онлајн и што прави со нив.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageTitleBook" datatype="html">
+        <source>Купете билет | АД Галеб</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">124</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageTitleBookResult" datatype="html">
+        <source>Плаќање | АД Галеб</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageTitleTicket" datatype="html">
+        <source>Билет | АД Галеб</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fromWhichYear" datatype="html">
@@ -59,7 +178,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">80,82</context>
+          <context context-type="linenumber">75,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="trustedPartnerHeadlineLine1" datatype="html">
@@ -98,7 +217,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">60,61</context>
+          <context context-type="linenumber">55,56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="yearsOfHistoryLine2" datatype="html">
@@ -109,7 +228,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">61,63</context>
+          <context context-type="linenumber">56,58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="routesDailyLine1" datatype="html">
@@ -120,7 +239,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">67,68</context>
+          <context context-type="linenumber">62,63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="routesDailyLine2" datatype="html">
@@ -131,7 +250,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">68,70</context>
+          <context context-type="linenumber">63,65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="citiesServedLine1" datatype="html">
@@ -142,7 +261,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">74,75</context>
+          <context context-type="linenumber">69,70</context>
         </context-group>
       </trans-unit>
       <trans-unit id="citiesServedLine2" datatype="html">
@@ -153,7 +272,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">75,77</context>
+          <context context-type="linenumber">70,72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="learnMoreAboutUs" datatype="html">
@@ -195,194 +314,1168 @@
         <source>Приказната зад</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">10,11</context>
+          <context context-type="linenumber">5,6</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutPageTitleLine2" datatype="html">
         <source> АД Галеб</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">11,14</context>
+          <context context-type="linenumber">6,9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutPageIntro" datatype="html">
         <source> Повеќе од 75 години обезбедуваме сигурен, редовен и удобен превоз за патниците од Охрид и цела Македонија. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">15,17</context>
+          <context context-type="linenumber">10,12</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutWhoWeAreTitle" datatype="html">
         <source> Кои сме ние </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">22,24</context>
+          <context context-type="linenumber">17,19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutWhoWeAreText" datatype="html">
         <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span translate=&quot;no&quot;&gt;"/>АД Галеб<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> е регионален превозник со традиција од 1947 година. Почнувајќи од Охрид, денес секојдневно поврзуваме градови низ државата и нудиме меѓународни релации. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">25,27</context>
+          <context context-type="linenumber">20,22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutWhatWeDoTitle" datatype="html">
         <source> Што нудиме </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">31,33</context>
+          <context context-type="linenumber">26,28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutWhatWeDoText" datatype="html">
         <source> Модерна флота, искусни возачи и фиксни возни редови. Фокусот ни е секое патување да биде безбедно, навремено и пријатно. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">34,36</context>
+          <context context-type="linenumber">29,31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutMissionTitle" datatype="html">
         <source> Нашата мисија </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">40,42</context>
+          <context context-type="linenumber">35,37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutMissionP1" datatype="html">
         <source> Да им овозможиме на патниците достапен и доверлив превоз, со јасни информации за релации, термини и цени. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">43,45</context>
+          <context context-type="linenumber">38,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutMissionP2" datatype="html">
         <source> Продолжуваме да инвестираме во квалитет на услуга и во подобро искуство за секој патник. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">46,48</context>
+          <context context-type="linenumber">41,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="whyGalebBadge" datatype="html">
         <source> Зошто <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span translate=&quot;no&quot;&gt;"/>Галеб<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
-          <context context-type="linenumber">53,56</context>
+          <context context-type="linenumber">48,51</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/why-choose-section/why-choose-section.component.html</context>
           <context context-type="linenumber">6,7</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="songTitle" datatype="html">
+        <source> Имаме и своја песна </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
+          <context context-type="linenumber">85,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="songLyric" datatype="html">
+        <source>…како галеб охридски.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
+          <context context-type="linenumber">88,89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="songIntro" datatype="html">
+        <source> Не ја нарачавме и никој не нѐ праша. Broz &amp; Marama едноставно снимија песна за нас и ја насловија „Галеб Охридски“. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
+          <context context-type="linenumber">91,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="songWhy" datatype="html">
+        <source> Автобуски превозник не завршува во песна заради реклама. Повеќе од 75 години по истите патишта возиме ученици на училиште, работници на смена и туристи до плажите, па за многумина Галеб е дел од Охрид исто колку и езерото. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
+          <context context-type="linenumber">94,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="songNote" datatype="html">
+        <source> Ние ќе продолжиме да возиме. Тие нека пеат. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
+          <context context-type="linenumber">97,98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="songPlayLabel" datatype="html">
+        <source>Пушти ја „Галеб Охридски“ од Broz &amp; Marama</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
+          <context context-type="linenumber">134,135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="songCredit" datatype="html">
+        <source>„Галеб Охридски“ од Broz &amp; Marama</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
+          <context context-type="linenumber">140,141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="songWatchOnYoutube" datatype="html">
+        <source>Гледај на YouTube</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
+          <context context-type="linenumber">146,147</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="opensInNewTab" datatype="html">
+        <source>(се отвора во нов прозорец)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-us/about-us.component.html</context>
+          <context context-type="linenumber">148,150</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/partners/partners.component.html</context>
+          <context context-type="linenumber">48,49</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/partners/partners.component.html</context>
+          <context context-type="linenumber">79,80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookBackToTimetable" datatype="html">
+        <source>Назад кон возниот ред</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">6,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookPageHeading" datatype="html">
+        <source> Купете билет онлајн </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">10,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookChooseDeparture" datatype="html">
+        <source>Изберете поаѓање</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">19,21</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">149,152</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookTripHeading" datatype="html">
+        <source>Поаѓање</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">26,27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookArrivesNextDay" datatype="html">
+        <source>пристигнува следниот ден</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">45,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookBoardingAt" datatype="html">
+        <source>Качување:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookShowOnMap" datatype="html">
+        <source>на мапа</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">56,57</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">87,88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="opensInNewWindow" datatype="html">
+        <source>(се отвора во нов прозорец)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">57,59</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">88,89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrorSummary" datatype="html">
+        <source> Поправете го следново: </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">70,71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookDateLabel" datatype="html">
+        <source> Датум на патување </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">85,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookCheckingSeats" datatype="html">
+        <source>Ги проверуваме слободните места…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">99,101</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookSeatsLeft" datatype="html">
+        <source> Останати места за онлајн продажба: <x id="INTERPOLATION" equiv-text="{{ trip.seatsLeft }}"/> </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">107,108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookPassengersLegend" datatype="html">
+        <source> Патници </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">114,115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookPassengersHint" datatype="html">
+        <source> Името се печати на билетот. Студентите и децата при качување покажуваат индекс, односно документ за возраста на детето. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">117,120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookRemovePassenger" datatype="html">
+        <source>Отстрани</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">129,130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookNameLabel" datatype="html">
+        <source> Име и презиме </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">138,139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookTypeLabel" datatype="html">
+        <source> Категорија </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">155,156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookFareLabel" datatype="html">
+        <source> Билет </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">169,170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookReturnValidUntil" datatype="html">
+        <source>(враќањето важи до <x id="INTERPOLATION" equiv-text="{{ formatDate(trip.returnValidUntil) }}"/>)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">182,183</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookAddPassenger" datatype="html">
+        <source>Додај патник</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">195,196</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookContactLegend" datatype="html">
+        <source> Каде да ги испратиме билетите </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">202,203</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookEmailLabel" datatype="html">
+        <source>Е-пошта</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">206,207</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookEmailConfirmLabel" datatype="html">
+        <source>Повторете ја е-поштата</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">216,217</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookPhoneLabel" datatype="html">
+        <source>Телефон</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">226,227</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookPhoneHint" datatype="html">
+        <source> За да ве известиме ако има промена во поаѓањето. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">235,236</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookTermsLabel" datatype="html">
+        <source> Ги прифаќам <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot; target=&quot;_blank&quot; class=&quot;font-semibold text-[var(--primary-text-color)] underline underline-offset-4&quot;&gt;"/>условите за продажба<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> и <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/refunds&quot; target=&quot;_blank&quot; class=&quot;font-semibold text-[var(--primary-text-color)] underline underline-offset-4&quot;&gt;"/>правилата за враќање на пари<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">249,251</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookSummaryHeading" datatype="html">
+        <source>Вкупно за плаќање</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">265,266</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookTotal" datatype="html">
+        <source>Вкупно</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">275,276</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">265,266</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookSending" datatype="html">
+        <source>Ве пренасочуваме кон банката…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">290,291</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookPay" datatype="html">
+        <source>Плати <x id="INTERPOLATION" equiv-text="{{ money(total()) }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">292,293</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookBankNote" datatype="html">
+        <source> Плаќањето е на безбедната страница на Комерцијална банка. Билетите ќе ги добиете на е-пошта веднаш по плаќањето. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">296,298</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookLoading" datatype="html">
+        <source>Го вчитуваме поаѓањето…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-checkout.component.html</context>
+          <context context-type="linenumber">304,307</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrDateRequired" datatype="html">
+        <source>Изберете датум на патување.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrNameRequired" datatype="html">
+        <source>Внесете име и презиме.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrEmailRequired" datatype="html">
+        <source>Внесете е-пошта.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrEmailConfirmRequired" datatype="html">
+        <source>Повторете ја е-поштата.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrPhoneRequired" datatype="html">
+        <source>Внесете телефонски број.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrTermsRequired" datatype="html">
+        <source>Прифатете ги условите за да продолжите.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrDateInvalid" datatype="html">
+        <source>Изберете друг датум.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrNameInvalid" datatype="html">
+        <source>Проверете го името.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrEmailInvalid" datatype="html">
+        <source>Внесете е-пошта во облик ime@primer.mk.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrEmailMismatch" datatype="html">
+        <source>Двете е-пошти не се исти.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrPhoneInvalid" datatype="html">
+        <source>Внесете телефонски број само со бројки, на пр. 070 123 456.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrTooLong" datatype="html">
+        <source>Текстот е предолг.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrCaptcha" datatype="html">
+        <source>Почекајте проверката дека не сте робот, па обидете се повторно.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookPassengerN" datatype="html">
+        <source>Патник <x id="INDEX" equiv-text="n"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookTypeAdult" datatype="html">
+        <source>Возрасен</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookTypeStudent" datatype="html">
+        <source>Студент</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookTypeChild" datatype="html">
+        <source>Дете (4–10 год.)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookFareReturn" datatype="html">
+        <source>Повратен</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookFareOneWay" datatype="html">
+        <source>Во еден правец</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookClosedCutoff" datatype="html">
+        <source>Онлајн продажбата за ова поаѓање заврши: се затвора 60 минути пред поаѓање. Изберете друг датум или купете билет на шалтер.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookClosedSoldOut" datatype="html">
+        <source>Нема слободни места за онлајн продажба на овој датум. Изберете друг датум.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookClosedWindow" datatype="html">
+        <source>Онлајн може да резервирате до 60 дена однапред. Изберете поблизок датум.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookClosedNoService" datatype="html">
+        <source>Овој автобус не сообраќа на избраниот датум. Изберете друг датум.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookClosedSales" datatype="html">
+        <source>Онлајн продажбата за ова поаѓање е затворена. Купете билет на шалтер или во автобусот.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrNetwork" datatype="html">
+        <source>Нема врска со системот за резервации. Проверете ја интернет врската и обидете се повторно.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrRateLimited" datatype="html">
+        <source>Премногу обиди за кратко време. Почекајте една минута и обидете се повторно.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrCaptchaFailed" datatype="html">
+        <source>Проверката дека не сте робот не успеа. Обидете се повторно.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrNotBookable" datatype="html">
+        <source>Ова поаѓање не се продава онлајн на нашата страница. Купете билет на шалтер или во автобусот.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrTypeNotAvailable" datatype="html">
+        <source>Еден од избраните билети не се продава за ова поаѓање. Проверете ги патниците.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrTooManyPassengers" datatype="html">
+        <source>Една резервација може да има најмногу 9 патници.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrInvalidInput" datatype="html">
+        <source>Некои податоци не се точни. Проверете ги и обидете се повторно.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bookErrServer" datatype="html">
+        <source>Резервацијата не успеа поради грешка во нашиот систем. Обидете се повторно за неколку минути или јавете се на +389 46 260 339.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-checkout/booking-messages.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultLoadingHeading" datatype="html">
+        <source>Ја проверуваме нарачката</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultLoading" datatype="html">
+        <source>Се вчитува…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultWaitingHeading" datatype="html">
+        <source>Го потврдуваме плаќањето</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultWaiting" datatype="html">
+        <source>Чекаме одговор од банката. Ова трае неколку секунди.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">16,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultUnclearHeading" datatype="html">
+        <source>Банката сè уште не го потврди плаќањето</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultUnclear" datatype="html">
+        <source> Штом банката го потврди, билетите ќе ги испратиме на <x id="INTERPOLATION" equiv-text="{{ order()?.emailMasked }}"/>. Не плаќајте повторно. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">22,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCallIfNoEmail" datatype="html">
+        <source>Ако не добиете е-пошта за 30 минути, јавете ни се:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultPaid" datatype="html">
+        <source>Платено</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">32,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultIssuedHeading" datatype="html">
+        <source>Вашите билети се подготвени</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">34,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultEmailSent" datatype="html">
+        <source>Ги испративме на <x id="INTERPOLATION" equiv-text="{{ order()?.emailMasked }}"/>, заедно со PDF за печатење.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultEmailFailed" datatype="html">
+        <source>Е-поштата до <x id="INTERPOLATION" equiv-text="{{ order()?.emailMasked }}"/> не стигна. Билетите се подолу; можете и да ги симнете како PDF.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">41,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultEmailSending" datatype="html">
+        <source>Ги испраќаме на <x id="INTERPOLATION" equiv-text="{{ order()?.emailMasked }}"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">44,45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultShowQr" datatype="html">
+        <source> При качување покажете го QR-кодот на телефон или испечатен. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">49,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultReviewHeading" datatype="html">
+        <source>Плаќањето е примено</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">53,54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultReview" datatype="html">
+        <source> Пред да ги издадеме билетите, нашата канцеларија треба да ја провери нарачката. Ќе ве контактираме денес. Не плаќајте повторно. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">55,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultReviewCall" datatype="html">
+        <source>Прашања? Јавете ни се:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">58,59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultFailedHeading" datatype="html">
+        <source>Плаќањето не помина</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">63,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultFailed" datatype="html">
+        <source> Банката не го одобри плаќањето, па билети не се издадени. Проверете ги податоците од картичката или обидете се со друга картичка. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">65,67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultExpiredHeading" datatype="html">
+        <source>Времето за плаќање истече</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">69,70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultExpired" datatype="html">
+        <source> Местата се чуваат 15 минути, а плаќањето не беше завршено во тоа време. Билети не се издадени. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">71,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCancelledHeading" datatype="html">
+        <source>Нарачката е откажана</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">75,76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCancelled" datatype="html">
+        <source>Билетите од оваа нарачка не важат. За повеќе информации јавете ни се:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">77,78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultRefundedHeading" datatype="html">
+        <source>Парите се вратени</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">82,83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultRefunded" datatype="html">
+        <source> Износот е вратен на вашата картичка, а билетите од оваа нарачка повеќе не важат. Банката може да го прикаже враќањето по неколку дена. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">84,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultRefundDueHeading" datatype="html">
+        <source>Резервацијата е откажана</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">88,89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultRefundDue" datatype="html">
+        <source> Билетите од оваа нарачка повеќе не важат. Ќе ви вратиме <x id="INTERPOLATION" equiv-text="{{ money(order()?.refundMkd ?? 0) }}"/> на картичката со која плативте. Банката може да го прикаже враќањето по неколку дена. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">90,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultRefundDueCall" datatype="html">
+        <source>Ако парите не стигнат за 14 дена, јавете ни се:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">93,94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultDepartureCancelledLabel" datatype="html">
+        <source>Откажано поаѓање</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">100,102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultDepartureCancelledHeading" datatype="html">
+        <source>Вашето поаѓање е откажано</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">102,103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultDepartureCancelled" datatype="html">
+        <source> Ни е жал: ова поаѓање нема да тргне. Можете да изберете враќање на целиот износ на картичката или билет за друго поаѓање. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">104,106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultDepartureCancelledOffice" datatype="html">
+        <source>Тоа се договара само на нашиот шалтер во Охрид. Јавете ни се или дојдете, со бројот на резервацијата од е-поштата:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">107,108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultRebookedHeading" datatype="html">
+        <source>Пребукирано на шалтер</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">112,113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultRebooked" datatype="html">
+        <source> Наместо ова поаѓање, на нашиот шалтер добивте билет за друго. Онлајн билетите од оваа нарачка повеќе не важат. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">114,116</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultNotFoundHeading" datatype="html">
+        <source>Не ја најдовме нарачката</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">118,119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultNotFound" datatype="html">
+        <source> Отворете ја врската од е-поштата со билетите уште еднаш, целосно. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">120,122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultErrorHeading" datatype="html">
+        <source>Не можевме да ја провериме нарачката</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">124,125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultError" datatype="html">
+        <source> Проверете ја интернет врската и освежете ја страницата. Ако сте платиле, билетите ќе стигнат на е-пошта. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">126,127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultPaymentErrorHeading" datatype="html">
+        <source>Не го добивме одговорот од банката</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">130,131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultPaymentError" datatype="html">
+        <source> Ако плаќањето помина, билетите ќе ги добиете на е-пошта. Ако не стигнат за 30 минути, а парите се наплатени, јавете ни се. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">132,134</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultTryAgain" datatype="html">
+        <source>Обидете се повторно</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">145,147</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultToTimetable" datatype="html">
+        <source>Кон возниот ред</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">155,159</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">124,127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultTicketsHeading" datatype="html">
+        <source>Билети</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">163,164</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultDownloadPdf" datatype="html">
+        <source>Симни PDF</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">168,170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultOpenTicket" datatype="html">
+        <source>Отвори го билетот</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">183,184</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultResendQuestion" datatype="html">
+        <source>Не ја добивте е-поштата? Проверете во непосакувана пошта (spam), или побарајте ја повторно.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">192,193</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultResend" datatype="html">
+        <source>Испрати ја е-поштата повторно</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">196,197</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultResendSending" datatype="html">
+        <source>Се испраќа…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">200,201</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultResendSent" datatype="html">
+        <source>Испратено на <x id="INTERPOLATION" equiv-text="{{ order.emailMasked }}"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">201,202</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultResendLimit" datatype="html">
+        <source>Е-поштата е испратена 3 пати во последниот час. Обидете се подоцна.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">202,203</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultResendFailed" datatype="html">
+        <source>Не успеавме да ја испратиме. Обидете се повторно за една минута.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">203,205</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCancelHeading" datatype="html">
+        <source>Откажување</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">210,211</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCancelOffer" datatype="html">
+        <source>Можете да ја откажете целата резервација до <x id="INTERPOLATION" equiv-text="{{ deadline(offer.until) }}"/>. Ќе ви вратиме <x id="INTERPOLATION_1" equiv-text="{{ money(offer.refundMkd) }}"/> на картичката, а <x id="INTERPOLATION_2" equiv-text="{{ money(offer.feeMkd) }}"/> се задржуваат за откажувањето.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">212,213</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCancelAsk" datatype="html">
+        <source>Откажи ја резервацијата</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">217,218</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCancelConfirm" datatype="html">
+        <source>Да се откажат сите билети од оваа резервација? Тие веднаш престануваат да важат, и ова не може да се врати.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">222,223</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCancelConfirmButton" datatype="html">
+        <source>Да, откажи ги билетите</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">226,227</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCancelKeep" datatype="html">
+        <source>Не, задржи ги</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">229,230</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCancelSending" datatype="html">
+        <source>Се откажува…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">233,234</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCancelFailed" datatype="html">
+        <source>Не успеавме да ја откажеме. Проверете ја врската и обидете се повторно.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">234,235</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultCancelClosed" datatype="html">
+        <source>Онлајн откажувањето заврши на <x id="INTERPOLATION" equiv-text="{{ deadline(offer.until) }}"/>. За прашања јавете ни се:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">241,242</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultOrderHeading" datatype="html">
+        <source>Нарачка</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">251,252</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resultDepartsAt" datatype="html">
+        <source>поаѓа во <x id="INTERPOLATION" equiv-text="{{ order.departureTime }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/booking-result/booking-result.component.html</context>
+          <context context-type="linenumber">254,255</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="contactPageTitle" datatype="html">
         <source> Контактирајте нѐ </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">10,13</context>
+          <context context-type="linenumber">5,8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/partners/partners.component.html</context>
+          <context context-type="linenumber">103,105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactPageIntro" datatype="html">
         <source> За информации за линии, термини и цени, јавете се или пишете ни. Тимот на <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span translate=&quot;no&quot;&gt;"/>АД Галеб<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> е тука да ви помогне. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">14,16</context>
+          <context context-type="linenumber">9,11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="footerContactInfo" datatype="html">
         <source> Контакт инфо </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">21,24</context>
+          <context context-type="linenumber">16,19</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
-          <context context-type="linenumber">61,64</context>
+          <context context-type="linenumber">69,72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactAddressLabel" datatype="html">
         <source>Адреса</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">30,31</context>
+          <context context-type="linenumber">25,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactAddressLine1" datatype="html">
         <source>Питу Гули 4, Охрид 6000</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">32,34</context>
+          <context context-type="linenumber">27,29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactPhonesLabel" datatype="html">
         <source>Телефони</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">42,43</context>
+          <context context-type="linenumber">37,38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactPhoneMain" datatype="html">
         <source> +389 46 260 339 </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">44,45</context>
+          <context context-type="linenumber">39,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactPhoneAlt" datatype="html">
         <source> +389 71 231 240 </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">47,48</context>
+          <context context-type="linenumber">42,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactEmailsLabel" datatype="html">
         <source>Е-пошта</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">57,58</context>
+          <context context-type="linenumber">52,53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="footerWorkingHours" datatype="html">
         <source>Работно време</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">69,70</context>
+          <context context-type="linenumber">64,65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactWorkingHoursWeekdays" datatype="html">
         <source>Понеделник - Недела: 05:00 - 19:00</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">71,73</context>
+          <context context-type="linenumber">66,68</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
-          <context context-type="linenumber">93,96</context>
+          <context context-type="linenumber">101,104</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactMapTitle" datatype="html">
         <source> Локација </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">80,83</context>
+          <context context-type="linenumber">75,78</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactMapNote" datatype="html">
         <source> Погледнете ја нашата локација на Google Maps и добијте насоки до нас. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">84,87</context>
+          <context context-type="linenumber">79,82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactMapIframeTitle" datatype="html">
         <source>Мапа со локацијата на АД Галеб</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">96,97</context>
+          <context context-type="linenumber">94,95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contactOpenMaps" datatype="html">
         <source> Отвори во Google Maps </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/contact/contact.component.html</context>
-          <context context-type="linenumber">112,114</context>
+          <context context-type="linenumber">110,112</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqPageTitle" datatype="html">
@@ -399,130 +1492,144 @@
           <context context-type="linenumber">13,15</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="faqQ1" datatype="html">
-        <source>Дали Обилет е официјален партнер на Галеб?</source>
+      <trans-unit id="faqQ2" datatype="html">
+        <source>Дали треба да ги испринтам картите пред патување?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
           <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="faqA1" datatype="html">
-        <source>Да, Обилет е официјален партнер на Галеб.</source>
+      <trans-unit id="faqA2" datatype="html">
+        <source>Не. Билетите купени на нашата страница покажете ги на телефон: возачот го скенира QR-кодот.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
           <context context-type="linenumber">18</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="faqQ2" datatype="html">
-        <source>Дали треба да ги испринтам картите пред патување?</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">22</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="faqA2" datatype="html">
-        <source>Препорачано е но не е обавезно да ги имате испринтани картите од Обилет.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqQ3" datatype="html">
         <source>Кога треба да пристигнам на станица пред тргнување?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqA3" datatype="html">
         <source>Најдобро е да пристигнете 15-20 минути пред тргнување.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqQ4" datatype="html">
         <source>Дали треба да платам дополнително за багаж?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqA4" datatype="html">
         <source>Не, не треба да платите дополнително за багаж.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqQ5" datatype="html">
         <source>Како можам да купам карта?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqA5" datatype="html">
-        <source>Онлајн преку Обилет, на шалтер на билетара или директно во автобусот доколку има слободно место. Во автобусот може да се купи само еднонасочна карта.</source>
+        <source>Онлајн на нашата страница за меѓуградските поаѓања од Охрид, на шалтер на билетара или директно во автобусот доколку има слободно место. Во автобусот може да се купи само еднонасочна карта.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqQ6" datatype="html">
         <source>Каде застануваат автобусите?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqA6" datatype="html">
         <source>Сите автобуси застануваат на главните градски станици. Во Скопје има уште две постојки пред главната станица, кои се означени во распоредот на самата страна.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqQ7" datatype="html">
         <source>Дали автобусите возат секој ден?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqA7" datatype="html">
         <source>Да, сите автобуски линии возат секој ден.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqQ8" datatype="html">
         <source>Дали има студентски билети?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqA8" datatype="html">
-        <source>Да, за некои од линиите. Достапните студентски билети можете да ги видите во пребарувачот на линии.</source>
+        <source>Да, за некои од линиите. Студентскиот билет е секогаш повратен, а цените ги гледате во пребарувачот на линии. При качување покажете индекс.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqQ9" datatype="html">
         <source>Дали има попусти за деца?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="faqA9" datatype="html">
         <source>Да, за меѓунардоните линии. Деца од 4 до 10 годишна возраст имаат попуст од 50%.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="faqQ10" datatype="html">
+        <source>Кои билети може да се купат на оваа страница?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="faqA10" datatype="html">
+        <source>Билети за меѓуградските поаѓања од Охрид, до 60 дена однапред и најдоцна 60 минути пред поаѓањето. Плаќате со картичка, а билетите со QR-код стигнуваат на е-пошта веднаш по плаќањето.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
           <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="faqQ11" datatype="html">
+        <source>Како да вратам пари за билет купен онлајн?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
+          <context context-type="linenumber">62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="faqA11" datatype="html">
+        <source>Јавете ни се или пишете на info@galeb.mk со бројот на билетот. Ако ние го откажеме поаѓањето, ви ги враќаме сите пари на картичката. Повеќе има во правилата за враќање на пари.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/faq/faq.component.ts</context>
+          <context context-type="linenumber">63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="heroHeadlineLine1" datatype="html">
@@ -554,7 +1661,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">76,77</context>
+          <context context-type="linenumber">79,80</context>
         </context-group>
       </trans-unit>
       <trans-unit id="selectCityPlaceholder" datatype="html">
@@ -569,11 +1676,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">86,87</context>
+          <context context-type="linenumber">89,90</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">136,137</context>
+          <context context-type="linenumber">139,140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="switchCitiesAriaLabel" datatype="html">
@@ -584,7 +1691,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">116,117</context>
+          <context context-type="linenumber">119,120</context>
         </context-group>
       </trans-unit>
       <trans-unit id="toLabel" datatype="html">
@@ -595,7 +1702,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">127,128</context>
+          <context context-type="linenumber">130,131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="heroShowTimetable" datatype="html">
@@ -613,7 +1720,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">160,162</context>
+          <context context-type="linenumber">163,165</context>
         </context-group>
       </trans-unit>
       <trans-unit id="chooseTwoDifferentCities" datatype="html">
@@ -624,22 +1731,505 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">166,168</context>
+          <context context-type="linenumber">169,171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navBookTicket" datatype="html">
         <source>Резервирај билет</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hero-section/hero-section.component.html</context>
-          <context context-type="linenumber">105,107</context>
+          <context context-type="linenumber">107,109</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">106,109</context>
+          <context context-type="linenumber">122,125</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">239,241</context>
+          <context context-type="linenumber">269,272</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsHeading" datatype="html">
+        <source>Услови за продажба на билети онлајн</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsIntro" datatype="html">
+        <source>Овие услови важат за билетите купени на galeb.mk. Со купувањето ги прифаќате.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">6,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsSellerHeading" datatype="html">
+        <source>Продавач</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsSeller" datatype="html">
+        <source>АД Галеб, Питу Гули 4, 6000 Охрид. Телефон +389 46 260 339, е-пошта info@galeb.mk.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsWhatHeading" datatype="html">
+        <source>Што може да се купи</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsWhat1" datatype="html">
+        <source>Билети за меѓуградските поаѓања од Охрид, во еден правец или повратни, по цените во возниот ред, во денари.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsWhat2" datatype="html">
+        <source>Од денес до 60 дена однапред. Онлајн продажбата за едно поаѓање завршува 60 минути пред поаѓањето.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsWhat3" datatype="html">
+        <source>Најмногу 9 патници во една нарачка, сите на исто поаѓање и до иста дестинација.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">15,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsPaymentHeading" datatype="html">
+        <source>Плаќање</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsPayment" datatype="html">
+        <source>Плаќате со платежна картичка на безбедната страница на Комерцијална банка. Податоците од картичката ги гледа само банката, не и ние. Додека плаќате, местата ви се чуваат 15 минути.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">19,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsTicketHeading" datatype="html">
+        <source>Билетот</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsTicket1" datatype="html">
+        <source>По плаќањето билетите стигнуваат на е-пошта, со QR-код и PDF. Секој патник има свој билет.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsTicket2" datatype="html">
+        <source>При качување покажете го QR-кодот на телефон или испечатен. Возачот го скенира.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsTicket3" datatype="html">
+        <source>Билетот важи за патникот, датумот и поаѓањето што се напишани на него. Враќањето кај повратниот билет е отворено до датумот на билетот.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">25,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsDiscountsHeading" datatype="html">
+        <source>Студентски и детски билети</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">28,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsStudent" datatype="html">
+        <source>Студентскиот билет е секогаш повратен. При качување покажете индекс.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsChild" datatype="html">
+        <source>Детскиот билет е за деца од 4 до 10 години, на меѓународните линии. При качување покажете документ за возраста на детето.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">31,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsUnder4" datatype="html">
+        <source>За деца под 4 години онлајн не се продаваат билети: јавете ни се.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">32,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsCancelHeading" datatype="html">
+        <source>Откажани поаѓања и враќање на пари</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsCancel" datatype="html">
+        <source>Ако ние го откажеме поаѓањето, ви ги враќаме сите пари на картичката. За сè друго важат <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/refunds&quot;&gt;"/>правилата за враќање на пари<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">36,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsBaggageHeading" datatype="html">
+        <source>Багаж</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="termsBaggage" datatype="html">
+        <source>Не плаќате дополнително за багаж. Повеќе одговори има во <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/faq&quot;&gt;"/>најчестите прашања<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">39,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="refundsHeading" datatype="html">
+        <source>Враќање на пари за билети купени онлајн</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">43,45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="refundsCancelledHeading" datatype="html">
+        <source>Ако ние го откажеме поаѓањето</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="refundsCancelled" datatype="html">
+        <source>Ви ги враќаме сите пари на картичката со која сте платиле. Ќе ве известиме на е-пошта или телефон.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">46,48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="refundsRequestHeading" datatype="html">
+        <source>Ако сакате да откажете</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">48,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="refundsRequest" datatype="html">
+        <source>Јавете ни се на +389 46 260 339 или пишете на info@galeb.mk пред поаѓањето, со бројот на билетот (на пр. GL7K3M9QX2). Ќе ви одговориме дали и колку може да се врати.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">49,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="refundsHowHeading" datatype="html">
+        <source>Како се враќаат парите</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">51,52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="refundsHow" datatype="html">
+        <source>Парите се враќаат на истата картичка, преку Комерцијална банка. Вашата банка може да го прикаже враќањето по неколку дена. Билетите за кои се вратени пари повеќе не важат.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">52,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyHeading" datatype="html">
+        <source>Приватност</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">56,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyIntro" datatype="html">
+        <source>Овде пишува кои лични податоци ги собира АД Галеб кога купувате билет на galeb.mk и што правиме со нив.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">57,59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyWhoHeading" datatype="html">
+        <source>Кој ги обработува податоците</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">59,60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyWho" datatype="html">
+        <source>АД Галеб, Питу Гули 4, 6000 Охрид, info@galeb.mk, +389 46 260 339.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">60,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyWhatHeading" datatype="html">
+        <source>Што собираме и зошто</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">62,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyWhat1" datatype="html">
+        <source>Името на секој патник: се печати на билетот, за возачот да го провери.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">64,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyWhat2" datatype="html">
+        <source>Е-пошта: за да ви ги испратиме билетите.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">65,66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyWhat3" datatype="html">
+        <source>Телефон: за да ве известиме ако има промена во поаѓањето.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">66,67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyWhat4" datatype="html">
+        <source>Нарачката (поаѓање, датум, билети, износ) и одговорот од банката за плаќањето: за издавање на билетите, проверка при качување и сметководство.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">67,69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyCard" datatype="html">
+        <source>Податоците од платежната картичка ги внесувате на страницата на Комерцијална банка; ние не ги гледаме и не ги чуваме.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">69,71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyWhoElseHeading" datatype="html">
+        <source>Кој уште ги добива</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">71,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyWhoElse1" datatype="html">
+        <source>Комерцијална банка, за плаќањето.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">73,74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyWhoElse2" datatype="html">
+        <source>Давателите на услугите на кои работи системот за билети: серверот и е-поштата.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">74,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyWhoElse3" datatype="html">
+        <source>Cloudflare, кој на страницата за купување проверува дека не сте робот.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">75,78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyAnalyticsHeading" datatype="html">
+        <source>Колачиња и статистика</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">78,79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyAnalytics" datatype="html">
+        <source>Страницата користи Google Analytics, кој поставува колачиња за да ги брои посетите и да покаже како се користи страницата. Колачињата можете да ги блокирате или избришете во поставките на вашиот прелистувач.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">79,81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyKeepHeading" datatype="html">
+        <source>Колку долго ги чуваме</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">81,82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyKeep" datatype="html">
+        <source>Колку што е потребно за патувањето и колку што бараат прописите за сметководство.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">82,84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyRightsHeading" datatype="html">
+        <source>Вашите права</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">84,85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyRights" datatype="html">
+        <source>Можете да побарате увид во вашите податоци, нивна исправка или бришење, како и да се спротивставите на обработката. Пишете на info@galeb.mk. Приговор можете да поднесете до Агенцијата за заштита на личните податоци.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/legal-page/legal-page.component.html</context>
+          <context context-type="linenumber">85,88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notFoundTitle" datatype="html">
+        <source> Оваа страница не постои </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
+          <context context-type="linenumber">5,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notFoundText" datatype="html">
+        <source> Линкот можеби е застарен или адресата е погрешно напишана. Возниот ред и цените се на страницата Релации. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
+          <context context-type="linenumber">9,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notFoundSearchTimetable" datatype="html">
+        <source>Пребарај возен ред</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
+          <context context-type="linenumber">16,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notFoundOtherPagesAria" datatype="html">
+        <source>Други страници</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
+          <context context-type="linenumber">19,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footerHome" datatype="html">
+        <source>Дома</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
+          <context context-type="linenumber">22,24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navAbout" datatype="html">
+        <source>За Нас</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
+          <context context-type="linenumber">25,27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
+          <context context-type="linenumber">198,200</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navFaq" datatype="html">
+        <source>Најчесто поставувани прашања</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
+          <context context-type="linenumber">210,212</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navContact" datatype="html">
+        <source>Контакт</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
+          <context context-type="linenumber">31,33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
+          <context context-type="linenumber">53,54</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
+          <context context-type="linenumber">53,56</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
+          <context context-type="linenumber">216,218</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="partnersPageTitle" datatype="html">
+        <source> Партнери и клиенти </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/partners/partners.component.html</context>
+          <context context-type="linenumber">5,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="partnersPageIntro" datatype="html">
+        <source> Компаниите и организациите со кои секојдневно соработуваме и кои ни ја даваат својата доверба. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/partners/partners.component.html</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="partnersSectionTitle" datatype="html">
+        <source> Наши партнери </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/partners/partners.component.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="partnersSectionIntro" datatype="html">
+        <source> Соработници кои ни помагаат да ви обезбедиме подобро патување. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/partners/partners.component.html</context>
+          <context context-type="linenumber">20,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="clientsSectionTitle" datatype="html">
+        <source> Задоволни клиенти </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/partners/partners.component.html</context>
+          <context context-type="linenumber">63,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="clientsSectionIntro" datatype="html">
+        <source> Компании и организации кои редовно патуваат со нас. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/partners/partners.component.html</context>
+          <context context-type="linenumber">66,69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="partnersCtaTitle" datatype="html">
+        <source>Сакате да соработуваме?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/partners/partners.component.html</context>
+          <context context-type="linenumber">94,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="partnersCtaText" datatype="html">
+        <source> Ако сакате да станете наш партнер или ви треба превоз за вашата компанија, контактирајте нѐ. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/partners/partners.component.html</context>
+          <context context-type="linenumber">96,98</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lastSearchBadge" datatype="html">
@@ -667,7 +2257,7 @@
         <source>Повторно погледнете ги поаѓањата за вашата последна релација.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/relation-card/relation-card.html</context>
-          <context context-type="linenumber">42,46</context>
+          <context context-type="linenumber">42,45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="relationCardCta" datatype="html">
@@ -702,7 +2292,7 @@
         <source> Од Охрид до секој главен град во земјата, плус меѓународни релации. Редовни поаѓања, удобни возила, професионална услуга. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/routes-section/routes-section.component.html</context>
-          <context context-type="linenumber">19,24</context>
+          <context context-type="linenumber">19,22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="routesCtaAllRoutes" datatype="html">
@@ -733,155 +2323,151 @@
           <context context-type="linenumber">13,16</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="footerHome" datatype="html">
-        <source>Дома</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
-          <context context-type="linenumber">21,23</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="footerAbout" datatype="html">
         <source>За Нас</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
-          <context context-type="linenumber">29,31</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navPartners" datatype="html">
+        <source>Партнери</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
+          <context context-type="linenumber">43,44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
+          <context context-type="linenumber">204,206</context>
         </context-group>
       </trans-unit>
       <trans-unit id="footerRoutes" datatype="html">
         <source>Релации</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
-          <context context-type="linenumber">37,39</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="navContact" datatype="html">
-        <source>Контакт</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
           <context context-type="linenumber">45,47</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">39,42</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">187,189</context>
         </context-group>
       </trans-unit>
       <trans-unit id="footerFaq" datatype="html">
         <source>Најчесто поставувани прашања</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
-          <context context-type="linenumber">53,54</context>
+          <context context-type="linenumber">61,62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="footerAddressLine1" datatype="html">
         <source>Питу Гули 4, Охрид 6000</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
-          <context context-type="linenumber">68,70</context>
+          <context context-type="linenumber">76,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="footerCopyrightText" datatype="html">
         <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span translate=&quot;no&quot;&gt;"/>АД Галеб<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/>. Сите права задржани. Од 1947 година.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
-          <context context-type="linenumber">103,104</context>
+          <context context-type="linenumber">111,112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footerTerms" datatype="html">
+        <source>Услови за продажба</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
+          <context context-type="linenumber">116,117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footerRefunds" datatype="html">
+        <source>Враќање на пари</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
+          <context context-type="linenumber">117,118</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footerPrivacy" datatype="html">
+        <source>Приватност</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/site-footer/site-footer.component.html</context>
+          <context context-type="linenumber">118,120</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navMenuAria" datatype="html">
         <source>Мени</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">29</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">145</context>
+          <context context-type="linenumber">161</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navRoutes" datatype="html">
         <source>Релации</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">24,25</context>
+          <context context-type="linenumber">33,34</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">169,171</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="navAbout" datatype="html">
-        <source>За Нас</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">29,30</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">175,177</context>
+          <context context-type="linenumber">192,194</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navFaqShort" datatype="html">
         <source>Прашања</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">34,35</context>
+          <context context-type="linenumber">48,49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="darkModeToggle" datatype="html">
         <source>Темен режим</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">49,50</context>
+          <context context-type="linenumber">63,64</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">199,201</context>
+          <context context-type="linenumber">228,230</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navLanguage" datatype="html">
         <source>Јазик</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">64,65</context>
+          <context context-type="linenumber">78,79</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">212,213</context>
+          <context context-type="linenumber">241,242</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">214</context>
+          <context context-type="linenumber">243</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navBookShort" datatype="html">
         <source>Резервирај</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">105,106</context>
+          <context context-type="linenumber">121,122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navOpenMenuAria" datatype="html">
         <source>Отвори мени</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">116,117</context>
+          <context context-type="linenumber">132,133</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCloseMenuAria" datatype="html">
         <source>Затвори мени</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">158,159</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="navFaq" datatype="html">
-        <source>Најчесто поставувани прашања</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/site-header/site-header.component.html</context>
-          <context context-type="linenumber">181,183</context>
+          <context context-type="linenumber">181,182</context>
         </context-group>
       </trans-unit>
       <trans-unit id="closeModalAriaLabel" datatype="html">
@@ -902,14 +2488,14 @@
         <source>Карта на постојката</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stop-map-modal/stop-map-modal.component.html</context>
-          <context context-type="linenumber">72,75</context>
+          <context context-type="linenumber">75,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="openInMaps" datatype="html">
         <source>Отвори во Google Maps</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stop-map-modal/stop-map-modal.component.html</context>
-          <context context-type="linenumber">87,89</context>
+          <context context-type="linenumber">90,92</context>
         </context-group>
       </trans-unit>
       <trans-unit id="arrivalStops" datatype="html">
@@ -926,286 +2512,466 @@
           <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="ticketLoading" datatype="html">
+        <source>Го вчитуваме билетот…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">6,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketNotFoundHeading" datatype="html">
+        <source>Билетот не е пронајден</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">11,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketNotFound" datatype="html">
+        <source> Отворете ја врската од е-поштата со билетите уште еднаш, целосно. Во PDF-от од е-поштата е истиот QR-код. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">13,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketErrorHeading" datatype="html">
+        <source>Билетот не може да се вчита</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">19,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketError" datatype="html">
+        <source> Проверете ја интернет врската. Без врска, покажете го QR-кодот од PDF-от во е-поштата. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketRetry" datatype="html">
+        <source>Обиди се повторно</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketVoid" datatype="html">
+        <source>Овој билет не важи</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">42,45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketHeading" datatype="html">
+        <source>Билет за <x id="INTERPOLATION" equiv-text="{{ t.name }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">46,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketPassenger" datatype="html">
+        <source>Патник</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">63,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketType" datatype="html">
+        <source>Билет</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">67,68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketPrice" datatype="html">
+        <source>Цена</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">71,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketReturnLabel" datatype="html">
+        <source>Враќање</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">76,77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketReturnText" datatype="html">
+        <source>Отворено, важи до <x id="INTERPOLATION" equiv-text="{{ formatDate(t.returnValidUntil) }}"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">77,78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketBoarding" datatype="html">
+        <source>Качување</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">82,83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketQrAlt" datatype="html">
+        <source>QR-код на билетот <x id="INTERPOLATION" equiv-text="{{ t.ticketNo }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">105,106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketShowDriver" datatype="html">
+        <source> Покажете го кодот на возачот при качување. Зголемете ја осветленоста на екранот. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">109,110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketProofStudent" datatype="html">
+        <source>Понесете индекс: возачот може да побара да го види.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">112,113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketProofChild" datatype="html">
+        <source>Понесете документ за возраста на детето: возачот може да побара да го види.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">114,116</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketQuestions" datatype="html">
+        <source>Прашања за билетот:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ticket-view/ticket-view.component.html</context>
+          <context context-type="linenumber">120,121</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="localTripBadge" datatype="html">
         <source>Локални патувања</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">18,21</context>
+          <context context-type="linenumber">21,24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="localRoutesTitle" datatype="html">
         <source>Локални релации</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">22,25</context>
+          <context context-type="linenumber">25,28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="localTripIntro" datatype="html">
         <source> Изберете поаѓање и дестинација за да ги видите достапните локални патувања. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">26,28</context>
+          <context context-type="linenumber">29,31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tripPlannerBadge" datatype="html">
         <source>Планер на патување</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">32,35</context>
+          <context context-type="linenumber">35,38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="planRouteWith" datatype="html">
         <source>Планирајте ја вашата рута со</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">36,37</context>
+          <context context-type="linenumber">39,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="clearSchedules" datatype="html">
         <source> јасни распореди</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">37,40</context>
+          <context context-type="linenumber">40,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tripPlannerIntro" datatype="html">
         <source> Нашите линии сообраќаат секој ден. Изберете поаѓање и дестинација за да ги видите сите достапни патувања, времиња и постојки. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">41,43</context>
+          <context context-type="linenumber">44,46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tabIntercityRoutes" datatype="html">
         <source>Меѓуградски релации</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">54,57</context>
+          <context context-type="linenumber">57,60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navLocalRoutes" datatype="html">
         <source>Локални релации</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">62,64</context>
+          <context context-type="linenumber">65,67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="showBoardingStopAriaLabel" datatype="html">
         <source>Прикажи место на качување</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">103,104</context>
+          <context context-type="linenumber">106,107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="departuresFound" datatype="html">
         <source>{VAR_PLURAL, plural, =0 {Нема поаѓања од <x id="INTERPOLATION"/> до <x id="INTERPOLATION_1"/>.} =1 {1 поаѓање од <x id="INTERPOLATION"/> до <x id="INTERPOLATION_1"/>.} other {<x id="INTERPOLATION_2"/> поаѓања од <x id="INTERPOLATION"/> до <x id="INTERPOLATION_1"/>.}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">152</context>
+          <context context-type="linenumber">155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noTripsFound" datatype="html">
         <source>Нема пронајдени патувања.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">172,174</context>
+          <context context-type="linenumber">175,177</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noTripsReverseCta" datatype="html">
         <source>Погледни го обратниот правец</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">180,181</context>
+          <context context-type="linenumber">183,184</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noTripsReachableFrom" datatype="html">
         <source>Достапни дестинации од <x id="INTERPOLATION" equiv-text="{{ cityName(form.controls.fromCityId.value) }}"/>:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">185,186</context>
+          <context context-type="linenumber">188,189</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tableDeparture" datatype="html">
         <source>Поаѓање</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">203,204</context>
+          <context context-type="linenumber">206,207</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">390,391</context>
+          <context context-type="linenumber">419,420</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tableOneWay" datatype="html">
         <source>Еднонасочна</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">204,205</context>
+          <context context-type="linenumber">207,208</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">348,349</context>
+          <context context-type="linenumber">362,363</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">396,397</context>
+          <context context-type="linenumber">425,426</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tableReturn" datatype="html">
         <source>Повратна</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">205,206</context>
+          <context context-type="linenumber">208,209</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">357,358</context>
+          <context context-type="linenumber">371,372</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">397,398</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="nextDeparture" datatype="html">
-        <source>Следно поаѓање</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">218,219</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">268,269</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">411,412</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="notAvailableSlash" datatype="html">
-        <source>/</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">249</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">366</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">376</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">487</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">496</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="nextDayArrival" datatype="html">
-        <source>Пристигнува следниот ден</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">277</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">419</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="tripTypeSubtrip" datatype="html">
-        <source> Дел од линија </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">285,286</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">436,437</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="tripTypeDirect" datatype="html">
-        <source> Цела линија </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">291,292</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">442</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="stopsCount" datatype="html">
-        <source>{VAR_PLURAL, plural, =0 {без постојки} =1 {1 постојка} other {<x id="INTERPOLATION"/> постојки}}</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">310</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">314</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">454</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">458</context>
+          <context context-type="linenumber">426,427</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tableMonthly" datatype="html">
         <source>Месечна</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">206,207</context>
+          <context context-type="linenumber">209,210</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nextDeparture" datatype="html">
+        <source>Следно поаѓање</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">222,223</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">282,283</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">441,442</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notAvailableSlash" datatype="html">
+        <source>/</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">253</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">263</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">380</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">390</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">517</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">526</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nextDayArrival" datatype="html">
+        <source>Пристигнува следниот ден</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">291</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">449</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tripTypeSubtrip" datatype="html">
+        <source> Дел од линија </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">299,300</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">466,467</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tripTypeDirect" datatype="html">
+        <source> Цела линија </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">305,306</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">472</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="stopsCount" datatype="html">
+        <source>{VAR_PLURAL, plural, =0 {без постојки} =1 {1 постојка} other {<x id="INTERPOLATION"/> постојки}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">324</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">328</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">484</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">488</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tableStudent" datatype="html">
-        <source>Студентска</source>
+        <source>Студентска (повратна)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">370,371</context>
+          <context context-type="linenumber">384,385</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">398,399</context>
+          <context context-type="linenumber">427,428</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="buyDepartureAria" datatype="html">
+        <source>Купете билет за поаѓањето во <x id="INTERPOLATION" equiv-text="{{ trip.departureTimeLocal }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">401,402</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">535,536</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="buyTicketOnline" datatype="html">
+        <source>Купи билет</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">404,405</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ticketsAtCounter" datatype="html">
+        <source>Билети на шалтер или во автобусот</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">407,409</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">541,542</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tableArrival" datatype="html">
         <source>Пристигнување</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">391,392</context>
+          <context context-type="linenumber">420,421</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tableDuration" datatype="html">
         <source>Траење</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">392,393</context>
+          <context context-type="linenumber">421,422</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tableRoute" datatype="html">
         <source>Релација</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">393,394</context>
+          <context context-type="linenumber">422,423</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tableType" datatype="html">
         <source>Тип</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">395</context>
+          <context context-type="linenumber">424</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tableStops" datatype="html">
         <source>Постојки</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
-          <context context-type="linenumber">395,396</context>
+          <context context-type="linenumber">424,425</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tableBooking" datatype="html">
+        <source>Резервација</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">428,429</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="buyTicketShort" datatype="html">
+        <source>Купи</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/trip-selector/trip-selector.component.html</context>
+          <context context-type="linenumber">538,539</context>
         </context-group>
       </trans-unit>
       <trans-unit id="whyChooseHeadlineLine1" datatype="html">
@@ -1313,18 +3079,60 @@
           <context context-type="linenumber">106,108</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="clientFfm" datatype="html">
+        <source>Фудбалска федерација на Македонија</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/data/partners.data.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="clientVisPoj" datatype="html">
+        <source>Вис Пој</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/data/partners.data.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="clientKomercijalnaBanka" datatype="html">
+        <source>Комерцијална банка</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/data/partners.data.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="clientGrkOhrid" datatype="html">
+        <source>ГРК Охрид</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/data/partners.data.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="clientGfkOhrid" datatype="html">
+        <source>ГФК Охрид</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/data/partners.data.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="clientGkkOhrid" datatype="html">
+        <source>ГКК Охрид</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/data/partners.data.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="durationHoursUnit" datatype="html">
         <source>ч</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/utils/trip-selector.util.ts</context>
-          <context context-type="linenumber">121</context>
+          <context context-type="linenumber">165</context>
         </context-group>
       </trans-unit>
       <trans-unit id="durationMinutesUnit" datatype="html">
         <source>мин</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/utils/trip-selector.util.ts</context>
-          <context context-type="linenumber">122</context>
+          <context context-type="linenumber">166</context>
         </context-group>
       </trans-unit>
     </body>

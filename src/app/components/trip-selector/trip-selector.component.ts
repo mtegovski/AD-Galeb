@@ -16,7 +16,6 @@ import {CITIES, ROUTES, RUNS} from '../../data/trip-selector.data';
 import {LOCAL_CITIES, LOCAL_ROUTES, LOCAL_RUNS} from '../../data/trip-selector-local.data';
 import {City, CityId, Route, Run, StopLocation, TripOption} from './trip-selector.models';
 import {StopMapModalComponent} from '../stop-map-modal/stop-map-modal.component';
-import {TicketService} from '../../services/ticket.service';
 import {AnalyticsService} from '../../services/analytics.service';
 import {canBookOnline} from '../../utils/booking-eligibility.util';
 
@@ -37,7 +36,6 @@ export type TripMode = 'intercity' | 'local';
 })
 export class TripSelectorComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
-  private readonly ticketService = inject(TicketService);
   private readonly analytics = inject(AnalyticsService);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
@@ -230,12 +228,7 @@ export class TripSelectorComponent implements OnInit, OnDestroy {
     return locations;
   }
 
-  /** Obilet's results for this trip's route, on the next day this departure runs */
-  bookingUrl(trip: TripOption): string {
-    return this.ticketService.departureUrl(this.locale, trip.fromCityId, trip.toCityId, trip.departureTimeLocal);
-  }
-
-  /** Departures from Ohrid are sold by the site's own checkout (/book); the rest on Obilet */
+  /** Intercity departures from Ohrid are sold by the site's own checkout (/book); the rest at the counter or on the bus */
   isOwnBooking(trip: TripOption): boolean {
     return canBookOnline(trip, this.routes, this.mode);
   }
@@ -246,7 +239,7 @@ export class TripSelectorComponent implements OnInit, OnDestroy {
   }
 
   trackBooking(trip: TripOption): void {
-    this.analytics.trackBooking(this.isOwnBooking(trip) ? 'timetable_online' : 'timetable', {
+    this.analytics.trackBooking('timetable_online', {
       from: trip.fromCityId,
       to: trip.toCityId,
       departure: trip.departureTimeLocal,

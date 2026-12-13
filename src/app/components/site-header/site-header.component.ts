@@ -2,7 +2,6 @@
 import { afterNextRender, Component, ElementRef, HostListener, inject, Injector, LOCALE_ID, signal, viewChild } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Locale } from '../../utils/languages.util';
-import { TicketService } from '../../services/ticket.service';
 import { ThemeService } from '../../services/theme.service';
 import { AnalyticsService, BookingSource } from '../../services/analytics.service';
 import { trapTabKey } from '../../utils/focus-trap.util';
@@ -23,7 +22,8 @@ export class SiteHeaderComponent {
   private analytics = inject(AnalyticsService);
   /** Each language is a separate build, so the build's locale is the page's language */
   readonly currentLocale = inject(LOCALE_ID) as Locale;
-  readonly bookingUrl = inject(TicketService).homeUrl(this.currentLocale);
+  /** "Book a ticket": the timetable from Ohrid, where the departures sold online are */
+  readonly bookingSearch = { from: 'OHR' };
   theme = inject(ThemeService);
   private document = inject(DOCUMENT);
   private injector = inject(Injector);

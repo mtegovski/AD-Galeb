@@ -52,7 +52,7 @@ export function closedReasonMessage(reason: ClosedReason | null): string {
     case 'NO_SERVICE':
       return $localize`:@@bookClosedNoService:Овој автобус не сообраќа на избраниот датум. Изберете друг датум.`;
     default:
-      return $localize`:@@bookClosedSales:Онлајн продажбата за ова поаѓање е затворена. Купете билет на шалтер или преку Obilet.`;
+      return $localize`:@@bookClosedSales:Онлајн продажбата за ова поаѓање е затворена. Купете билет на шалтер или во автобусот.`;
   }
 }
 
@@ -72,7 +72,7 @@ export function errorMessage(error: ApiErrorBody): string {
     case 'CAPTCHA_FAILED':
       return $localize`:@@bookErrCaptchaFailed:Проверката дека не сте робот не успеа. Обидете се повторно.`;
     case 'NOT_BOOKABLE':
-      return $localize`:@@bookErrNotBookable:Ова поаѓање не се продава онлајн на нашата страница. Купете билет преку Obilet или на шалтер.`;
+      return $localize`:@@bookErrNotBookable:Ова поаѓање не се продава онлајн на нашата страница. Купете билет на шалтер или во автобусот.`;
     case 'TYPE_NOT_AVAILABLE':
       return $localize`:@@bookErrTypeNotAvailable:Еден од избраните билети не се продава за ова поаѓање. Проверете ги патниците.`;
     case 'TOO_MANY_PASSENGERS':

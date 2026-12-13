@@ -44,8 +44,9 @@ through Komercijalna banka and a confirmation email that carries a QR-code ticke
 
 ## 1. Summary
 
-Today every "Book ticket" button links to Obilet, the company's online ticket partner. This
-feature adds the company's own checkout **for intercity departures from Ohrid only**:
+The site used to link every "Book ticket" button to Obilet, the company's former online ticket
+partner. This feature replaces it with the company's own checkout **for intercity departures from
+Ohrid only**, and the site no longer links to Obilet at all (decided 2026-12-13):
 
 - The customer picks a departure in the timetable, chooses a date and passengers, and pays by card
   on Komercijalna banka's payment page.
@@ -53,7 +54,9 @@ feature adds the company's own checkout **for intercity departures from Ohrid on
   with a signed QR code. It then emails them in the customer's language (mk/en/sr).
 - The driver scans the QR codes with a phone. The company gets a passenger list for each
   departure.
-- Every other trip, and the local Ohrid lines, keep linking to Obilet.
+- Every other trip, and the local Ohrid lines, are sold at the ticket office or on the bus: the
+  timetable says so instead of showing a button. The header and home-page "Book ticket" buttons
+  open the timetable from Ohrid.
 
 The website stays a static Angular site on cPanel. The new piece is a **Spring Boot API on its own
 small VPS** (`api.galeb.mk`), with a MySQL database. A VPS avoids the limits of shared hosting:
@@ -70,7 +73,7 @@ for a payment system.
 | Rendering | `outputMode: "static"`, all routes prerendered (`src/app/app.routes.server.ts`), served by Apache through `src/root/.htaccess` | No server code today; the backend is new and lives on the VPS |
 | Timetable and prices | Hard-coded in `src/app/data/trip-selector.data.ts` (`ROUTES`, `RUNS`, `pricesByRoutes`, `CITY_TRANSLATIONS`); GTFS in `src/assets/gtfs/galeb-gtfs.zip` | The backend must use **the same data**: exported to `timetable.json` ([§6](#6-architecture)) |
 | Trip logic | `buildTripOptions()` in `src/app/utils/trip-selector.util.ts` removes duplicate trips by arrival time | The backend checks the exact `runId` and destination directly and doesn't rely on that de-duplication |
-| Booking links | `TicketService` (`src/app/services/ticket.service.ts`) builds Obilet URLs. Used by the timetable (`trip-selector.component.html`, cards and table), header and hero | This is the switch point between the own checkout and Obilet |
+| Booking links | `TicketService` (`src/app/services/ticket.service.ts`) built Obilet URLs for the timetable (`trip-selector.component.html`, cards and table), header and hero | Removed: Ohrid trips go to `/book`, the header and hero to `/trips?from=OHR`, other trips show "tickets at the counter or on the bus" |
 | Calendar | No dates. The FAQ says all lines run daily; GTFS `calendar.txt` says `DAILY` until 2027-10-04 | The checkout needs a date picker |
 | HTTP | No `provideHttpClient`, no environment files | Both need adding |
 | Analytics | GA4 behind Consent Mode, `AnalyticsService.trackBooking()` | Add the GA4 `begin_checkout` and `purchase` events |
@@ -119,7 +122,7 @@ the first time.
 ### Out of scope
 
 - Local Ohrid lines (`/trips/local`).
-- Trips that don't start in Ohrid (they keep the Obilet link).
+- Trips that don't start in Ohrid (sold at the ticket office or on the bus).
 - Choosing a seat number.
 - Monthly passes (no intercity monthly prices exist, see [§4](#4-ticket-types-and-pricing-rules)).
 - Customers changing their own booking (version 1: through the office).
@@ -197,7 +200,7 @@ is valid on the via-Bitola runs to Ohrid (R6, R10), which sell `SKPBIT-OHR`.
 
 ## 5. Seat quota
 
-Obilet, the ticket counter and the driver all sell the same seats, and there's no shared seat
+The ticket counter, the driver and (while its contract runs) Obilet all sell the same seats, and there's no shared seat
 system. The website therefore sells from a **fixed online quota** for each departure and date
 (`default-quota`, for example 10, changeable per departure and date in the admin).
 
@@ -1013,8 +1016,8 @@ Following `CLAUDE.md`: **frontend-design** for direction, then **ui-ux-pro-max**
 | `angular.json` | `fileReplacements` for the development environment |
 | `src/app/app.routes.ts` | Add `book`, `book/result`, `ticket` (lazy-loaded, `noindex`) and `terms`, `refunds`, `privacy` (indexed) |
 | `src/app/app.config.ts` | `provideHttpClient(withFetch())`, `API_BASE_URL` |
-| `src/app/services/ticket.service.ts` | Keep Obilet for everything else; add `ownBookingLink(trip)` → `['/book']` with query params `{run, to}` |
-| `src/app/components/trip-selector/trip-selector.component.{ts,html}` | Ohrid intercity trips get a `routerLink` to `/book` (same tab, no "opens in new window" label); other trips keep Obilet. The table and mobile cards both change. Relabel the student column "Student (return)" |
+| `src/app/services/ticket.service.ts` | Deleted with the Obilet links |
+| `src/app/components/trip-selector/trip-selector.component.{ts,html}` | Ohrid intercity trips get a `routerLink` to `/book` (same tab, no "opens in new window" label); other trips say "tickets at the counter or on the bus". The table and mobile cards both change. Relabel the student column "Student (return)" |
 | `src/app/components/trip-selector/trip-selector.models.ts` | Comment on `studentTicketMKD`: price of a student return ticket |
 | `src/app/data/trip-selector.data.ts` | Add the Ohrid boarding point (address and coordinates) |
 | `src/app/services/analytics.service.ts` | GA4 ecommerce: `begin_checkout` (on submit) and `purchase` (on the result page, once per order: `begin_checkout` keeps the order in `localStorage`, and only that browser sends its `purchase`, so opening the result page again from the ticket email doesn't count it twice) with `value` and `currency: 'MKD'`, behind the existing consent; new `BookingSource` values |
@@ -1067,8 +1070,8 @@ and ticket. `.htaccess` doesn't change. Never call the API during prerendering (
 **Errors:**
 - shown next to the field, with `aria-describedby`
 - after a failed submit, focus moves to the first error
-- "Sold out" and "Sales closed" appear as a status message that offers the Obilet link or another
-  departure
+- "Sold out" and "Sales closed" appear as a status message that points to the ticket office or the
+  bus, or another departure
 
 **Result page states:**
 
@@ -1371,7 +1374,7 @@ Settings the company must decide:
 
 - Checkout form: which types appear for a domestic vs international fare; student forces return;
   validation; error focus.
-- The existing `trip-selector.component.spec.ts`: Ohrid trips link to `/book`, others to Obilet.
+- The existing `trip-selector.component.spec.ts`: Ohrid trips link to `/book`; others have no booking link.
 
 ### End to end, in the bank's test environment
 
@@ -1557,8 +1560,8 @@ its QR codes decode to valid tokens.
 - [x] Design direction (frontend-design) for checkout, result and ticket pages
 - [x] Environments and `API_BASE_URL`, `provideHttpClient`
 - [x] `BookingService`, `booking-checkout`, `booking-result`, `ticket-view`
-- [x] Timetable buttons: own checkout for Ohrid trips, Obilet for the rest; "Student (return)"
-      label
+- [x] Timetable buttons: own checkout for Ohrid trips, "tickets at the counter or on the bus" for
+      the rest (Obilet removed from the site, 2026-12-13); "Student (return)" label
 - [x] Routes, prerendered shells
 - [x] GA4 `begin_checkout` and `purchase`
 - [x] i18n: extract, translate en and sr
@@ -1656,7 +1659,7 @@ built against `FakeGateway` before the bank's guide arrives.
 | 9 | Exact Ohrid boarding point (bus station address and coordinates)? | Company |
 | 10 | Fiscal receipts and VAT for online card sales; how long records are kept? | Accountant |
 | 11 | Does the Obilet contract allow direct online sales of the same departures? | Company |
-| 12 | Should the generic "Book ticket" buttons (header, hero) keep linking to Obilet, or go to the timetable? | Company |
+| 12 | ~~Should the generic "Book ticket" buttons (header, hero) keep linking to Obilet?~~ Decided 2026-12-13: Obilet is removed from the site; they open the timetable from Ohrid | Company |
 | 13 | Days without service (holidays)? | Company |
 | 14 | How long does the bank's payment page session last? `hold-time` (15 min) must not be shorter, and `give-up-after` (60 min) must be well past it. What does the status API return for a payment page that was opened and then abandoned or timed out? The adapter must map that to a definite `NOT_FOUND` or `DECLINED`, or such orders end up in review | Bank |
 

@@ -76,7 +76,7 @@ export const routes: Routes = [
     path: 'faq',
     title: $localize`:@@pageTitleFaq:Најчесто поставувани прашања | АД Галеб`,
     data: {
-      description: $localize`:@@pageDescriptionFaq:Одговори на најчестите прашања за патување со АД Галеб: купување билети преку Обилет, багаж, студентски билети, попусти за деца и постојки.`,
+      description: $localize`:@@pageDescriptionFaq:Одговори на најчестите прашања за патување со АД Галеб: купување билети онлајн, багаж, студентски билети, попусти за деца и постојки.`,
     } satisfies SeoRouteData,
     loadComponent: () =>
       import('./components/faq/faq.component')
