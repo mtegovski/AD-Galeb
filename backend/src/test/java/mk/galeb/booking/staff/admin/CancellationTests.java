@@ -184,6 +184,31 @@ class CancellationTests {
 	}
 
 	@Test
+	void aPaymentAfterThePassengersWereToldIsToldByItself() throws Exception {
+		issued();
+		CreatedOrder late = pending("after@example.com", SiteLocale.EN);
+		cancel();
+		notifyPassengers().andExpect(flash().attribute("notice", "Е-поштата за откажувањето се испраќа до 1 нарачка."));
+		assertThat(outbox.to("after@example.com")).isEmpty();
+
+		pay(late);
+
+		assertThat(statusOf(late)).isEqualTo("NEEDS_REVIEW");
+		MimeMessage told = outbox.awaitTo("after@example.com", 1).getFirst();
+		assertThat(told.getSubject()).startsWith("Departure cancelled:");
+		Awaitility.await().until(() -> sentCancellationEmails() == 2);
+		notifyPassengers().andExpect(flash().attribute("notice", "Нема нови патници за известување."));
+	}
+
+	@Test
+	void aPaymentBeforeThePassengersAreToldWaitsForTheOffice() throws Exception {
+		CreatedOrder late = pending("before@example.com", SiteLocale.MK);
+		cancel();
+		pay(late);
+		assertThat(cancellationEmails()).isZero();
+	}
+
+	@Test
 	void aCancellationIsTakenBackOnlyBeforeAnyoneIsTold() throws Exception {
 		issued();
 		cancel();

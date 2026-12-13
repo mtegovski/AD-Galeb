@@ -16,6 +16,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * A departure from Ohrid that won't run (docs/online-booking.md §18), in two steps:
@@ -25,7 +27,8 @@ import org.springframework.stereotype.Service;
  * has been told.</li>
  * <li>{@link #notifyPassengers}: every paid order not yet refunded or rebooked gets one email, in
  * its language, saying the departure is cancelled and that the ticket office arranges a refund or
- * another departure. Pressing it again only reaches orders paid since, or whose email failed.</li>
+ * another departure. Pressing it again only reaches orders whose email failed. A payment that
+ * arrives after this step is emailed by itself ({@link #tellLatePayer}).</li>
  * </ol>
  * Each order is then settled one by one at the ticket office: refunded ({@link OrderAdmin#refund})
  * or rebooked ({@link OrderAdmin#rebook}). Each step holds the departure's seat lock, the lock
@@ -135,6 +138,28 @@ public class DepartureCancellations {
 		queued.forEach(mailer::sendSoon);
 		log.warn("Cancellation of {} {} emailed to {} order(s) by {}", runId, date, queued.size(), staff);
 		return queued.size();
+	}
+
+	/**
+	 * A payment for the cancelled departure arrived after its passengers were told: this order is
+	 * told too, without waiting for the office. Call in the payment's transaction, which holds the
+	 * departure's seat lock, and send the email after it commits.
+	 *
+	 * @return the queued email's id, or null when the passengers haven't been told yet (the office's
+	 *         notify step will include this order)
+	 */
+	@Transactional(propagation = Propagation.MANDATORY)
+	public Long tellLatePayer(long orderId, String runId, LocalDate date) {
+		if (!repository.anyNotified(runId, date)) {
+			return null;
+		}
+		return emails.queue(orderId, EmailLog.Kind.CANCELLATION,
+				LocalDateTime.ofInstant(clock.instant(), ZoneOffset.UTC));
+	}
+
+	/** Sends an email {@link #tellLatePayer} queued, once its transaction has committed */
+	public void send(long emailId) {
+		mailer.sendSoon(emailId);
 	}
 
 	public Summary summary(String runId, LocalDate date) {

@@ -51,16 +51,20 @@ public class PaymentResults {
 
 	private final ApplicationEventPublisher events;
 
+	private final DepartureCancellations cancellations;
+
 	private final Clock clock;
 
 	PaymentResults(PaymentGateway gateway, OrderRepository orders, QuotaService quota,
-			LockingTransactions transactions, OfficeAlerts alerts, ApplicationEventPublisher events, Clock clock) {
+			LockingTransactions transactions, OfficeAlerts alerts, ApplicationEventPublisher events,
+			DepartureCancellations cancellations, Clock clock) {
 		this.gateway = gateway;
 		this.orders = orders;
 		this.quota = quota;
 		this.transactions = transactions;
 		this.alerts = alerts;
 		this.events = events;
+		this.cancellations = cancellations;
 		this.clock = clock;
 	}
 
@@ -169,7 +173,12 @@ public class PaymentResults {
 
 			OrderStatus target = reason == null ? OrderStatus.PAID : OrderStatus.NEEDS_REVIEW;
 			boolean changed = orders.changeStatus(order.id(), current, target, reason, reference, now);
-			return changed ? new Change(current, target, reason, true) : Change.none(current);
+			if (!changed) {
+				return Change.none(current);
+			}
+			Long cancellationEmail = room == QuotaService.Room.CANCELLED
+					? cancellations.tellLatePayer(order.id(), order.runId(), order.travelDate()) : null;
+			return new Change(current, target, reason, true, cancellationEmail);
 		});
 
 		afterCommit(order, change, reference, source);
@@ -232,6 +241,11 @@ public class PaymentResults {
 		else {
 			log.warn("Order {} needs review ({}): {}", order.publicId(), source, change.reason());
 			alertReview(order, reference, change.reason());
+			if (change.cancellationEmail() != null) {
+				log.info("Order {} paid after its passengers were told of the cancellation: telling it too",
+						order.publicId());
+				cancellations.send(change.cancellationEmail());
+			}
 		}
 	}
 
@@ -252,10 +266,11 @@ public class PaymentResults {
 	}
 
 	/** What a payment did to the order */
-	private record Change(OrderStatus from, OrderStatus to, String reason, boolean changed) {
+	/** @param cancellationEmail queued for a late payer of a cancelled departure; null otherwise */
+	private record Change(OrderStatus from, OrderStatus to, String reason, boolean changed, Long cancellationEmail) {
 
 		static Change none(OrderStatus status) {
-			return new Change(status, status, null, false);
+			return new Change(status, status, null, false, null);
 		}
 
 	}

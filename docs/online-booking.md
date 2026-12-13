@@ -1358,9 +1358,9 @@ Settings the company must decide:
      (`email_log.kind = 'cancellation'`, no attachments, in the booking's language): the
      departure is cancelled; the passenger chooses a full refund to the card or a ticket for
      another departure, arranged **only at the ticket office** (phone and booking reference).
-     Pressing it again reaches only orders paid since, or whose email failed. A cancellation
-     email that fails after every retry alerts the office to call the passenger. Unpaid orders
-     get no email.
+     A payment that arrives after this step is emailed by itself (and goes to review); pressing
+     it again reaches only orders whose email failed. A cancellation email that fails after
+     every retry alerts the office to call the passenger. Unpaid orders get no email.
   3. **Settle each order at the ticket office**, as the passenger chooses: refund in the bank
      portal and mark `REFUNDED`, or issue a ticket at the counter and mark `REBOOKED` with a note
      of what was given. Issuing a cancelled departure's order in review is refused.
