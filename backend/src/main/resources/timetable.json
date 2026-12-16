@@ -1287,33 +1287,33 @@
         },
         {
           "cityId": "VEL",
+          "arrivalOffsetMin": 540,
+          "departureOffsetMin": 540
+        },
+        {
+          "cityId": "KAV",
           "arrivalOffsetMin": 585,
           "departureOffsetMin": 585
         },
         {
-          "cityId": "KAV",
-          "arrivalOffsetMin": 630,
-          "departureOffsetMin": 630
-        },
-        {
           "cityId": "PRI",
-          "arrivalOffsetMin": 705,
-          "departureOffsetMin": 705
+          "arrivalOffsetMin": 660,
+          "departureOffsetMin": 660
         },
         {
           "cityId": "BIT",
+          "arrivalOffsetMin": 720,
+          "departureOffsetMin": 720
+        },
+        {
+          "cityId": "RES",
           "arrivalOffsetMin": 765,
           "departureOffsetMin": 765
         },
         {
-          "cityId": "RES",
-          "arrivalOffsetMin": 830,
-          "departureOffsetMin": 830
-        },
-        {
           "cityId": "OHR",
-          "arrivalOffsetMin": 870,
-          "departureOffsetMin": 870
+          "arrivalOffsetMin": 805,
+          "departureOffsetMin": 805
         }
       ],
       "prices": {

@@ -520,12 +520,14 @@ export const ROUTES: Route[] = [
       {cityId: 'KUM', arrivalOffsetMin: 450, departureOffsetMin: 450},
       {cityId: 'SKP', arrivalOffsetMin: 510, departureOffsetMin: 510},
       {cityId: 'SKPBIT', arrivalOffsetMin: 510, departureOffsetMin: 510},
-      {cityId: 'VEL', arrivalOffsetMin: 585, departureOffsetMin: 585},
-      {cityId: 'KAV', arrivalOffsetMin: 630, departureOffsetMin: 630},
-      {cityId: 'PRI', arrivalOffsetMin: 705, departureOffsetMin: 705},
-      {cityId: 'BIT', arrivalOffsetMin: 765, departureOffsetMin: 765},
-      {cityId: 'RES', arrivalOffsetMin: 830, departureOffsetMin: 830},
-      {cityId: 'OHR', arrivalOffsetMin: 870, departureOffsetMin: 870},
+      // Set by the company: Kavadarci 07:15, Prilep 08:30, Bitola 09:30, Resen 10:15.
+      // Not a mirror of R5: do not rebuild these from R5's offsets.
+      {cityId: 'VEL', arrivalOffsetMin: 540, departureOffsetMin: 540},
+      {cityId: 'KAV', arrivalOffsetMin: 585, departureOffsetMin: 585},
+      {cityId: 'PRI', arrivalOffsetMin: 660, departureOffsetMin: 660},
+      {cityId: 'BIT', arrivalOffsetMin: 720, departureOffsetMin: 720},
+      {cityId: 'RES', arrivalOffsetMin: 765, departureOffsetMin: 765},
+      {cityId: 'OHR', arrivalOffsetMin: 805, departureOffsetMin: 805},
     ],
   },
   {

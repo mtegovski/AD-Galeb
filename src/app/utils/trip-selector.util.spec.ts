@@ -38,6 +38,16 @@ describe('buildTripOptions', () => {
     expect(viaBitola.stops[0]).toBe('SKPBIT');
   });
 
+  it('keeps the Belgrade bus via Bitola on its own timetable, not a mirror of the Ohrid one', () => {
+    const departs = (from: string) =>
+      trips(from, 'OHR').find(t => t.runId === 'R6-2130')!.departureTimeLocal;
+
+    expect(departs('KAV')).toBe('07:15');
+    expect(departs('PRI')).toBe('08:30');
+    expect(departs('BIT')).toBe('09:30');
+    expect(departs('RES')).toBe('10:15');
+  });
+
   it('keeps every other search as it was', () => {
     expect(trips('OHR', 'BEG').map(t => t.runId)).toEqual(['R3-1745']);
     expect(trips('OHR', 'BIT').every(t => t.toCityId === 'BIT')).toBe(true);
