@@ -681,6 +681,10 @@
         <source>Соработници кои ни помагаат да ви обезбедиме подобро патување.</source>
         <target>The partners who help us give you a better journey.</target>
       </trans-unit>
+      <trans-unit id="supportedSectionTitle">
+        <source> Поддржуваме </source>
+        <target>We support</target>
+      </trans-unit>
       <trans-unit id="clientsSectionTitle">
         <source>Задоволни клиенти</source>
         <target>Happy clients</target>

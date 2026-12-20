@@ -1,5 +1,5 @@
 /**
- * Partners and clients shown on the Partners page (/partners).
+ * Partners, clients and supported organizations shown on the Partners page (/partners).
  *
  * To add one, append an entry to the matching list:
  * - `name`: the company name. A brand name written in Latin letters (Kostal, TUI) is the
@@ -65,4 +65,12 @@ export const CLIENTS: Partner[] = [
   { name: $localize`:@@clientGrkOhrid:ГРК Охрид`, logo: { src: 'assets/partners/grk-ohrid.png', width: 150, height: 160 } },
   { name: $localize`:@@clientGfkOhrid:ГФК Охрид`, logo: { src: 'assets/partners/gfk-ohrid.png', width: 121, height: 160 } },
   { name: $localize`:@@clientGkkOhrid:ГКК Охрид`, logo: { src: 'assets/partners/gkk-ohrid.png', width: 123, height: 160 } },
+];
+
+/** Organizations Galeb supports, that are neither partners nor clients; shown in their own panel */
+export const SUPPORTED: Partner[] = [
+  {
+    name: 'Lychnid Coffee Society',
+    logo: { src: 'assets/partners/lychnid-coffee-society.png', width: 185, height: 160 },
+  },
 ];
