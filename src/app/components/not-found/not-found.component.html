@@ -1,6 +1,16 @@
 <div class="bg-gradient-to-br from-[var(--page-color)] to-[var(--light-background-color)] py-16 sm:py-24">
   <div class="container mx-auto max-w-3xl px-4">
     <section class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-7 sm:p-10">
+      <!-- "Galeb" means seagull: ours wandered off course too, and turns around at each end -->
+      <div class="lost-seagull" aria-hidden="true">
+        <div class="lost-seagull-wander">
+          <app-seagull class="lost-seagull-bird"></app-seagull>
+          <span class="lost-seagull-puzzled">?</span>
+        </div>
+      </div>
+
+      <p class="mb-2 font-semibold text-[var(--primary-text-color)]" i18n="@@notFoundSeagull">Понекогаш и галебите се губат.</p>
+
       <h1 class="mb-4 text-4xl font-bold text-[var(--dark-text-color)] sm:text-5xl" i18n="@@notFoundTitle">
         Оваа страница не постои
       </h1>

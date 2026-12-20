@@ -4,7 +4,8 @@
   [attr.data-scrolled]="isScrolled() ? '' : null">
   <div
     class="container mx-auto flex h-16 items-center justify-between gap-4 px-4 lg:h-24">
-    <a routerLink="" class="flex shrink-0 items-center" (click)="closeMobileMenu()">
+    <!-- Tapping the logo five times in a row calls a flock of seagulls ("Galeb" means seagull) -->
+    <a routerLink="" class="site-logo flex shrink-0 items-center" (click)="closeMobileMenu(); seagulls.tapLogo()">
       <!-- Both logos are transparent; dark mode swaps in a version with light letters -->
       <img
         [ngSrc]="'assets/galeb_logo_light.webp'"

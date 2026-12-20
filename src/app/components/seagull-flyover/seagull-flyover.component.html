@@ -1,0 +1,11 @@
+@for (bird of birds(); track bird.id) {
+  <div
+    class="seagull-flight"
+    aria-hidden="true"
+    [style.--delay]="bird.delay"
+    [style.--offset]="bird.offset"
+    [style.--size]="bird.size"
+    (animationend)="crossed($event)">
+    <app-seagull class="seagull-bob"></app-seagull>
+  </div>
+}

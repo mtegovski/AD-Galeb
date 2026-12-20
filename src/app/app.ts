@@ -2,12 +2,13 @@ import {afterNextRender, Component, ElementRef, inject, viewChild} from '@angula
 import {RouterOutlet} from '@angular/router';
 import { SiteFooterComponent } from './components/site-footer/site-footer.component';
 import { SiteHeaderComponent } from './components/site-header/site-header.component';
+import { SeagullFlyoverComponent } from './components/seagull-flyover/seagull-flyover.component';
 import { SeoService } from './services/seo.service';
 import { AnalyticsService } from './services/analytics.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SiteFooterComponent, SiteHeaderComponent],
+  imports: [RouterOutlet, SiteFooterComponent, SiteHeaderComponent, SeagullFlyoverComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

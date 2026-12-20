@@ -5,6 +5,7 @@ import { Locale } from '../../utils/languages.util';
 import { TicketService } from '../../services/ticket.service';
 import { ThemeService } from '../../services/theme.service';
 import { AnalyticsService, BookingSource } from '../../services/analytics.service';
+import { SeagullService } from '../../services/seagull.service';
 import { trapTabKey } from '../../utils/focus-trap.util';
 
 interface LocaleOption {
@@ -25,6 +26,7 @@ export class SiteHeaderComponent {
   readonly currentLocale = inject(LOCALE_ID) as Locale;
   readonly bookingUrl = inject(TicketService).homeUrl(this.currentLocale);
   theme = inject(ThemeService);
+  readonly seagulls = inject(SeagullService);
   private document = inject(DOCUMENT);
   private injector = inject(Injector);
 

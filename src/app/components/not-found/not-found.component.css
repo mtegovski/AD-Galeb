@@ -1,0 +1,76 @@
+/* The lost seagull wanders the width of the card; cqw below measures that width.
+   All its motion ends within 5 seconds, so it never needs a pause button; without motion
+   (reduce-motion setting) it simply shows its final pose: mid-card, facing back, with a "?". */
+.lost-seagull {
+  container-type: inline-size;
+  height: 5.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Flies to the far end, turns around, comes back to the middle and glides there */
+.lost-seagull-wander {
+  position: relative;
+  width: 5.5rem;
+  animation: lost-wander 5s ease-in-out both;
+}
+
+/* Faces the way it flies. Ten wingbeats (5s) and then the wings rest, gliding. */
+.lost-seagull-bird {
+  --seagull-flaps: 10;
+  animation: lost-turn 5s step-end both;
+}
+
+/* A puzzled "?" pops up just before the turn, and again once the bird has given up */
+.lost-seagull-puzzled {
+  position: absolute;
+  top: -0.75rem;
+  right: -0.75rem;
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--primary-text-color);
+  animation: lost-puzzled 5s ease-out both;
+}
+
+@keyframes lost-wander {
+  0% {
+    translate: 0 1rem;
+  }
+  22% {
+    translate: calc(50cqw - 50%) 0;
+  }
+  45% {
+    translate: calc(100cqw - 100%) 1rem;
+  }
+  100% {
+    translate: calc(50cqw - 50%) 0.5rem;
+  }
+}
+
+@keyframes lost-turn {
+  0% {
+    scale: 1 1;
+  }
+  45%,
+  100% {
+    scale: -1 1;
+  }
+}
+
+@keyframes lost-puzzled {
+  0%,
+  30%,
+  54%,
+  85% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  38%,
+  46%,
+  95%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}

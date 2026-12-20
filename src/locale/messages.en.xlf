@@ -789,6 +789,10 @@
         <source>Одговори на најчестите прашања за патување со АД Галеб: купување билети преку Обилет, багаж, студентски билети, попусти за деца и постојки.</source>
         <target>Answers to common questions about travelling with AD Galeb: buying tickets on Obilet, luggage, student tickets, child discounts and stops.</target>
       </trans-unit>
+      <trans-unit id="notFoundSeagull">
+        <source>Понекогаш и галебите се губат.</source>
+        <target>Even seagulls get lost sometimes.</target>
+      </trans-unit>
       <trans-unit id="notFoundTitle">
         <source> Оваа страница не постои </source>
         <target>This page doesn’t exist</target>
