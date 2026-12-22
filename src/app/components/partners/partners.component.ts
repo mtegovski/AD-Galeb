@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { CLIENTS, Logo, Partner, PARTNERS, SUPPORTED } from '../../data/partners.data';
+import { CLIENTS, Logo, Partner, PARTNERS } from '../../data/partners.data';
 
 /** The space a logo may take, in CSS pixels, and the area it aims for */
 interface LogoBox {
@@ -26,8 +26,6 @@ type ShownPartner = Partner & { logoWidth?: number };
 export class PartnersComponent {
   readonly partners = PARTNERS.map(partner => withLogoWidth(partner, PARTNER_LOGO_BOX));
   readonly clients = CLIENTS.map(client => withLogoWidth(client, CLIENT_LOGO_BOX));
-  /** Shown in the same tiles as the clients */
-  readonly supported = SUPPORTED.map(organization => withLogoWidth(organization, CLIENT_LOGO_BOX));
 
   /** Up to two initials, shown in place of a missing logo */
   initials(name: string): string {

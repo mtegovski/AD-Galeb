@@ -55,7 +55,7 @@
     }
 
     <!-- Clients: one equal tile per client, in rows that stay centred, so any number of
-         clients ends on a tidy last row (13 doesn't split into full rows at any width).
+         clients ends on a tidy last row, whatever the count and screen width.
          Tile widths: 2 per row on phones, 3 on tablets, 5 on desktop, minus the gaps. -->
     @if (clients.length) {
       <section class="bg-[var(--surface-color)] border border-[var(--light-border-color)] rounded-2xl p-7 sm:p-10" aria-labelledby="clients-title">
@@ -83,25 +83,6 @@
                   <ng-container *ngTemplateOutlet="clientTile; context: { $implicit: client }" />
                 </div>
               }
-            </li>
-          }
-        </ul>
-      </section>
-    }
-
-    <!-- Organizations Galeb supports (neither partners nor clients), in the client tiles -->
-    @if (supported.length) {
-      <section class="bg-[var(--surface-color)] border border-[var(--light-border-color)] rounded-2xl p-7 sm:p-10" aria-labelledby="supported-title">
-        <h2 id="supported-title" class="text-3xl font-bold text-[var(--dark-text-color)] mb-6" i18n="@@supportedSectionTitle">
-          Поддржуваме
-        </h2>
-
-        <ul class="flex flex-wrap justify-center gap-3 sm:gap-4">
-          @for (organization of supported; track organization.name) {
-            <li class="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-4rem)/5)]">
-              <div class="flex h-full flex-col overflow-hidden rounded-xl border border-[var(--light-border-color)]">
-                <ng-container *ngTemplateOutlet="clientTile; context: { $implicit: organization }" />
-              </div>
             </li>
           }
         </ul>

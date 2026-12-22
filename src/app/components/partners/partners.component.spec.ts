@@ -3,14 +3,21 @@ import { provideRouter } from '@angular/router';
 import { PartnersComponent } from './partners.component';
 
 describe('PartnersComponent', () => {
-  it('shows the organizations Galeb supports in their own panel', async () => {
+  it('lists Lychnid Coffee Society among the clients, with its logo', async () => {
     TestBed.configureTestingModule({ imports: [PartnersComponent], providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(PartnersComponent);
     await fixture.whenStable();
-    const panel = (fixture.nativeElement as HTMLElement).querySelector('section[aria-labelledby="supported-title"]');
+    const clients = (fixture.nativeElement as HTMLElement).querySelector('section[aria-labelledby="clients-title"]')!;
+    const tile = [...clients.querySelectorAll('li')].find(li => li.textContent?.includes('Lychnid Coffee Society'));
 
-    expect(panel?.querySelector('h2')?.textContent).toContain('Поддржуваме');
-    expect(panel?.textContent).toContain('Lychnid Coffee Society');
-    expect(panel?.querySelector('img')?.getAttribute('src')).toContain('assets/partners/lychnid-coffee-society.png');
+    expect(tile?.querySelector('img')?.getAttribute('src')).toContain('assets/partners/lychnid-coffee-society.png');
+  });
+
+  it('has no separate panel for supported organizations', async () => {
+    TestBed.configureTestingModule({ imports: [PartnersComponent], providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(PartnersComponent);
+    await fixture.whenStable();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('#supported-title')).toBeNull();
   });
 });
