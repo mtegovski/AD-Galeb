@@ -45,11 +45,13 @@ circle {
 }
 
 /* The wings hinge where they meet the body (not their own centre), so they flap rather than spin.
-   A place that must stop moving sets --seagull-flaps to a count; the wings then rest level. */
+   A place that must stop moving sets --seagull-flaps to a count; the wings then rest level.
+   --seagull-flap-duration makes them beat faster, e.g. for a hurried take-off. */
 .wing {
   transform-box: view-box;
   transform-origin: 60px 30px;
   animation: seagull-flap 0.5s ease-in-out alternate;
+  animation-duration: var(--seagull-flap-duration, 0.5s);
   animation-iteration-count: var(--seagull-flaps, infinite);
 }
 

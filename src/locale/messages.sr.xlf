@@ -793,6 +793,14 @@
         <source>Понекогаш и галебите се губат.</source>
         <target>Понекад се и галебови изгубе.</target>
       </trans-unit>
+      <trans-unit id="notFoundSeagullHint">
+        <source>Кликнете на галебот за да го вратите дома.</source>
+        <target>Кликните на галеба да га вратите кући.</target>
+      </trans-unit>
+      <trans-unit id="notFoundSeagullHomeAria">
+        <source>Однесете го галебот дома, на почетната страница</source>
+        <target>Однесите галеба кући, на почетну страницу</target>
+      </trans-unit>
       <trans-unit id="notFoundTitle">
         <source> Оваа страница не постои </source>
         <target>Ова страница не постоји</target>

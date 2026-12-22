@@ -1,0 +1,16 @@
+/* Covers the stop list it flies over; clicks pass straight through to the stops */
+:host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Small enough to hop between stops; flies from the top-left corner by its animation.
+   Hidden until its flight starts, so it never flashes at the corner. */
+.route-flight-bird {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.25rem;
+  opacity: 0;
+}
