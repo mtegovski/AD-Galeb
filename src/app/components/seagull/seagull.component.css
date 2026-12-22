@@ -29,6 +29,21 @@ circle {
   stroke: none;
 }
 
+/* The holiday hat, in the bird's own dark-blue line (thinner, as the hat is scaled up) */
+.santa-hat > * {
+  stroke: var(--accent4-color);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.hat-cone {
+  fill: #e53935;
+}
+
+.hat-trim {
+  fill: #ffffff;
+}
+
 /* The wings hinge where they meet the body (not their own centre), so they flap rather than spin.
    A place that must stop moving sets --seagull-flaps to a count; the wings then rest level. */
 .wing {
