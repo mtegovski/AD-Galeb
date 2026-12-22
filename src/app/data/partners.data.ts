@@ -58,4 +58,5 @@ export const CLIENTS: Partner[] = [
   { name: $localize`:@@clientGrkOhrid:ГРК Охрид`, logo: { src: 'assets/partners/grk-ohrid.png', width: 150, height: 160 } },
   { name: $localize`:@@clientGfkOhrid:ГФК Охрид`, logo: { src: 'assets/partners/gfk-ohrid.png', width: 121, height: 160 } },
   { name: $localize`:@@clientGkkOhrid:ГКК Охрид`, logo: { src: 'assets/partners/gkk-ohrid.png', width: 123, height: 160 } },
+  { name: 'Lychnid Coffee Society', logo: { src: 'assets/partners/lychnid-coffee-society.png', width: 185, height: 160 } },
 ];

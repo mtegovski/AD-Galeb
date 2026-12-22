@@ -55,7 +55,7 @@
     }
 
     <!-- Clients: one equal tile per client, in rows that stay centred, so any number of
-         clients ends on a tidy last row (13 doesn't split into full rows at any width).
+         clients ends on a tidy last row, whatever the count and screen width.
          Tile widths: 2 per row on phones, 3 on tablets, 5 on desktop, minus the gaps. -->
     @if (clients.length) {
       <section class="bg-[var(--surface-color)] border border-[var(--light-border-color)] rounded-2xl p-7 sm:p-10" aria-labelledby="clients-title">

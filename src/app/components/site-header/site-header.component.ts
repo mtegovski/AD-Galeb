@@ -4,6 +4,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Locale } from '../../utils/languages.util';
 import { ThemeService } from '../../services/theme.service';
 import { AnalyticsService, BookingSource } from '../../services/analytics.service';
+import { SeagullService } from '../../services/seagull.service';
 import { trapTabKey } from '../../utils/focus-trap.util';
 
 interface LocaleOption {
@@ -25,6 +26,7 @@ export class SiteHeaderComponent {
   /** "Book a ticket": the timetable from Ohrid, where the departures sold online are */
   readonly bookingSearch = { from: 'OHR' };
   theme = inject(ThemeService);
+  readonly seagulls = inject(SeagullService);
   private document = inject(DOCUMENT);
   private injector = inject(Injector);
 

@@ -777,6 +777,18 @@
         <source>Одговори на најчестите прашања за патување со АД Галеб: купување билети онлајн, багаж, студентски билети, попусти за деца и постојки.</source>
         <target>Answers to common questions about travelling with AD Galeb: buying tickets online, luggage, student tickets, child discounts and stops.</target>
       </trans-unit>
+      <trans-unit id="notFoundSeagull">
+        <source>Понекогаш и галебите се губат.</source>
+        <target>Even seagulls get lost sometimes.</target>
+      </trans-unit>
+      <trans-unit id="notFoundSeagullHint">
+        <source>Кликнете на галебот за да го вратите дома.</source>
+        <target>Click the seagull to take it home.</target>
+      </trans-unit>
+      <trans-unit id="notFoundSeagullHomeAria">
+        <source>Однесете го галебот дома, на почетната страница</source>
+        <target>Take the seagull home, to the home page</target>
+      </trans-unit>
       <trans-unit id="notFoundTitle">
         <source> Оваа страница не постои </source>
         <target>This page doesn’t exist</target>

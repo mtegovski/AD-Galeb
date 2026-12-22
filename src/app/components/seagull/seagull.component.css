@@ -1,0 +1,79 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25));
+}
+
+path,
+ellipse,
+circle {
+  fill: #ffffff;
+  stroke: var(--accent4-color);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.wingtip {
+  fill: var(--accent4-color);
+  stroke: none;
+}
+
+.beak {
+  fill: #f9a825;
+  stroke: none;
+}
+
+/* The holiday hat, in the bird's own dark-blue line (thinner, as the hat is scaled up) */
+.santa-hat > * {
+  stroke: var(--accent4-color);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.hat-cone {
+  fill: #e53935;
+}
+
+.hat-trim {
+  fill: #ffffff;
+}
+
+/* The wings hinge where they meet the body (not their own centre), so they flap rather than spin.
+   A place that must stop moving sets --seagull-flaps to a count; the wings then rest level.
+   --seagull-flap-duration makes them beat faster, e.g. for a hurried take-off. */
+.wing {
+  transform-box: view-box;
+  transform-origin: 60px 30px;
+  animation: seagull-flap 0.5s ease-in-out alternate;
+  animation-duration: var(--seagull-flap-duration, 0.5s);
+  animation-iteration-count: var(--seagull-flaps, infinite);
+}
+
+/* Mirrored, so both wings rise and fall together */
+.wing-right {
+  animation-name: seagull-flap-right;
+}
+
+@keyframes seagull-flap {
+  from {
+    rotate: 18deg;
+  }
+  to {
+    rotate: -14deg;
+  }
+}
+
+@keyframes seagull-flap-right {
+  from {
+    rotate: -18deg;
+  }
+  to {
+    rotate: 14deg;
+  }
+}

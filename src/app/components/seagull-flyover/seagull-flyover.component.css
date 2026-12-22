@@ -1,0 +1,39 @@
+/* Above the sticky header (z-50), below the skip link (z-[100]); clicks pass straight through.
+   Each bird sets --delay, --offset (how far below the lead) and --size (relative to the lead). */
+.seagull-flight {
+  position: fixed;
+  top: var(--offset, 0rem);
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  width: calc(clamp(56px, 7vw, 96px) * var(--size, 1));
+  animation: seagull-cross 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--delay, 0s) both;
+}
+
+/* The gentle up-and-down of the flight, on top of the crossing */
+.seagull-bob {
+  animation: seagull-bob 1.4s ease-in-out infinite alternate;
+}
+
+/* Starts just off the left edge, rises a little mid-screen, leaves past the right edge.
+   The rem floors keep it below the header on short screens such as a phone held sideways. */
+@keyframes seagull-cross {
+  from {
+    translate: -120% max(26vh, 8rem);
+    rotate: -4deg;
+  }
+  50% {
+    translate: calc(50vw - 50%) max(17vh, 7rem);
+    rotate: 2deg;
+  }
+  to {
+    translate: calc(100vw + 20%) max(22vh, 7.5rem);
+    rotate: -3deg;
+  }
+}
+
+@keyframes seagull-bob {
+  to {
+    translate: 0 -10px;
+  }
+}

@@ -330,7 +330,9 @@
                     </div>
 
                     @if (isExpanded(trip)) {
-                      <ol class="mt-3 animate-settle-in">
+                      <!-- When the stops open, a seagull flies the route through the stop dots -->
+                      <div class="relative mt-3 animate-settle-in">
+                      <ol>
                         @for (st of trip.stopTimes; track $index; let first = $first; let last = $last) {
                           <li class="grid min-h-9 grid-cols-[3.75rem_0.75rem_1fr] items-center gap-x-3">
                             <span
@@ -342,6 +344,7 @@
                                 class="absolute left-1/2 w-0.5 -translate-x-1/2 bg-[var(--primary-color)]/25"
                                 [ngClass]="first ? 'top-1/2 bottom-0' : last ? 'top-0 bottom-1/2' : 'inset-y-0'"></span>
                               <span
+                                data-flight-stop
                                 class="relative rounded-full"
                                 [ngClass]="first || last
                                   ? 'h-3 w-3 bg-[var(--primary-color)]'
@@ -355,6 +358,8 @@
                           </li>
                         }
                       </ol>
+                      <app-route-flight />
+                      </div>
                     }
 
                     <dl class="mt-4 grid grid-cols-3 gap-2 border-t border-[var(--light-border-color)] pt-4 text-sm">
@@ -544,11 +549,14 @@
                       </tr>
                       @if (isExpanded(trip)) {
                         <tr class="bg-[var(--light-background-color)]/50">
-                          <td colspan="10" class="px-4 pb-4 pt-1">
-                            <ol class="flex flex-wrap items-center gap-y-3 animate-settle-in">
+                          <td colspan="10" class="px-4 pb-4 pt-6">
+                            <!-- When the stops open, a seagull skims the route just above the stops
+                                 (the top padding is its flight lane) -->
+                            <div class="relative animate-settle-in">
+                            <ol class="flex flex-wrap items-center gap-y-3">
                               @for (st of trip.stopTimes; track $index; let last = $last) {
                                 <li class="flex items-center">
-                                  <div class="flex flex-col">
+                                  <div class="flex flex-col" data-flight-stop="top">
                                     <span class="font-heading text-lg font-bold tabular-nums text-[var(--dark-text-color)]">{{ st.time }}@if (st.dayOffset > 0) {<sup class="ml-0.5 text-[10px] font-bold text-[var(--primary-text-color)]">+{{ st.dayOffset }}</sup>}</span>
                                     <span class="text-sm text-[var(--gray-text-color)] whitespace-nowrap">{{ cityName(st.cityId) }}</span>
                                   </div>
@@ -558,6 +566,8 @@
                                 </li>
                               }
                             </ol>
+                            <app-route-flight />
+                            </div>
                           </td>
                         </tr>
                       }

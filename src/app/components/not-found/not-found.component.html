@@ -1,6 +1,27 @@
 <div class="bg-gradient-to-br from-[var(--page-color)] to-[var(--light-background-color)] py-16 sm:py-24">
   <div class="container mx-auto max-w-3xl px-4">
     <section class="rounded-2xl border border-[var(--light-border-color)] bg-[var(--surface-color)] p-7 sm:p-10">
+      <!-- "Galeb" means seagull: ours wandered off course too. It is a link home: clicked, it
+           turns to face home and flies off before the home page opens (see flyHome) -->
+      <div class="lost-seagull">
+        <a
+          class="lost-seagull-wander"
+          [class.homebound]="homebound()"
+          [href]="homeHref"
+          (click)="flyHome($event)"
+          i18n-aria-label="@@notFoundSeagullHomeAria"
+          aria-label="Однесете го галебот дома, на почетната страница">
+          <span class="lost-seagull-takeoff">
+            <app-seagull class="lost-seagull-bird" aria-hidden="true"></app-seagull>
+            <span class="lost-seagull-puzzled" aria-hidden="true">{{ homebound() ? '!' : '?' }}</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="mb-2 text-[var(--gray-text-color)]">
+        <span class="font-semibold text-[var(--primary-text-color)]" i18n="@@notFoundSeagull">Понекогаш и галебите се губат.</span>&ngsp;<span i18n="@@notFoundSeagullHint">Кликнете на галебот за да го вратите дома.</span>
+      </p>
+
       <h1 class="mb-4 text-4xl font-bold text-[var(--dark-text-color)] sm:text-5xl" i18n="@@notFoundTitle">
         Оваа страница не постои
       </h1>

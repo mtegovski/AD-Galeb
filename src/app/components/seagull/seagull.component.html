@@ -1,0 +1,23 @@
+<!-- A white gull with a dark-blue outline reads on the blue hero, on white pages and in dark mode -->
+<svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg">
+  <g class="wing wing-left">
+    <path d="M60 30 C50 16 34 10 6 18 C30 17 46 24 58 36 Z" />
+    <path class="wingtip" d="M6 18 C13 15.6 19 14.6 25 14.6 C19 16.2 13 17.2 6 18 Z" />
+  </g>
+  <g class="wing wing-right">
+    <path d="M60 30 C70 16 86 10 114 18 C90 17 74 24 62 36 Z" />
+    <path class="wingtip" d="M114 18 C107 15.6 101 14.6 95 14.6 C101 16.2 107 17.2 114 18 Z" />
+  </g>
+  <ellipse cx="60" cy="33" rx="10" ry="5" />
+  <circle cx="70" cy="30" r="4.2" />
+  <path class="beak" d="M73.8 29.4 L80 31 L73.8 32.4 Z" />
+  @if (santaHat()) {
+    <!-- Drawn larger than life (1.4x around the top of the head) so it still reads on the
+         smallest seagulls; the tip flops back, away from the way the bird flies -->
+    <svg:g class="santa-hat" transform="translate(70 26) scale(1.4) translate(-70 -26)">
+      <path class="hat-cone" d="M65.5 25.5 C65 19 62.5 15 58 14.5 C64 11.5 72 14 75 25.5 Z" />
+      <circle class="hat-trim" cx="58" cy="14.5" r="2.4" />
+      <rect class="hat-trim" x="63.8" y="24" width="12.6" height="4" rx="2" />
+    </svg:g>
+  }
+</svg>
