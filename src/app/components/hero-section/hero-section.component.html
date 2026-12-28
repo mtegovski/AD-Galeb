@@ -89,8 +89,11 @@
             @if (searchError() === 'missing') {
               <span i18n="@@chooseCitiesPrompt">Изберете од каде и до каде патувате за да ги видите поаѓањата.</span>
             } @else {
-              <span i18n="@@chooseTwoDifferentCities">
-                Ве молиме изберете два различни града.
+              <span>
+                <span i18n="@@chooseTwoDifferentCities">
+                  Ве молиме изберете два различни града.
+                </span>
+                <span class="mt-0.5 block text-xs font-normal text-[var(--gray-text-color)]" i18n="@@sameCityJoke">Веќе сте таму. Ни галебот не лета на толку кратки релации.</span>
               </span>
             }
           </p>

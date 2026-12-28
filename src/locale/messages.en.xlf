@@ -191,9 +191,17 @@
         <source>Ве молиме изберете два различни града.</source>
         <target>Please choose two different cities.</target>
       </trans-unit>
+      <trans-unit id="sameCityJoke">
+        <source>Веќе сте таму. Ни галебот не лета на толку кратки релации.</source>
+        <target>You're already there. Even the seagull doesn't fly routes that short.</target>
+      </trans-unit>
       <trans-unit id="noTripsFound">
         <source>Нема пронајдени патувања.</source>
         <target>No trips found.</target>
+      </trans-unit>
+      <trans-unit id="noTripsJoke">
+        <source>Галебот лета дотаму, ама не прима патници.</source>
+        <target>The seagull flies there, but it doesn't take passengers.</target>
       </trans-unit>
       <trans-unit id="noTripsReverseCta">
         <source>Погледни го обратниот правец</source>
@@ -534,8 +542,16 @@
         <target>Are there discounts for children?</target>
       </trans-unit>
       <trans-unit id="faqA9">
-        <source>Да, за меѓунардоните линии. Деца од 4 до 10 годишна возраст имаат попуст од 50%.</source>
+        <source>Да, за меѓународните линии. Деца од 4 до 10 годишна возраст имаат попуст од 50%.</source>
         <target>Yes, for international routes. Children aged 4 to 10 receive a 50% discount.</target>
+      </trans-unit>
+      <trans-unit id="faqQ10">
+        <source>Дали галебот го вози автобусот?</source>
+        <target>Does the seagull drive the bus?</target>
+      </trans-unit>
+      <trans-unit id="faqA10">
+        <source>Не, возачите ни се искусни професионалци. Галебот само лета низ страницава.</source>
+        <target>No, our drivers are experienced professionals. The seagull just flies around this site.</target>
       </trans-unit>
       <trans-unit id="pageTitleHome">
         <source>АД Галеб - Охрид</source>

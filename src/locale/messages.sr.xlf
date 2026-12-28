@@ -191,9 +191,17 @@
         <source>Ве молиме изберете два различни града.</source>
         <target>Молимо изаберите два различита града.</target>
       </trans-unit>
+      <trans-unit id="sameCityJoke">
+        <source>Веќе сте таму. Ни галебот не лета на толку кратки релации.</source>
+        <target>Већ сте тамо. Ни галеб не лети на тако кратким линијама.</target>
+      </trans-unit>
       <trans-unit id="noTripsFound">
         <source>Нема пронајдени патувања.</source>
         <target>Нема пронађених путовања.</target>
+      </trans-unit>
+      <trans-unit id="noTripsJoke">
+        <source>Галебот лета дотаму, ама не прима патници.</source>
+        <target>Галеб лети тамо, али не прима путнике.</target>
       </trans-unit>
       <trans-unit id="noTripsReverseCta">
         <source>Погледни го обратниот правец</source>
@@ -534,8 +542,16 @@
         <target>Да ли постоје попусти за децу?</target>
       </trans-unit>
       <trans-unit id="faqA9">
-        <source>Да, за меѓунардоните линии. Деца од 4 до 10 годишна возраст имаат попуст од 50%.</source>
+        <source>Да, за меѓународните линии. Деца од 4 до 10 годишна возраст имаат попуст од 50%.</source>
         <target>Да, за међународне руте. Деца од 4 до 10 година имају попуст од 50%.</target>
+      </trans-unit>
+      <trans-unit id="faqQ10">
+        <source>Дали галебот го вози автобусот?</source>
+        <target>Да ли галеб вози аутобус?</target>
+      </trans-unit>
+      <trans-unit id="faqA10">
+        <source>Не, возачите ни се искусни професионалци. Галебот само лета низ страницава.</source>
+        <target>Не, наши возачи су искусни професионалци. Галеб само лети по овом сајту.</target>
       </trans-unit>
       <trans-unit id="pageTitleHome">
         <source>АД Галеб - Охрид</source>

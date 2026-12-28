@@ -169,15 +169,18 @@
             </div>
           } @else if (form.controls.fromCityId.value === form.controls.toCityId.value) {
             <div
-              class="mt-6 rounded-xl border border-[var(--light-border-color)] bg-[var(--light-background-color)] px-4 py-3 text-sm text-[var(--dark-text-color)]"
-              i18n="@@chooseTwoDifferentCities">
-              Ве молиме изберете два различни града.
+              class="mt-6 rounded-xl border border-[var(--light-border-color)] bg-[var(--light-background-color)] px-4 py-3 text-sm text-[var(--dark-text-color)]">
+              <p i18n="@@chooseTwoDifferentCities">
+                Ве молиме изберете два различни града.
+              </p>
+              <p class="mt-0.5 text-xs text-[var(--gray-text-color)]" i18n="@@sameCityJoke">Веќе сте таму. Ни галебот не лета на толку кратки релации.</p>
             </div>
           } @else {
             @if (tripOptions.length === 0) {
               <div
                 class="mt-6 rounded-xl border border-[var(--light-border-color)] bg-[var(--light-background-color)] px-4 py-4 text-sm text-[var(--dark-text-color)]">
                 <p class="font-semibold" i18n="@@noTripsFound">Нема пронајдени патувања.</p>
+                <p class="mt-0.5 text-xs text-[var(--gray-text-color)]" i18n="@@noTripsJoke">Галебот лета дотаму, ама не прима патници.</p>
 
                 @if (hasReverseTrips) {
                   <button
