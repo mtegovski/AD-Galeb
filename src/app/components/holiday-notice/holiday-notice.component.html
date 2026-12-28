@@ -1,0 +1,42 @@
+@if (days.length > 0) {
+  <section
+    aria-labelledby="holiday-notice-title"
+    class="snowy mx-auto mb-8 max-w-7xl rounded-2xl bg-[var(--dark-background-color)] text-white shadow-md">
+    <details class="group">
+      <summary
+        class="flex cursor-pointer list-none flex-col gap-3 rounded-2xl p-4 pt-9 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:pb-5 sm:pt-8 [&::-webkit-details-marker]:hidden">
+        <span class="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-6">
+          <!-- The mascot in its Santa hat (it wears one all through the holidays) -->
+          <app-seagull class="notice-seagull" aria-hidden="true" />
+          <span class="block min-w-0">
+            <span id="holiday-notice-title" class="block font-heading text-xl font-bold" i18n="@@holidayNoticeTitle">Празничен возен ред</span>
+            <span class="mt-1 block leading-relaxed" i18n="@@holidayNoticeSummary">Дел од поаѓањата нема да се одржат на: {{ dates }}.</span>
+          </span>
+        </span>
+        <span class="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full border border-white/60 px-5 text-sm font-semibold transition-colors group-hover:bg-white/10 sm:self-auto">
+          <span class="group-open:hidden" i18n="@@holidayNoticeShow">Прикажи откажани поаѓања</span>
+          <span class="hidden group-open:inline" i18n="@@holidayNoticeHide">Сокриј откажани поаѓања</span>
+          <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180" aria-hidden="true"></i>
+        </span>
+      </summary>
+
+      <div class="border-t border-white/25 p-4 sm:px-8 sm:py-6">
+        <div class="grid gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
+          @for (day of days; track day.date) {
+            <div>
+              <h2 class="font-bold"><time [attr.datetime]="day.date">{{ day.label }}</time>&ngsp;<span class="font-normal">({{ day.weekday }})</span></h2>
+              <ul class="mt-2 space-y-1.5">
+                @for (departure of day.departures; track $index) {
+                  <li class="flex gap-3">
+                    <span class="font-heading font-bold tabular-nums">{{ departure.time }}</span>
+                    <span class="min-w-0">{{ departure.route }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </div>
+    </details>
+  </section>
+}

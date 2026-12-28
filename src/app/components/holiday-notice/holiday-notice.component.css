@@ -1,0 +1,26 @@
+/* A few faint, still snowflakes along the top; none behind the list of departures */
+.snowy {
+  position: relative;
+  background-repeat: repeat-x;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='130' fill='%23fff' fill-opacity='.22'%3E%3Ccircle cx='22' cy='48' r='2.5'/%3E%3Ccircle cx='78' cy='112' r='3.5'/%3E%3Ccircle cx='121' cy='36' r='1.8'/%3E%3Ccircle cx='158' cy='88' r='2.2'/%3E%3Ccircle cx='203' cy='118' r='2.8'/%3E%3Ccircle cx='236' cy='62' r='3.4'/%3E%3C/svg%3E");
+}
+
+/* Snow piled on the banner's top edge, hanging over in uneven lumps */
+.snowy::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0 auto;
+  height: 24px;
+  border-radius: 1rem 1rem 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='24'%3E%3Cpath fill='%23fff' d='M0 0H260V10A14 6 0 0 1 232 10V13A11 10 0 0 1 210 13V10A19 7 0 0 1 172 10V12A9 7 0 0 1 154 12V10A16 5 0 0 1 122 10V14A12 10 0 0 1 98 14V10A17 6 0 0 1 64 10V12A10 9 0 0 1 44 12V10A22 6 0 0 1 0 10Z'/%3E%3C/svg%3E") repeat-x;
+  pointer-events: none;
+}
+
+/* Flaps for four seconds on arrival, then glides, so it does not compete with the notice.
+   Its usual dark-blue outline would vanish on the dark-blue banner, so here it is light blue. */
+.notice-seagull {
+  --seagull-flaps: 8;
+  --accent4-color: #64b5f6;
+  flex: none;
+  width: clamp(7rem, 12vw, 9.5rem);
+}

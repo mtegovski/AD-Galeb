@@ -17,6 +17,7 @@ import {LOCAL_CITIES, LOCAL_ROUTES, LOCAL_RUNS} from '../../data/trip-selector-l
 import {City, CityId, Route, Run, StopLocation, TripOption} from './trip-selector.models';
 import {StopMapModalComponent} from '../stop-map-modal/stop-map-modal.component';
 import {RouteFlightComponent} from '../route-flight/route-flight.component';
+import {HolidayNoticeComponent} from '../holiday-notice/holiday-notice.component';
 import {TicketService} from '../../services/ticket.service';
 import {AnalyticsService} from '../../services/analytics.service';
 
@@ -30,7 +31,7 @@ export type TripMode = 'intercity' | 'local';
 
 @Component({
   selector: 'trip-selector',
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, RouterLinkActive, StopMapModalComponent, RouteFlightComponent],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, RouterLinkActive, StopMapModalComponent, RouteFlightComponent, HolidayNoticeComponent],
   templateUrl: './trip-selector.component.html',
   // The prerendered page has no cities chosen; the browser draws the visitor's search itself
   host: {ngSkipHydration: 'true'},

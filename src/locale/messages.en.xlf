@@ -825,6 +825,22 @@
         <source>Резервирај билет за поаѓањето во <x id="INTERPOLATION" equiv-text="{{ trip.departureTimeLocal }}"/> (се отвора во нов прозорец)</source>
         <target>Book a ticket for the <x id="INTERPOLATION"/> departure (opens in a new tab)</target>
       </trans-unit>
+      <trans-unit id="holidayNoticeTitle">
+        <source>Празничен возен ред</source>
+        <target>Holiday timetable</target>
+      </trans-unit>
+      <trans-unit id="holidayNoticeSummary">
+        <source>Дел од поаѓањата нема да се одржат на: <x id="INTERPOLATION" equiv-text="{{ dates }}"/>.</source>
+        <target>Some departures will not run on: <x id="INTERPOLATION"/>.</target>
+      </trans-unit>
+      <trans-unit id="holidayNoticeShow">
+        <source>Прикажи откажани поаѓања</source>
+        <target>Show cancelled departures</target>
+      </trans-unit>
+      <trans-unit id="holidayNoticeHide">
+        <source>Сокриј откажани поаѓања</source>
+        <target>Hide cancelled departures</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
