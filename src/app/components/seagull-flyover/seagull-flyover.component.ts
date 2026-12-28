@@ -22,9 +22,9 @@ const FLIGHTS: Record<SeagullFlight, Bird[]> = {
 };
 
 /**
- * Seagulls crossing the top of the screen: one on a visitor's first visit, a flock when the
- * logo is tapped five times (SeagullService decides). Decorative - clicks pass straight through
- * and screen readers skip it.
+ * Seagulls crossing the top of the screen: one on a visitor's first visit and each time the
+ * home page opens, a flock when the logo is tapped five times (SeagullService decides).
+ * Decorative - clicks pass straight through and screen readers skip it.
  */
 @Component({
   selector: 'app-seagull-flyover',

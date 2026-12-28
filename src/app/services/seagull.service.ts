@@ -6,7 +6,7 @@ const SEEN_KEY = 'galeb.seagullSeen';
 const TAPS_FOR_FLOCK = 5;
 const TAP_WINDOW_MS = 3000;
 
-/** One seagull greeting a first visit, or the flock called by tapping the logo */
+/** One seagull greeting a first visit or the home page, or the flock called by tapping the logo */
 export type SeagullFlight = 'solo' | 'flock';
 
 /**
@@ -32,6 +32,15 @@ export class SeagullService {
       // Without storage the bird could not tell it already flew, and would fly on every page
       return;
     }
+    this.current.set('solo');
+  }
+
+  /**
+   * Call in the browser only: one seagull flies each time the home page opens, on every visit.
+   * A flight already in the air (the first-visit bird, or the flock) is left to finish.
+   */
+  greetHome(): void {
+    if (this.reducedMotion() || this.current()) return;
     this.current.set('solo');
   }
 

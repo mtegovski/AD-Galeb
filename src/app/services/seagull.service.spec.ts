@@ -59,6 +59,41 @@ describe('SeagullService', () => {
     });
   });
 
+  describe('home page greeting', () => {
+    it('sends one seagull every time the home page opens, first visit or not', () => {
+      localStorage.setItem(SEEN_KEY, '1');
+      service.greetHome();
+      expect(service.flight()).toBe('solo');
+
+      service.land();
+      service.greetHome();
+      expect(service.flight()).toBe('solo');
+    });
+
+    it('flies even when storage is unavailable', () => {
+      vi.spyOn(localStorage, 'getItem').mockImplementation(() => {
+        throw new Error('blocked');
+      });
+      service.greetHome();
+
+      expect(service.flight()).toBe('solo');
+    });
+
+    it('does not cut short a flock already in the air', () => {
+      tap(5, 1000, 100);
+      service.greetHome();
+
+      expect(service.flight()).toBe('flock');
+    });
+
+    it('stays grounded with reduced motion', () => {
+      reduceMotion();
+      service.greetHome();
+
+      expect(service.flight()).toBeNull();
+    });
+  });
+
   describe('logo taps', () => {
     it('five quick taps call the flock, even after the first-visit flight', () => {
       localStorage.setItem(SEEN_KEY, '1');

@@ -65,7 +65,16 @@ describe('flightPath', () => {
   it('stays short however many stops there are', () => {
     const manyStops = Array.from({ length: 30 }, (_, i) => ({ x: 0, y: i * 40 }));
 
-    expect(flightPath(manyStops, 20, 10).duration).toBeLessThanOrEqual(2500);
+    expect(flightPath(manyStops, 20, 10).duration).toBeLessThanOrEqual(4000);
+  });
+
+  it('takes its time between stops, so the bird is easy to follow', () => {
+    // A 14-stop intercity route, the longest on the timetable
+    const longRoute = Array.from({ length: 14 }, (_, i) => ({ x: 0, y: i * 40 }));
+    const { keyframes, duration } = flightPath(longRoute, 20, 10);
+    const firstHop = (keyframes[2].offset - keyframes[1].offset) * duration;
+
+    expect(firstHop).toBeGreaterThanOrEqual(220);
   });
 });
 

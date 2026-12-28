@@ -14,21 +14,22 @@ export interface FlightKeyframe {
   easing: string;
 }
 
-/** Each hop between stops takes at most this long, and all hops together at most FLIGHT_MAX_MS */
-const HOP_MAX_MS = 420;
-const FLIGHT_MAX_MS = 1700;
+/** Each hop between stops takes at most this long, and all hops together at most FLIGHT_MAX_MS.
+ *  Unhurried enough for the eye to follow the bird, even on the longest routes. */
+const HOP_MAX_MS = 650;
+const FLIGHT_MAX_MS = 3000;
 /** A short stop at each stop on the way, like the bus; all of them together at most PAUSES_MAX_MS */
-const PAUSE_MS = 80;
-const PAUSES_MAX_MS = 400;
-const APPEAR_MS = 120;
+const PAUSE_MS = 130;
+const PAUSES_MAX_MS = 520;
+const APPEAR_MS = 180;
 /** How far above a top-anchored stop the bird flies, so it clears the stop's text */
 const TOP_LIFT_PX = 10;
-const FADE_MS = 250;
+const FADE_MS = 300;
 
 /**
  * The keyframes for a flight through the stops: appear just above the first stop, hop from
  * stop to stop pausing at each, and fade out at the last. Positions centre a bird of the
- * given size on each point. However many stops, the whole flight stays under 2.5 seconds.
+ * given size on each point. However many stops, the whole flight takes at most 4 seconds.
  */
 export function flightPath(stops: FlightPoint[], birdWidth: number, birdHeight: number) {
   const hops = stops.length - 1;
