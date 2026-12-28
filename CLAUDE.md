@@ -11,3 +11,5 @@ This project ships UI/UX skills in `.claude/skills/`. Use them whenever a task c
 Typical flow for UI work: frontend-design (direction), then ui-ux-pro-max (implementation details), then web-design-guidelines (review).
 
 Skills are managed with `npx skills` and pinned in `skills-lock.json`. They are installed with `--copy` rather than as symlinks, because symlinks don't survive Windows checkouts (`core.symlinks=false`). Keep using `--copy` when adding or updating skills.
+
+Test should not be run automatically by the agent, only when strictly told to.
